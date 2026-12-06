@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { ShieldCheck, Cookie, X } from "lucide-react";
 import { translations } from "@/lib/translations";
 import {
@@ -46,6 +46,64 @@ export default function CookieConsent({ lang }: { lang: Lang }) {
     window.addEventListener(OPEN_SETTINGS_EVENT, handler);
     return () => window.removeEventListener(OPEN_SETTINGS_EVENT, handler);
   }, []);
+
+  const panelRef = useRef<HTMLDivElement>(null);
+  const restoreFocusRef = useRef<HTMLElement | null>(null);
+
+  const closePanel = () => {
+    setPanelVisible(false);
+    // If the user closes without choosing, offer the banner again.
+    if (!hasConsentCookie()) setBannerVisible(true);
+  };
+
+  useEffect(() => {
+    if (!panelVisible) return;
+    const panel = panelRef.current;
+    if (!panel) return;
+
+    restoreFocusRef.current = document.activeElement as HTMLElement | null;
+
+    const getFocusable = () =>
+      Array.from(
+        panel.querySelectorAll<HTMLElement>(
+          'a[href], button:not([disabled]), input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])',
+        ),
+      ).filter((el) => el.offsetParent !== null);
+
+    getFocusable()[0]?.focus();
+
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (event.key === "Escape") {
+        event.preventDefault();
+        closePanel();
+        return;
+      }
+      if (event.key !== "Tab") return;
+
+      const items = getFocusable();
+      if (items.length === 0) return;
+      const first = items[0];
+      const last = items[items.length - 1];
+      const active = document.activeElement as HTMLElement | null;
+
+      if (event.shiftKey) {
+        if (!active || active === first || !panel.contains(active)) {
+          event.preventDefault();
+          last.focus();
+        }
+      } else if (!active || active === last || !panel.contains(active)) {
+        event.preventDefault();
+        first.focus();
+      }
+    };
+
+    document.addEventListener("keydown", onKeyDown);
+    return () => {
+      document.removeEventListener("keydown", onKeyDown);
+      restoreFocusRef.current?.focus?.();
+    };
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [panelVisible]);
 
   const persist = async (
     next: ConsentPrefs,
@@ -113,7 +171,7 @@ export default function CookieConsent({ lang }: { lang: Lang }) {
                   type="button"
                   onClick={handleAcceptAll}
                   disabled={saving}
-                  className="rounded-lg bg-primary px-4 py-2 text-sm font-medium text-primary-foreground hover:opacity-90 disabled:opacity-60 transition-opacity"
+                  className="btn rounded-lg bg-primary px-4 py-2 text-sm font-medium text-primary-foreground hover:opacity-90 disabled:opacity-60 transition-opacity"
                 >
                   {tr(lang, "cookieBanner.acceptAll")}
                 </button>
@@ -121,7 +179,7 @@ export default function CookieConsent({ lang }: { lang: Lang }) {
                   type="button"
                   onClick={handleRejectAll}
                   disabled={saving}
-                  className="rounded-lg border border-border px-4 py-2 text-sm font-medium hover:bg-secondary disabled:opacity-60 transition-colors"
+                  className="btn rounded-lg bg-primary px-4 py-2 text-sm font-medium text-primary-foreground hover:opacity-90 disabled:opacity-60 transition-opacity"
                 >
                   {tr(lang, "cookieBanner.rejectAll")}
                 </button>
@@ -132,7 +190,7 @@ export default function CookieConsent({ lang }: { lang: Lang }) {
                     setBannerVisible(false);
                   }}
                   disabled={saving}
-                  className="rounded-lg border border-border px-4 py-2 text-sm font-medium hover:bg-secondary disabled:opacity-60 transition-colors"
+                  className="btn rounded-lg border border-border px-4 py-2 text-sm font-medium hover:bg-secondary disabled:opacity-60 transition-colors"
                 >
                   {tr(lang, "cookieBanner.customize")}
                 </button>
@@ -145,22 +203,28 @@ export default function CookieConsent({ lang }: { lang: Lang }) {
       {panelVisible && (
         <div className="fixed inset-0 z-[70] flex items-center justify-center p-4">
           <div
-            className="absolute inset-0 bg-black/40"
-            onClick={() => setPanelVisible(false)}
+            className="absolute inset-0 bg-black/40 animate-in fade-in-0"
+            onClick={closePanel}
             aria-hidden="true"
           />
-          <div className="relative z-10 w-full max-w-lg rounded-xl border border-border bg-card p-6 shadow-xl">
+          <div
+            ref={panelRef}
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby="cookie-settings-title"
+            className="relative z-10 w-full max-w-lg rounded-xl border border-border bg-card p-6 shadow-xl animate-in fade-in-0 zoom-in-95 duration-200"
+          >
             <div className="flex items-start justify-between gap-3">
               <div className="flex items-center gap-3">
                 <ShieldCheck className="h-6 w-6 text-primary" />
-                <h2 className="text-lg font-bold">
+                <h2 id="cookie-settings-title" className="text-lg font-bold">
                   {tr(lang, "cookieBanner.settingsTitle")}
                 </h2>
               </div>
               <button
                 type="button"
-                onClick={() => setPanelVisible(false)}
-                className="rounded-md p-1 hover:bg-secondary transition-colors"
+                onClick={closePanel}
+                className="btn rounded-md p-1 hover:bg-secondary transition-colors"
                 aria-label={tr(lang, "cookieBanner.close")}
               >
                 <X className="h-5 w-5" />
@@ -224,7 +288,7 @@ export default function CookieConsent({ lang }: { lang: Lang }) {
                 type="button"
                 onClick={handleSaveCustom}
                 disabled={saving}
-                className="rounded-lg bg-primary px-5 py-2 text-sm font-medium text-primary-foreground hover:opacity-90 disabled:opacity-60 transition-opacity"
+                className="btn rounded-lg bg-primary px-5 py-2 text-sm font-medium text-primary-foreground hover:opacity-90 disabled:opacity-60 transition-opacity"
               >
                 {saving
                   ? tr(lang, "cookieBanner.saving")

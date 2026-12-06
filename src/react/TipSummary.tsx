@@ -26,6 +26,7 @@ export default function TipSummary({ lang }: TipSummaryProps) {
   const locale = LOCALES[lang] ?? "es-ES";
   const [data, setData] = useState<TipSummaryData | null>(null);
   const [error, setError] = useState(false);
+  const [grown, setGrown] = useState(false);
 
   useEffect(() => {
     let cancelled = false;
@@ -45,6 +46,12 @@ export default function TipSummary({ lang }: TipSummaryProps) {
       cancelled = true;
     };
   }, []);
+
+  useEffect(() => {
+    if (!data) return;
+    const frame = requestAnimationFrame(() => setGrown(true));
+    return () => cancelAnimationFrame(frame);
+  }, [data]);
 
   const money = new Intl.NumberFormat(locale, {
     style: "currency",
@@ -138,22 +145,25 @@ export default function TipSummary({ lang }: TipSummaryProps) {
         <p className="mb-2 text-[10px] font-medium uppercase tracking-wider text-muted-foreground">
           {t(lang, "propinas.byShift")}
         </p>
-        {shifts.map((s) => (
-          <div key={s.key} className="flex items-center gap-3 py-1">
-            <span className="w-16 shrink-0 text-sm">
-              {t(lang, TURNO_KEYS[s.key])}
-            </span>
-            <div className="h-2 flex-1 overflow-hidden rounded-full bg-secondary">
-              <div
-                className="h-full rounded-full bg-gradient-to-r from-primary to-accent"
-                style={{ width: `${(s.total / maxShift) * 100}%` }}
-              />
+        {shifts.map((s) => {
+          const pct = `${(s.total / maxShift) * 100}%`;
+          return (
+            <div key={s.key} className="flex items-center gap-3 py-1">
+              <span className="w-16 shrink-0 text-sm">
+                {t(lang, TURNO_KEYS[s.key])}
+              </span>
+              <div className="h-2 flex-1 overflow-hidden rounded-full bg-secondary">
+                <div
+                  className="h-full rounded-full bg-gradient-to-r from-primary to-accent transition-[width] duration-700 ease-out"
+                  style={{ width: grown ? pct : 0 }}
+                />
+              </div>
+              <span className="w-32 shrink-0 text-right text-sm tabular-nums">
+                {integer.format(s.count)} · {money.format(s.total)}
+              </span>
             </div>
-            <span className="w-32 shrink-0 text-right text-sm tabular-nums">
-              {integer.format(s.count)} · {money.format(s.total)}
-            </span>
-          </div>
-        ))}
+          );
+        })}
       </div>
     </div>
   );

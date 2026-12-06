@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { t } from "@/lib/t";
 import type { MetodoPago, PublicPropinaRow, Turno } from "@/lib/propinas";
 
@@ -59,6 +59,7 @@ export default function PropinasViewer({ lang }: PropinasViewerProps) {
     error: boolean;
     data: RecordsResponse | null;
   }>({ loading: true, error: false, data: null });
+  const cardRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     let cancelled = false;
@@ -114,6 +115,11 @@ export default function PropinasViewer({ lang }: PropinasViewerProps) {
   const prevDisabled = state.loading || !data || page <= 1;
   const nextDisabled = state.loading || !data || page >= totalPages;
 
+  const changePage = (next: number) => {
+    setPage(next);
+    cardRef.current?.scrollIntoView({ behavior: "smooth", block: "start" });
+  };
+
   return (
     <div className="min-h-screen py-16 md:py-24">
       <div className="container mx-auto px-4 md:px-8">
@@ -126,7 +132,10 @@ export default function PropinasViewer({ lang }: PropinasViewerProps) {
           </p>
         </div>
 
-        <div className="mx-auto max-w-6xl animate-slide-up rounded-xl border border-border bg-card p-4 sm:p-6">
+        <div
+          ref={cardRef}
+          className="mx-auto max-w-6xl animate-slide-up rounded-xl border border-border bg-card p-4 sm:p-6"
+        >
           <div className="mb-4 flex flex-wrap items-center gap-3">
             <label className="flex items-center gap-2 text-sm text-muted-foreground">
               <select
@@ -177,7 +186,7 @@ export default function PropinasViewer({ lang }: PropinasViewerProps) {
             <p className="py-10 text-center text-sm text-muted-foreground">
               {t(lang, "propinas.error")}
             </p>
-          ) : state.loading ? (
+          ) : state.loading && !state.data ? (
             <div className="space-y-2" aria-live="polite">
               {Array.from({ length: 6 }).map((_, i) => (
                 <div
@@ -191,7 +200,11 @@ export default function PropinasViewer({ lang }: PropinasViewerProps) {
               {t(lang, "propinas.empty")}
             </p>
           ) : data ? (
-            <>
+            <div
+              className={
+                state.loading ? "opacity-60 transition-opacity" : "transition-opacity"
+              }
+            >
               <div className="overflow-x-auto">
                 <table className="w-full min-w-[640px] border-collapse text-left text-sm">
                   <thead>
@@ -214,7 +227,7 @@ export default function PropinasViewer({ lang }: PropinasViewerProps) {
                     {data.records.map((row) => (
                       <tr
                         key={row.id}
-                        className="border-b border-border/60 last:border-0"
+                        className="border-b border-border/60 last:border-0 transition-colors hover:bg-secondary/40"
                       >
                         <td className="whitespace-nowrap px-3 py-2">
                           {dateFmt.format(new Date(row.fecha))}
@@ -248,8 +261,8 @@ export default function PropinasViewer({ lang }: PropinasViewerProps) {
                 <button
                   type="button"
                   disabled={prevDisabled}
-                  onClick={() => setPage((p) => Math.max(1, p - 1))}
-                  className="rounded-lg border border-border px-3 py-1.5 text-xs font-medium hover:bg-secondary transition-colors disabled:cursor-not-allowed disabled:opacity-40"
+                  onClick={() => changePage(Math.max(1, page - 1))}
+                  className="btn rounded-lg border border-border px-3 py-1.5 text-xs font-medium hover:bg-secondary transition-colors disabled:cursor-not-allowed disabled:opacity-40"
                 >
                   {t(lang, "propinas.previous")}
                 </button>
@@ -262,13 +275,13 @@ export default function PropinasViewer({ lang }: PropinasViewerProps) {
                 <button
                   type="button"
                   disabled={nextDisabled}
-                  onClick={() => setPage((p) => Math.min(totalPages, p + 1))}
-                  className="rounded-lg border border-border px-3 py-1.5 text-xs font-medium hover:bg-secondary transition-colors disabled:cursor-not-allowed disabled:opacity-40"
+                  onClick={() => changePage(Math.min(totalPages, page + 1))}
+                  className="btn rounded-lg border border-border px-3 py-1.5 text-xs font-medium hover:bg-secondary transition-colors disabled:cursor-not-allowed disabled:opacity-40"
                 >
                   {t(lang, "propinas.next")}
                 </button>
               </div>
-            </>
+            </div>
           ) : null}
         </div>
       </div>

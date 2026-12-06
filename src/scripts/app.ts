@@ -65,6 +65,23 @@ import { OPEN_SETTINGS_EVENT } from "@/lib/consent";
   });
 })();
 
+// ── Header controls (replaces inline handlers in Nav) ──
+document
+  .querySelectorAll<HTMLButtonElement>("[data-theme-toggle]")
+  .forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      window.__toggleTheme();
+    });
+  });
+
+document
+  .querySelectorAll<HTMLButtonElement>("[data-menu-toggle]")
+  .forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      window.__toggleMenu();
+    });
+  });
+
 // ── Scroll to top ──
 (function () {
   const btn = document.getElementById("scroll-top");
@@ -106,13 +123,22 @@ import { OPEN_SETTINGS_EVENT } from "@/lib/consent";
 
 // ── Scroll reveal (Intersection Observer) ──
 (function () {
-  if (!("IntersectionObserver" in window)) return;
   const els = document.querySelectorAll(".reveal");
+  if (!("IntersectionObserver" in window)) {
+    els.forEach((el) => el.classList.add("visible"));
+    return;
+  }
   if (!els.length) return;
   const obs = new IntersectionObserver(
     (entries) => {
+      let n = 0;
       for (const entry of entries) {
         if (entry.isIntersecting) {
+          (entry.target as HTMLElement).style.setProperty(
+            "--i",
+            String(Math.min(n, 5)),
+          );
+          n++;
           entry.target.classList.add("visible");
           obs.unobserve(entry.target);
         }

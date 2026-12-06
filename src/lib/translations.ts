@@ -56,7 +56,7 @@ export const translations = {
     navBar: {
       brand: "Portfolio",
       home: "Inicio",
-      about: "Sobre mi",
+      about: "Sobre mí",
       projects: "Proyectos",
       resume: "Currículum",
       blog: "Blog",
@@ -819,8 +819,8 @@ export const translations = {
     },
     resume: {
       title: "Currículum",
-      subtitle: "Dechargez mon CV ou visualisez-le en ligne",
-      download: "Dechargez PDF",
+      subtitle: "Téléchargez mon CV ou consultez-le en ligne",
+      download: "Télécharger le PDF",
       experience: "Expérience Professionnelle",
       education: "Éducation",
     },
@@ -1714,16 +1714,16 @@ export const translations = {
       selectFilter: "筛选",
     },
     work_experience1: {
-      title: "機車外送員",
+      title: "摩托车外送员",
       period: "2023年6月 - 2026年6月",
-      description: "擔任 Telepizza 機車外送員，負責將訂單送達客戶手中。",
+      description: "担任 Telepizza 摩托车外送员，负责将订单送达客户手中。",
       achievements: {},
     },
     work_experience2: {
-      title: "全端開發者",
+      title: "全栈开发者",
       period: "2024年2月 - 2024年7月",
       description:
-        "使用 React、Node.js、PostgreSQL 及 Supabase 等技術的全端開發者，獨立開發完整應用程式。",
+        "使用 React、Node.js、PostgreSQL 和 Supabase 等技术的全栈开发者，独立完成完整应用的开发。",
       achievements: {},
     },
     work_experience3: {

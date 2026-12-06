@@ -1,6 +1,12 @@
 /* ── 1. Importación base de Tailwind v4 ── */
 @import "tailwindcss";
 
+@plugin "tailwindcss-animate";
+@custom-variant dark (&:where(.dark, .dark *));
+@view-transition {
+  navigation: auto;
+}
+
 /* ── 2. Mapa de variables para que Tailwind las reconozca como clases ── */
 @theme {
   --color-background: hsl(var(--background));
@@ -562,11 +568,11 @@ html[data-season="invierno"].dark {
 
 /* ── 6. Animaciones de Entrada ── */
 .animate-fade-in {
-  animation: fadeIn 0.6s ease-out forwards;
+  animation: fadeIn 0.6s ease-out both;
 }
 
 .animate-slide-up {
-  animation: slideUp 0.6s ease-out forwards;
+  animation: slideUp 0.6s ease-out both;
 }
 
 @keyframes fadeIn {
@@ -590,17 +596,33 @@ html[data-season="invierno"].dark {
 }
 
 /* ── 7. Scroll-reveal (intersección) ── */
-.reveal {
+.js .reveal:not(.visible) {
   opacity: 0;
   transform: translateY(24px);
-  transition:
-    opacity 0.55s cubic-bezier(0.4, 0, 0.2, 1),
-    transform 0.55s cubic-bezier(0.4, 0, 0.2, 1);
 }
 
-.reveal.visible {
-  opacity: 1;
-  transform: translateY(0);
+.js .reveal.visible {
+  animation: slideUp 0.55s cubic-bezier(0.4, 0, 0.2, 1) backwards;
+  animation-delay: calc(var(--i, 0) * 70ms);
+}
+
+/* ── 7b. Botones ── */
+.btn {
+  transition:
+    transform 0.12s ease,
+    opacity 0.15s,
+    background-color 0.15s,
+    border-color 0.15s,
+    box-shadow 0.15s;
+}
+
+.btn:active:not(:disabled) {
+  transform: translateY(1px) scale(0.97);
+}
+
+.btn:focus-visible {
+  outline: 2px solid hsl(var(--ring));
+  outline-offset: 2px;
 }
 
 /* ── 8. Badge glow (Open to Work) ── */
@@ -656,21 +678,6 @@ html[data-season="invierno"].dark {
 
 .dark .badge-separator {
   color: hsl(45 30% 60%);
-}
-
-/* ── 9. Line clamp (fallback para Tailwind v4) ── */
-.line-clamp-2 {
-  display: -webkit-box;
-  -webkit-line-clamp: 2;
-  -webkit-box-orient: vertical;
-  overflow: hidden;
-}
-
-.line-clamp-3 {
-  display: -webkit-box;
-  -webkit-line-clamp: 3;
-  -webkit-box-orient: vertical;
-  overflow: hidden;
 }
 
 /* ── 10. Reduced motion ── */

@@ -117,6 +117,11 @@ export default function GithubHeatmap({
     day: "numeric",
   });
 
+  const gridLabel =
+    typeof totalContributions === "number"
+      ? `${t(lang, "about.githubTitle")}: ${totalContributions.toLocaleString(locale)} ${t(lang, "about.githubContributions")}`
+      : t(lang, "about.githubTitle");
+
   const showTip = (day: GitHubDay, el: HTMLElement) => {
     const container = containerRef.current;
     if (!container) return;
@@ -167,21 +172,21 @@ export default function GithubHeatmap({
               ))}
             </div>
 
-            <div className="flex gap-[3px]">
+            <div
+              className="flex gap-[3px]"
+              role="img"
+              aria-label={gridLabel}
+            >
               {columns.map((col, wi) => (
                 <div key={wi} className="flex flex-col gap-[3px]">
                   {col.slots.map((day, r) =>
                     day ? (
-                      <button
+                      <div
                         key={r}
-                        type="button"
-                        tabIndex={0}
-                        aria-label={`${longDateFmt.format(parseUTCDate(day.date))}: ${day.count} ${t(lang, "about.githubCommits")}`}
                         onMouseEnter={(e) => showTip(day, e.currentTarget)}
                         onMouseLeave={() => setTip(null)}
-                        onFocus={(e) => showTip(day, e.currentTarget)}
-                        onBlur={() => setTip(null)}
-                        className="cursor-default rounded-[2px] focus:outline-none focus:ring-2 focus:ring-ring/60"
+                        onClick={(e) => showTip(day, e.currentTarget)}
+                        className="cursor-default rounded-[2px] transition-shadow hover:ring-1 hover:ring-foreground/30"
                         style={{
                           width: CELL,
                           height: CELL,
