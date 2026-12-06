@@ -18,6 +18,12 @@ pnpm-debug.log*
 # environment variables
 .env
 .env.production
+.env.local
+.env.*.local
+.dev.vars
+
+# supabase cli local state
+supabase/.temp/
 
 # macOS-specific files
 .DS_Store

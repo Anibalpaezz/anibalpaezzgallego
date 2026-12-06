@@ -1,5 +1,5 @@
 // @ts-check
-import { defineConfig } from "astro/config";
+import { defineConfig, envField } from "astro/config";
 
 import react from "@astrojs/react";
 
@@ -20,6 +20,22 @@ export default defineConfig({
   // /api/consent), which run on demand. On Cloudflare Pages the non-prerendered
   // routes become Pages Functions.
   adapter: cloudflare({}),
+
+  // Type-safe environment variables. `SUPABASE_SERVICE_ROLE_KEY` is a runtime
+  // secret: on Cloudflare the adapter reads it from the Worker environment
+  // (wrangler secret / .dev.vars) instead of inlining it at build time.
+  env: {
+    schema: {
+      PUBLIC_SUPABASE_URL: envField.string({
+        context: "server",
+        access: "public",
+      }),
+      SUPABASE_SERVICE_ROLE_KEY: envField.string({
+        context: "server",
+        access: "secret",
+      }),
+    },
+  },
 
   integrations: [
     react(),

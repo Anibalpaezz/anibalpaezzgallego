@@ -75,7 +75,7 @@ const personLd = JSON.stringify({
     "https://t.me/anibalpaezzg",
   ],
   nationality: "ES",
-});
+}).replace(/</g, "\\u003c");
 
 const websiteLd = JSON.stringify({
   "@context": "https://schema.org",
@@ -84,7 +84,7 @@ const websiteLd = JSON.stringify({
   url: `${site}/`,
   inLanguage: lang,
   description: pageDescription,
-});
+}).replace(/</g, "\\u003c");
 ---
 
 <!doctype html>

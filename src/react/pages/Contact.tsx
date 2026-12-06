@@ -223,9 +223,11 @@ const Contact = () => {
       // Configure PUBLIC_EMAILJS_SERVICE_ID, PUBLIC_EMAILJS_TEMPLATE_ID and
       // PUBLIC_EMAILJS_PUBLIC_KEY in your .env to enable email delivery.
       console.warn("EmailJS env vars not configured (PUBLIC_EMAILJS_*)");
-      toast({ title: t("contact.success"), duration: 5000 });
-      resetForm();
-      markSubmitted();
+      toast({
+        title: t("contact.error"),
+        variant: "destructive",
+        duration: 5000,
+      });
       setIsSubmitting(false);
       return;
     }

@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { t } from "@/lib/t";
-import type { MetodoPago, PropinaRow, Turno } from "@/lib/propinas";
+import type { MetodoPago, PublicPropinaRow, Turno } from "@/lib/propinas";
 
 type Lang = "es" | "en" | "fr" | "de" | "zh";
 
@@ -32,7 +32,7 @@ const METODO_KEYS: Record<MetodoPago, string> = {
 
 interface RecordsResponse {
   ok: boolean;
-  records: PropinaRow[];
+  records: PublicPropinaRow[];
   page: number;
   perPage: number;
   total: number;
@@ -205,9 +205,6 @@ export default function PropinasViewer({ lang }: PropinasViewerProps) {
                         {t(lang, "propinas.paymentMethod")}
                       </th>
                       <th className="px-3 py-2">
-                        {t(lang, "propinas.address")}
-                      </th>
-                      <th className="px-3 py-2">
                         {t(lang, "propinas.weather")}
                       </th>
                       <th className="px-3 py-2">{t(lang, "propinas.notes")}</th>
@@ -228,12 +225,6 @@ export default function PropinasViewer({ lang }: PropinasViewerProps) {
                         </td>
                         <td className="px-3 py-2">
                           {metodoLabel(row.metodo_pago)}
-                        </td>
-                        <td
-                          className="max-w-[180px] truncate px-3 py-2"
-                          title={row.direccion ?? ""}
-                        >
-                          {row.direccion ?? "—"}
                         </td>
                         <td
                           className="max-w-[120px] truncate px-3 py-2"
