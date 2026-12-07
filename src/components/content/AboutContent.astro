@@ -67,7 +67,7 @@ const skills = [
 
     <div class="max-w-4xl mx-auto mb-10">
       <div
-        class="animate-slide-up rounded-xl border-2 border-primary/40 bg-gradient-to-br from-primary/5 to-accent/5 p-8"
+        class="animate-slide-up rounded-xl border-2 border-primary/40 bg-card p-8"
         style="animation-delay:0.05s"
       >
         <div class="flex items-center gap-3 mb-4">
@@ -173,7 +173,7 @@ const skills = [
                   </svg>
                 )}
               </div>
-              <p class="text-2xl font-bold gradient-text">{s.value}</p>
+              <p class="text-2xl font-bold text-foreground">{s.value}</p>
               <p class="text-sm text-muted-foreground mt-1">{s.label}</p>
             </div>
           ))
@@ -306,7 +306,7 @@ const skills = [
                 )}
                 <p class="text-sm text-muted-foreground">{s.label}</p>
               </div>
-              <p class="text-2xl font-bold gradient-text tabular-nums">
+              <p class="text-2xl font-bold text-foreground tabular-nums">
                 {formatNumber(s.raw, locale)}
               </p>
             </div>
