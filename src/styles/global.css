@@ -41,7 +41,7 @@
   --radius-md: calc(var(--radius) - 2px);
   --radius-sm: calc(var(--radius) - 4px);
 
-  --font-display: var(--display-family);
+  --font-display: "Fraunces Variable", Georgia, "Songti SC", "Noto Serif SC", serif;
 }
 
 /* ── 3. Valores HSL exactos de tu paleta original ── */
@@ -69,28 +69,10 @@
   --input: 240 6% 90%;
   --ring: 250 70% 55%;
   --radius: 0.375rem;
-  --display-family: "Inter", system-ui, sans-serif;
-  --display-weight: 700;
-  --display-tracking: -0.03em;
-}
-
-/* Variantes de tipografía de títulos (data-font en <html>) */
-html[data-font="fraunces"] {
-  --display-family: "Fraunces", Georgia, serif;
   --display-weight: 600;
   --display-tracking: -0.02em;
-}
-
-html[data-font="instrument-sans"] {
-  --display-family: "Instrument Sans", system-ui, sans-serif;
-  --display-weight: 700;
-  --display-tracking: -0.03em;
-}
-
-html[data-font="geist"] {
-  --display-family: "Geist Sans", system-ui, sans-serif;
-  --display-weight: 700;
-  --display-tracking: -0.04em;
+  --display-soft: 50;
+  --display-wonk: 0;
 }
 
 /* Variables para el modo oscuro */
@@ -141,10 +123,20 @@ body {
 
 /* ── 5. Clases Utilitarias Personalizadas (Tu Diseño Original) ── */
 
-/* Tipografía de títulos: familia desde @theme, peso y tracking desde variables */
+/* Tipografía de títulos: familia, peso, tracking y ejes variables */
 .font-display {
+  font-family: var(--font-display);
   font-weight: var(--display-weight);
   letter-spacing: var(--display-tracking);
+  font-variation-settings: "SOFT" var(--display-soft), "WONK" var(--display-wonk);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .font-display {
+    transition:
+      font-variation-settings 0.4s ease,
+      font-weight 0.4s ease;
+  }
 }
 
 /* Fondos de acento en color sólido (se mantienen los nombres de clase) */
@@ -188,6 +180,9 @@ html[data-season="primavera"] {
   --gh-level-2: 158 50% 65%;
   --gh-level-3: 158 55% 50%;
   --gh-level-4: 158 55% 38%;
+  --display-weight: 500;
+  --display-soft: 100;
+  --display-wonk: 0;
 }
 
 html[data-season="primavera"].dark {
@@ -217,6 +212,9 @@ html[data-season="verano"] {
   --gh-level-2: 175 60% 60%;
   --gh-level-3: 175 80% 45%;
   --gh-level-4: 175 90% 30%;
+  --display-weight: 600;
+  --display-soft: 50;
+  --display-wonk: 0;
 }
 
 html[data-season="verano"].dark {
@@ -247,6 +245,9 @@ html[data-season="otono"] {
   --gh-level-2: 16 45% 68%;
   --gh-level-3: 16 55% 55%;
   --gh-level-4: 16 60% 42%;
+  --display-weight: 600;
+  --display-soft: 0;
+  --display-wonk: 1;
 }
 
 html[data-season="otono"].dark {
@@ -277,6 +278,9 @@ html[data-season="invierno"] {
   --gh-level-2: 210 35% 62%;
   --gh-level-3: 210 40% 48%;
   --gh-level-4: 210 45% 36%;
+  --display-weight: 400;
+  --display-soft: 0;
+  --display-wonk: 0;
 }
 
 html[data-season="invierno"].dark {

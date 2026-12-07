@@ -19,9 +19,7 @@
   "dependencies": {
     "@astrojs/react": "^6.0.4",
     "@emailjs/browser": "^4.4.1",
-    "@fontsource/fraunces": "^5.3.1",
-    "@fontsource/geist-sans": "^5.3.1",
-    "@fontsource/instrument-sans": "^5.3.1",
+    "@fontsource-variable/fraunces": "^5.3.1",
     "@fontsource/inter": "^5.3.0",
     "@radix-ui/react-label": "^2.1.9",
     "@radix-ui/react-slot": "^1.2.5",
