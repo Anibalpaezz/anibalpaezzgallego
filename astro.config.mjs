@@ -34,6 +34,26 @@ export default defineConfig({
         context: "server",
         access: "secret",
       }),
+      TURNSTILE_SECRET_KEY: envField.string({
+        context: "server",
+        access: "secret",
+      }),
+      EMAILJS_SERVICE_ID: envField.string({
+        context: "server",
+        access: "secret",
+      }),
+      EMAILJS_TEMPLATE_ID: envField.string({
+        context: "server",
+        access: "secret",
+      }),
+      EMAILJS_PUBLIC_KEY: envField.string({
+        context: "server",
+        access: "secret",
+      }),
+      EMAILJS_PRIVATE_KEY: envField.string({
+        context: "server",
+        access: "secret",
+      }),
     },
   },
 

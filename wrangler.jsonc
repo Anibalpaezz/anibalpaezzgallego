@@ -1,5 +1,25 @@
 {
   "vars": {
     "PUBLIC_SUPABASE_URL": "https://vkfeqqvkuqwdpsonjhwa.supabase.co"
-  }
+  },
+  // Cloudflare Workers Rate Limiting bindings (one namespace per endpoint so
+  // their counters never share state). Limits are per Cloudflare location.
+  "ratelimits": [
+    {
+      "name": "CONSENT_LIMITER",
+      "namespace_id": "1001",
+      "simple": {
+        "limit": 10,
+        "period": 60
+      }
+    },
+    {
+      "name": "CONTACT_LIMITER",
+      "namespace_id": "1002",
+      "simple": {
+        "limit": 3,
+        "period": 60
+      }
+    }
+  ]
 }

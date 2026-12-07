@@ -1,11 +1,12 @@
 import {
+  useEffect,
+  useRef,
   useState,
   type ChangeEvent,
   type FocusEvent,
   type SubmitEvent,
 } from "react";
 import { Loader2, Mail, Send } from "lucide-react";
-import emailjs from "@emailjs/browser";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
@@ -13,19 +14,67 @@ import { Textarea } from "@/components/ui/textarea";
 import { Label } from "@/components/ui/label";
 import { useToast } from "@/hooks/use-toast";
 import { useLanguage } from "@/contexts/LanguageContext";
-import { supabase } from "@/integrations/supabase/client";
 import { cn } from "@/lib/utils";
 import { z } from "zod";
 
-const EMAILJS_SERVICE_ID = import.meta.env.PUBLIC_EMAILJS_SERVICE_ID as string;
-const EMAILJS_TEMPLATE_ID = import.meta.env
-  .PUBLIC_EMAILJS_TEMPLATE_ID as string;
-const EMAILJS_PUBLIC_KEY = import.meta.env.PUBLIC_EMAILJS_PUBLIC_KEY as string;
+const TURNSTILE_SITE_KEY = import.meta.env.PUBLIC_TURNSTILE_SITE_KEY as
+  | string
+  | undefined;
+const TURNSTILE_SCRIPT_SRC =
+  "https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit";
 
 const COOLDOWN_SECONDS = 60;
 const LAST_SUBMIT_KEY = "contact_last_submit";
 
 const EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+// The Turnstile script is injected at most once per page load.
+let turnstileScriptPromise: Promise<void> | null = null;
+
+function loadTurnstileScript(): Promise<void> {
+  if (typeof window === "undefined") return Promise.resolve();
+  if (window.turnstile) return Promise.resolve();
+  if (turnstileScriptPromise) return turnstileScriptPromise;
+
+  turnstileScriptPromise = new Promise<void>((resolve, reject) => {
+    const existing = document.querySelector<HTMLScriptElement>(
+      `script[src="${TURNSTILE_SCRIPT_SRC}"]`,
+    );
+
+    if (existing) {
+      existing.addEventListener("load", () => resolve(), { once: true });
+      existing.addEventListener(
+        "error",
+        () => reject(new Error("Turnstile script failed to load")),
+        { once: true },
+      );
+      return;
+    }
+
+    const script = document.createElement("script");
+    script.src = TURNSTILE_SCRIPT_SRC;
+    script.async = true;
+    script.defer = true;
+    script.addEventListener("load", () => resolve(), { once: true });
+    script.addEventListener(
+      "error",
+      () => reject(new Error("Turnstile script failed to load")),
+      { once: true },
+    );
+    document.head.appendChild(script);
+  });
+
+  return turnstileScriptPromise;
+}
+
+function getDocumentTheme(): "light" | "dark" {
+  if (typeof document === "undefined") return "light";
+  return document.documentElement.classList.contains("dark") ? "dark" : "light";
+}
+
+function getTurnstileLanguage(language: string): string {
+  return language === "zh" ? "zh-cn" : language;
+}
 
 function getRemainingCooldown(): number {
   try {
@@ -55,13 +104,91 @@ const initialFormData = {
 };
 
 const Contact = () => {
-  const { t } = useLanguage();
+  const { t, language } = useLanguage();
   const { toast } = useToast();
 
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [formData, setFormData] = useState(initialFormData);
   const [touched, setTouched] = useState<Record<string, boolean>>({});
   const [errors, setErrors] = useState<Record<string, string>>({});
+  const [turnstileToken, setTurnstileToken] = useState("");
+  const [theme, setTheme] = useState<"light" | "dark">(getDocumentTheme);
+  const turnstileContainerRef = useRef<HTMLDivElement | null>(null);
+  const turnstileWidgetIdRef = useRef<string | null>(null);
+
+  useEffect(() => {
+    const observer = new MutationObserver(() => setTheme(getDocumentTheme()));
+    observer.observe(document.documentElement, {
+      attributes: true,
+      attributeFilter: ["class"],
+    });
+    return () => observer.disconnect();
+  }, []);
+
+  useEffect(() => {
+    if (!TURNSTILE_SITE_KEY) {
+      console.warn(
+        "[contact] PUBLIC_TURNSTILE_SITE_KEY is not configured; Turnstile is disabled",
+      );
+      return;
+    }
+
+    const container = turnstileContainerRef.current;
+    if (!container) return;
+
+    let cancelled = false;
+
+    loadTurnstileScript()
+      .then(() => {
+        if (cancelled || !window.turnstile) return;
+
+        if (turnstileWidgetIdRef.current) {
+          try {
+            window.turnstile.remove(turnstileWidgetIdRef.current);
+          } catch {}
+          turnstileWidgetIdRef.current = null;
+        }
+
+        container.innerHTML = "";
+        setTurnstileToken("");
+        turnstileWidgetIdRef.current = window.turnstile.render(container, {
+          sitekey: TURNSTILE_SITE_KEY,
+          theme,
+          language: getTurnstileLanguage(language),
+          appearance: "interaction-only",
+          callback: (token) => setTurnstileToken(token),
+          "expired-callback": () => setTurnstileToken(""),
+          "error-callback": () => setTurnstileToken(""),
+        });
+      })
+      .catch((error) => {
+        console.warn("[contact] failed to load Turnstile", error);
+      });
+
+    return () => {
+      cancelled = true;
+      if (window.turnstile && turnstileWidgetIdRef.current) {
+        try {
+          window.turnstile.remove(turnstileWidgetIdRef.current);
+        } catch {}
+      }
+      turnstileWidgetIdRef.current = null;
+      container.innerHTML = "";
+    };
+  }, [language, theme]);
+
+  const resetTurnstile = () => {
+    setTurnstileToken("");
+    if (
+      typeof window !== "undefined" &&
+      window.turnstile &&
+      turnstileWidgetIdRef.current
+    ) {
+      try {
+        window.turnstile.reset(turnstileWidgetIdRef.current);
+      } catch {}
+    }
+  };
 
   const contactSchema = z.object({
     name: z
@@ -200,54 +327,48 @@ const Contact = () => {
       return;
     }
 
-    setIsSubmitting(true);
-
-    // Persist the message in Supabase (contacts table).
-    void (async () => {
-      try {
-        await supabase.from("contacts").insert([
-          {
-            name: validatedData.name,
-            email: validatedData.email,
-            subject: validatedData.subject,
-            message: validatedData.message,
-          },
-        ]);
-      } catch {}
-    })();
-
-    const emailConfigured =
-      EMAILJS_SERVICE_ID && EMAILJS_TEMPLATE_ID && EMAILJS_PUBLIC_KEY;
-
-    if (!emailConfigured) {
-      // Configure PUBLIC_EMAILJS_SERVICE_ID, PUBLIC_EMAILJS_TEMPLATE_ID and
-      // PUBLIC_EMAILJS_PUBLIC_KEY in your .env to enable email delivery.
-      console.warn("EmailJS env vars not configured (PUBLIC_EMAILJS_*)");
+    if (!turnstileToken) {
       toast({
         title: t("contact.error"),
         variant: "destructive",
         duration: 5000,
       });
-      setIsSubmitting(false);
       return;
     }
 
+    setIsSubmitting(true);
+
     try {
-      await emailjs.send(
-        EMAILJS_SERVICE_ID,
-        EMAILJS_TEMPLATE_ID,
-        {
-          from_name: validatedData.name,
-          from_email: validatedData.email,
+      const response = await fetch("/api/contact", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          name: validatedData.name,
+          email: validatedData.email,
           subject: validatedData.subject,
           message: validatedData.message,
-        },
-        EMAILJS_PUBLIC_KEY,
-      );
+          website: formData.website,
+          turnstileToken,
+        }),
+      });
 
-      toast({ title: t("contact.success"), duration: 5000 });
-      resetForm();
-      markSubmitted();
+      if (response.ok) {
+        toast({ title: t("contact.success"), duration: 5000 });
+        resetForm();
+        markSubmitted();
+      } else if (response.status === 429) {
+        toast({
+          title: t("contact.cooldown").replace("{n}", "60"),
+          variant: "destructive",
+          duration: 4000,
+        });
+      } else {
+        toast({
+          title: t("contact.error"),
+          variant: "destructive",
+          duration: 5000,
+        });
+      }
     } catch {
       toast({
         title: t("contact.error"),
@@ -256,6 +377,7 @@ const Contact = () => {
       });
     } finally {
       setIsSubmitting(false);
+      resetTurnstile();
     }
   };
 
@@ -395,6 +517,13 @@ const Contact = () => {
                     autoComplete="off"
                   />
                 </div>
+
+                {TURNSTILE_SITE_KEY && (
+                  <div
+                    ref={turnstileContainerRef}
+                    className="flex justify-center"
+                  />
+                )}
 
                 <Button
                   type="submit"

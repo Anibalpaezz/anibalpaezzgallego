@@ -7,6 +7,7 @@ import {
   isUuid,
   toBoolean,
 } from "@/lib/consent";
+import { getRateLimiter, isRateLimited } from "@/lib/rate-limit";
 import { supabaseAdmin } from "@/lib/supabase-server";
 
 export const prerender = false;
@@ -25,10 +26,14 @@ interface ConsentBody {
 const ALLOWED_ACTIONS_MESSAGE = "accept_all, reject_all, custom, withdrawn";
 const ALLOWED_METHODS_MESSAGE = "banner, settings_panel, api";
 
-function json(data: unknown, status: number = 200): Response {
+function json(
+  data: unknown,
+  status: number = 200,
+  headers: Record<string, string> = {},
+): Response {
   return new Response(JSON.stringify(data), {
     status,
-    headers: { "Content-Type": "application/json; charset=utf-8" },
+    headers: { "Content-Type": "application/json; charset=utf-8", ...headers },
   });
 }
 
@@ -40,6 +45,15 @@ export const POST: APIRoute = async ({ request }) => {
       { ok: false, error: "Content-Type must be application/json" },
       400,
     );
+  }
+
+  // Rate limit before parsing/validating the body. The key is the visitor IP
+  // as resolved by Cloudflare; an empty key (e.g. local dev) is never limited.
+  const ip = request.headers.get("cf-connecting-ip") ?? "";
+  if (await isRateLimited(getRateLimiter("CONSENT_LIMITER"), ip)) {
+    return json({ ok: false, error: "Too many requests" }, 429, {
+      "Retry-After": "60",
+    });
   }
 
   let body: ConsentBody;
@@ -83,9 +97,8 @@ export const POST: APIRoute = async ({ request }) => {
   }
 
   // Derive server-side (never trust the client for these).
-  const rawIp = request.headers.get("cf-connecting-ip");
   // Only pass a token the `INET` column can parse; otherwise leave it NULL.
-  const ipAddress = rawIp && isIp(rawIp) ? rawIp : null;
+  const ipAddress = ip && isIp(ip) ? ip : null;
   const userAgent = request.headers.get("user-agent") || null;
   // First tag of Accept-Language (VARCHAR(10) column).
   const browserLanguage =
