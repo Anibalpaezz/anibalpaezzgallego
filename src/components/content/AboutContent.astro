@@ -93,7 +93,7 @@ const skills = [
         <div class="flex flex-wrap gap-2">
           {
             ["SQL", "PostgreSQL", "MySQL", "MongoDB"].map((tech) => (
-              <span class="inline-flex items-center px-4 py-1.5 text-sm rounded-full bg-primary/10 text-primary border border-primary/30 transition-colors">
+              <span class="inline-flex items-center px-4 py-1.5 text-sm font-mono rounded-full bg-primary/10 text-primary border border-primary/30 transition-colors">
                 {tech}
               </span>
             ))
@@ -173,7 +173,7 @@ const skills = [
                   </svg>
                 )}
               </div>
-              <p class="text-2xl font-bold gradient-text">{s.value}</p>
+              <p class="text-2xl font-bold">{s.value}</p>
               <p class="text-sm text-muted-foreground mt-1">{s.label}</p>
             </div>
           ))
@@ -198,7 +198,7 @@ const skills = [
                 href={skill.url}
                 target="_blank"
                 rel="noopener noreferrer"
-                class="inline-flex items-center px-4 py-2 text-sm rounded-full bg-secondary text-secondary-foreground transition-all duration-200 hover:-translate-y-0.5 hover:scale-[1.02] hover:bg-primary hover:text-primary-foreground"
+                class="inline-flex items-center px-4 py-2 text-sm font-mono rounded-full bg-secondary text-secondary-foreground transition-all duration-200 hover:-translate-y-0.5 hover:scale-[1.02] hover:bg-primary hover:text-primary-foreground"
               >
                 {skill.name}
               </a>
@@ -306,7 +306,7 @@ const skills = [
                 )}
                 <p class="text-sm text-muted-foreground">{s.label}</p>
               </div>
-              <p class="text-2xl font-bold gradient-text tabular-nums">
+              <p class="text-2xl font-bold tabular-nums">
                 {formatNumber(s.raw, locale)}
               </p>
             </div>

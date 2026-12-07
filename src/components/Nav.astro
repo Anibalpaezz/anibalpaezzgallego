@@ -31,7 +31,7 @@ function isActive(itemPath: string): boolean {
 <nav class="fixed top-0 left-0 right-0 z-50 bg-background/80 backdrop-blur-md border-b border-border">
   <div class="container mx-auto px-4">
     <div class="flex items-center justify-between h-16">
-      <a href={localHref("/")} class="text-xl font-bold gradient-text">
+      <a href={localHref("/")} class="font-display text-2xl tracking-normal">
         {t(lang, "navBar.brand")}
       </a>
 
@@ -42,7 +42,7 @@ function isActive(itemPath: string): boolean {
             class:list={[
               "px-4 py-2 rounded-lg transition-colors",
               isActive(item.href)
-                ? "bg-primary text-primary-foreground"
+                ? "underline decoration-accent decoration-1 underline-offset-[6px] hover:bg-secondary"
                 : "hover:bg-secondary",
             ]}
           >
@@ -139,7 +139,7 @@ function isActive(itemPath: string): boolean {
             class:list={[
               "px-4 py-3 rounded-lg transition-colors",
               isActive(item.href)
-                ? "bg-primary text-primary-foreground"
+                ? "underline decoration-accent decoration-1 underline-offset-[6px] hover:bg-secondary"
                 : "hover:bg-secondary",
             ]}
           >

@@ -65,7 +65,7 @@ export const translations = {
     hero: {
       greeting: "Hola, soy",
       subtitle:
-        "Desarrollador Full Stack, gestor de bases de datos y estudiante de Ingeniería Informática",
+        "Analista técnico-funcional en BBVA CIB. Me muevo entre el código y el negocio, con el SQL como terreno favorito.",
       description: "",
       currentlyWorking: "Actualmente trabajo en",
       cta: "Ver Mi Trabajo",
@@ -212,9 +212,24 @@ export const translations = {
       },
     },
     work_together: {
-      title: "¿Te gustaría que charlásemos un rato?",
-      description: "Ponte en contacto conmigo y te responderé enseguida.",
+      title: "¿Hablamos?",
+      description: "Escríbeme y te respondo.",
       button: "Empieza una conversación",
+    },
+    now: {
+      title: "Ahora mismo",
+      work: {
+        label: "Trabajo",
+        text: "Analista técnico-funcional en un proyecto de CIB para BBVA: cumplimiento normativo, abuso de mercado y vigilancia de operaciones.",
+      },
+      study: {
+        label: "Estudios",
+        text: "Ingeniería Informática en la UNED, a distancia.",
+      },
+      focus: {
+        label: "Fuera del trabajo",
+        text: "Bases de datos, SQL y proyectos propios que subo a GitHub.",
+      },
     },
     myprojects: {
       project8: {
@@ -423,7 +438,8 @@ export const translations = {
     },
     hero: {
       greeting: "Hello, I'm",
-      subtitle: "Full-Stack Developer & Computer Engineering Student",
+      subtitle:
+        "Technical-functional analyst at BBVA CIB. I work between code and business, with SQL as my favourite ground.",
       description: "",
       currentlyWorking: "Currently working at",
       cta: "View My Work",
@@ -569,10 +585,24 @@ export const translations = {
       },
     },
     work_together: {
-      title: "Ready to work together?",
-      description:
-        "Let's create something amazing together. Get in touch and let's discuss your project.",
+      title: "Shall we talk?",
+      description: "Write to me and I'll get back to you.",
       button: "Start a Conversation",
+    },
+    now: {
+      title: "Right now",
+      work: {
+        label: "Work",
+        text: "Technical-functional analyst on a CIB project for BBVA: regulatory compliance, market abuse and trade surveillance.",
+      },
+      study: {
+        label: "Studies",
+        text: "Computer Engineering at UNED, distance learning.",
+      },
+      focus: {
+        label: "Outside work",
+        text: "Databases, SQL and personal projects I upload to GitHub.",
+      },
     },
     myprojects: {
       project8: {
@@ -779,7 +809,8 @@ export const translations = {
     },
     hero: {
       greeting: "Bonjour, je suis",
-      subtitle: "Développeur Full-Stack & Étudiant en Ingénierie Informatique",
+      subtitle:
+        "Analyste technico-fonctionnel chez BBVA CIB. J'évolue entre le code et le métier, avec SQL comme terrain de prédilection.",
       description: "",
       currentlyWorking: "Je travaille actuellement chez",
       cta: "Voir Mon Travail",
@@ -928,10 +959,24 @@ export const translations = {
       },
     },
     work_together: {
-      title: "Prêt à travailler ensemble?",
-      description:
-        "Créons quelque chose d'incroyable ensemble. Contactez-moi et parlons de votre projet.",
+      title: "On en parle ?",
+      description: "Écrivez-moi et je vous réponds.",
       button: "Commencer une conversation",
+    },
+    now: {
+      title: "En ce moment",
+      work: {
+        label: "Travail",
+        text: "Analyste technico-fonctionnel sur un projet CIB pour BBVA : conformité réglementaire, abus de marché et surveillance des transactions.",
+      },
+      study: {
+        label: "Études",
+        text: "Génie informatique à l'UNED, à distance.",
+      },
+      focus: {
+        label: "En dehors du travail",
+        text: "Bases de données, SQL et projets personnels que je publie sur GitHub.",
+      },
     },
     myprojects: {
       project8: {
@@ -1140,7 +1185,8 @@ export const translations = {
     },
     hero: {
       greeting: "Hallo, ich bin",
-      subtitle: "Full-Stack-Entwickler & Informatikstudent",
+      subtitle:
+        "Technisch-funktionaler Analyst bei BBVA CIB. Ich bewege mich zwischen Code und Geschäft, mit SQL als Lieblingsgebiet.",
       description: "",
       currentlyWorking: "Ich arbeite derzeit bei",
       cta: "Siehe Meine Arbeit",
@@ -1291,10 +1337,24 @@ export const translations = {
       },
     },
     work_together: {
-      title: "Bereit, zusammenzuarbeiten?",
-      description:
-        "Lass uns gemeinsam etwas Unglaubliches schaffen. Kontaktiere mich und lass uns über dein Projekt sprechen.",
+      title: "Sprechen wir?",
+      description: "Schreiben Sie mir, ich melde mich.",
       button: "Ein Gespräch beginnen",
+    },
+    now: {
+      title: "Gerade jetzt",
+      work: {
+        label: "Arbeit",
+        text: "Technisch-funktionaler Analyst in einem CIB-Projekt für BBVA: regulatorische Compliance, Marktmissbrauch und Handelsüberwachung.",
+      },
+      study: {
+        label: "Studium",
+        text: "Informatik an der UNED, im Fernstudium.",
+      },
+      focus: {
+        label: "Außerhalb der Arbeit",
+        text: "Datenbanken, SQL und eigene Projekte, die ich auf GitHub veröffentliche.",
+      },
     },
     myprojects: {
       project8: {
@@ -1500,7 +1560,8 @@ export const translations = {
     },
     hero: {
       greeting: "你好，我是",
-      subtitle: "全栈开发者 & 计算机工程专业学生",
+      subtitle:
+        "BBVA CIB 的技术功能分析师。我在代码与业务之间工作，SQL 是我最擅长的领域。",
       description: "",
       currentlyWorking: "目前任职于",
       cta: "查看我的作品",
@@ -1641,9 +1702,24 @@ export const translations = {
       },
     },
     work_together: {
-      title: "准备好合作了吗？",
-      description: "让我们共同创造卓越成果。联系我，聊聊您的项目。",
+      title: "聊聊吗？",
+      description: "给我写信，我会回复你。",
       button: "开始对话",
+    },
+    now: {
+      title: "目前",
+      work: {
+        label: "工作",
+        text: "在 BBVA 的 CIB 项目中担任技术功能分析师：合规监管、市场滥用与交易监控。",
+      },
+      study: {
+        label: "学习",
+        text: "在 UNED 远程攻读计算机工程。",
+      },
+      focus: {
+        label: "工作之外",
+        text: "数据库、SQL，以及我发布到 GitHub 的个人项目。",
+      },
     },
     myprojects: {
       project8: {

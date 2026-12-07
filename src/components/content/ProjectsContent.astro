@@ -1,6 +1,7 @@
 ---
 import { t } from "@/lib/t";
 import ProjectCard from "@/components/content/ProjectCard.astro";
+import ProjectRow from "@/components/content/ProjectRow.astro";
 import PropinasCard from "@/components/content/PropinasCard.astro";
 
 export interface Props {
@@ -16,7 +17,6 @@ interface Project {
   tags: string[];
   liveUrl: string;
   githubUrl: string;
-  featured: boolean;
 }
 
 const projects: Project[] = [
@@ -26,8 +26,7 @@ const projects: Project[] = [
     image: "/photos/ip-calc-logo.svg",
     tags: ["React", "TypeScript", "Vite", "Vitest"],
     liveUrl: "https://ip-calc-seven.vercel.app/",
-    githubUrl: "https://github.com/Anibalpaezz/IP-calculator",
-    featured: true,
+    githubUrl: "https://github.com/AnibalPaezz/IP-calculator",
   },
   {
     title: t(lang, "myprojects.project9.title"),
@@ -35,79 +34,50 @@ const projects: Project[] = [
     image: "/photos/club_atletismo_cover.svg",
     tags: ["Astro", "TypeScript", "React", "Supabase"],
     liveUrl: "https://club-atletismo-san-clemente.vercel.app",
-    githubUrl: "https://github.com/Anibalpaezz/club-atletismo-san-clemente",
-    featured: true,
+    githubUrl: "https://github.com/AnibalPaezz/club-atletismo-san-clemente",
   },
   {
     title: t(lang, "myprojects.project4.title"),
     description: t(lang, "myprojects.project4.description"),
     image: "/photos/GBM-logo.avif",
     tags: ["Astro", "TypeScript", "TMDB API", "Supabase"],
-    liveUrl: "https://github.com/Anibalpaezz/Golden-Bucket-Movies",
-    githubUrl: "https://github.com/Anibalpaezz/Golden-Bucket-Movies",
-    featured: true,
+    liveUrl: "https://github.com/AnibalPaezz/Golden-Bucket-Movies",
+    githubUrl: "https://github.com/AnibalPaezz/Golden-Bucket-Movies",
   },
   {
     title: t(lang, "myprojects.project5.title"),
     description: t(lang, "myprojects.project5.description"),
     image: "/photos/projects.avif",
     tags: ["PHP", "JavaScript", "HTML", "CSS"],
-    liveUrl: "https://github.com/Anibalpaezz/projects",
-    githubUrl: "https://github.com/Anibalpaezz/projects",
-    featured: false,
+    liveUrl: "https://github.com/AnibalPaezz/projects",
+    githubUrl: "https://github.com/AnibalPaezz/projects",
   },
   {
     title: t(lang, "myprojects.project1.title"),
     description: t(lang, "myprojects.project1.description"),
     image: "/photos/stock_stir_logo.avif",
     tags: ["React", "JavaScript", "PostgreSQL", "Supabase"],
-    liveUrl: "https://github.com/Anibalpaezz/Stock-Stir",
-    githubUrl: "https://github.com/Anibalpaezz/Stock-Stir",
-    featured: false,
+    liveUrl: "https://github.com/AnibalPaezz/Stock-Stir",
+    githubUrl: "https://github.com/AnibalPaezz/Stock-Stir",
   },
   {
     title: t(lang, "myprojects.project2.title"),
     description: t(lang, "myprojects.project2.description"),
     image: "/photos/PDFEditor.avif",
     tags: ["Python"],
-    liveUrl: "https://github.com/Anibalpaezz/Automation-programs",
-    githubUrl: "https://github.com/Anibalpaezz/Automation-programs",
-    featured: false,
+    liveUrl: "https://github.com/AnibalPaezz/Automation-programs",
+    githubUrl: "https://github.com/AnibalPaezz/Automation-programs",
   },
 ];
 
-// Calcula el número de columnas que hace que la cuadrícula quede lo más
-// cuadrada posible: sin celdas vacías si se puede, con filas y columnas
-// equilibradas y, en caso de empate, con más columnas.
-function bestColumns(count: number): number {
-  let best = 1;
-  let bestEmpty = Infinity;
-  let bestDiff = Infinity;
-  for (let c = 1; c <= count; c++) {
-    const rows = Math.ceil(count / c);
-    const empty = rows * c - count;
-    const diff = Math.abs(rows - c);
-    if (
-      empty < bestEmpty ||
-      (empty === bestEmpty && diff < bestDiff) ||
-      (empty === bestEmpty && diff === bestDiff && c > best)
-    ) {
-      bestEmpty = empty;
-      bestDiff = diff;
-      best = c;
-    }
-  }
-  return best;
-}
-
-const columns = Math.min(3, bestColumns(projects.length));
-const mdColumns = Math.min(2, columns);
+const featured = projects.slice(0, 2);
+const rest = projects.slice(2);
 ---
 
 <div class="min-h-screen py-16 md:py-24">
   <div class="container mx-auto px-4 md:px-8">
-    <div class="max-w-2xl mx-auto text-center mb-12 animate-fade-in">
-      <h1 class="text-3xl md:text-5xl font-bold mb-3 tracking-tight">
+    <div class="max-w-7xl mx-auto mb-12 animate-fade-in">
+      <h1 class="font-display text-4xl md:text-6xl mb-3 tracking-normal">
         {t(lang, "projects.title")}
       </h1>
       <p class="text-base md:text-lg text-muted-foreground">
@@ -115,29 +85,16 @@ const mdColumns = Math.min(2, columns);
       </p>
     </div>
 
-    <div
-      class="proj-grid max-w-7xl mx-auto grid gap-6"
-      style={`--cols-lg: ${columns}; --cols-md: ${mdColumns};`}
-    >
-      {projects.map((project) => <ProjectCard lang={lang} project={project} />)}
+    <div class="max-w-7xl mx-auto grid gap-6 md:grid-cols-2">
+      {featured.map((project) => <ProjectCard lang={lang} project={project} />)}
+    </div>
+
+    <div class="max-w-7xl mx-auto mt-12">
+      {rest.map((project, i) => (
+        <ProjectRow lang={lang} project={project} index={i + 1} />
+      ))}
     </div>
 
     <PropinasCard lang={lang} />
   </div>
 </div>
-
-<style>
-  :global(.proj-grid) {
-    grid-template-columns: repeat(1, minmax(0, 1fr));
-  }
-  @media (min-width: 768px) {
-    :global(.proj-grid) {
-      grid-template-columns: repeat(var(--cols-md, 2), minmax(0, 1fr));
-    }
-  }
-  @media (min-width: 1024px) {
-    :global(.proj-grid) {
-      grid-template-columns: repeat(var(--cols-lg, 3), minmax(0, 1fr));
-    }
-  }
-</style>
