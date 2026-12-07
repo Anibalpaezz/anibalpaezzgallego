@@ -162,7 +162,7 @@ const Blog = () => {
     <div className="min-h-screen py-24">
       <div className="container mx-auto px-4">
         <div className="max-w-3xl mx-auto text-center mb-16 animate-fade-in">
-          <h1 className="text-4xl md:text-5xl font-bold mb-4">
+          <h1 className="text-4xl md:text-5xl font-display mb-4">
             {t("blog.title")}
           </h1>
           <p className="text-xl text-muted-foreground mb-4">

@@ -4,6 +4,12 @@ import "@fontsource/inter/500.css";
 import "@fontsource/inter/600.css";
 import "@fontsource/inter/700.css";
 import "@fontsource/inter/800.css";
+import "@fontsource/fraunces/500.css";
+import "@fontsource/fraunces/600.css";
+import "@fontsource/instrument-sans/600.css";
+import "@fontsource/instrument-sans/700.css";
+import "@fontsource/geist-sans/600.css";
+import "@fontsource/geist-sans/700.css";
 import "../styles/global.css";
 import CookieConsent from "@/react/CookieConsent";
 import { seoMeta, canonicalUrl, routeKeyFromPath, t } from "@/lib/t";
@@ -123,6 +129,8 @@ const websiteLd = JSON.stringify({
         document.documentElement.classList.remove("light", "dark");
         document.documentElement.classList.add(theme);
         document.documentElement.classList.add("js");
+        /* TEMP: selector de fuente de pruebas */
+        try { var f = localStorage.getItem("theme_font"); if (f) document.documentElement.setAttribute("data-font", f); } catch (e) {}
       })();
     </script>
 

@@ -274,7 +274,7 @@ const Contact = () => {
           <div className="w-16 h-16 bg-gradient-primary rounded-full flex items-center justify-center mx-auto mb-6">
             <Mail className="h-8 w-8 text-white" />
           </div>
-          <h1 className="text-4xl md:text-5xl font-bold mb-4">
+          <h1 className="text-4xl md:text-5xl font-display mb-4">
             {t("contact.title")}
           </h1>
           <p className="text-xl text-muted-foreground">

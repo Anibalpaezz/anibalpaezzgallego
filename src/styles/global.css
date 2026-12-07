@@ -40,6 +40,8 @@
   --radius-lg: var(--radius);
   --radius-md: calc(var(--radius) - 2px);
   --radius-sm: calc(var(--radius) - 4px);
+
+  --font-display: var(--display-family);
 }
 
 /* ── 3. Valores HSL exactos de tu paleta original ── */
@@ -67,6 +69,28 @@
   --input: 240 6% 90%;
   --ring: 250 70% 55%;
   --radius: 0.375rem;
+  --display-family: "Inter", system-ui, sans-serif;
+  --display-weight: 700;
+  --display-tracking: -0.03em;
+}
+
+/* Variantes de tipografía de títulos (data-font en <html>) */
+html[data-font="fraunces"] {
+  --display-family: "Fraunces", Georgia, serif;
+  --display-weight: 600;
+  --display-tracking: -0.02em;
+}
+
+html[data-font="instrument-sans"] {
+  --display-family: "Instrument Sans", system-ui, sans-serif;
+  --display-weight: 700;
+  --display-tracking: -0.03em;
+}
+
+html[data-font="geist"] {
+  --display-family: "Geist Sans", system-ui, sans-serif;
+  --display-weight: 700;
+  --display-tracking: -0.04em;
 }
 
 /* Variables para el modo oscuro */
@@ -116,6 +140,12 @@ body {
 }
 
 /* ── 5. Clases Utilitarias Personalizadas (Tu Diseño Original) ── */
+
+/* Tipografía de títulos: familia desde @theme, peso y tracking desde variables */
+.font-display {
+  font-weight: var(--display-weight);
+  letter-spacing: var(--display-tracking);
+}
 
 /* Fondos de acento en color sólido (se mantienen los nombres de clase) */
 .bg-gradient-primary {
