@@ -47,6 +47,7 @@ export const translations = {
       toggleTheme: "Cambiar tema",
       changeLanguage: "Cambiar idioma",
       toggleMenu: "Abrir menú",
+      toggleSnow: "Activar o desactivar la nieve",
       logo: "logo",
     },
     notFound: {
@@ -406,6 +407,7 @@ export const translations = {
       toggleTheme: "Toggle theme",
       changeLanguage: "Change language",
       toggleMenu: "Toggle menu",
+      toggleSnow: "Toggle snow",
       logo: "logo",
     },
     notFound: {
@@ -762,6 +764,7 @@ export const translations = {
       toggleTheme: "Changer de thème",
       changeLanguage: "Changer de langue",
       toggleMenu: "Ouvrir le menu",
+      toggleSnow: "Activer ou désactiver la neige",
       logo: "logo",
     },
     notFound: {
@@ -1123,6 +1126,7 @@ export const translations = {
       toggleTheme: "Design wechseln",
       changeLanguage: "Sprache ändern",
       toggleMenu: "Menü öffnen",
+      toggleSnow: "Schnee ein- oder ausschalten",
       logo: "Logo",
     },
     notFound: {
@@ -1483,6 +1487,7 @@ export const translations = {
       toggleTheme: "切换主题",
       changeLanguage: "切换语言",
       toggleMenu: "打开菜单",
+      toggleSnow: "开启或关闭雪花效果",
       logo: "标志",
     },
     notFound: {

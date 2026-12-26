@@ -18,6 +18,7 @@ const { lang, project } = Astro.props;
 ---
 
 <div
+  data-snow=""
   class:list={[
     "reveal overflow-hidden rounded-xl border bg-card flex flex-col group transition-[transform,border-color,box-shadow] duration-300 hover:-translate-y-0.5 hover:border-primary/40",
     project.featured ? "border-primary/30" : "border-border",

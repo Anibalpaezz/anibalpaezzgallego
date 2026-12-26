@@ -1,6 +1,7 @@
 /// <reference types="astro/client" />
 
 import { OPEN_SETTINGS_EVENT } from "@/lib/consent";
+import { initSnow } from "@/scripts/snow";
 
 // ── Theme ──
 (function () {
@@ -148,3 +149,6 @@ document
   );
   els.forEach((el) => obs.observe(el));
 })();
+
+// ── Seasonal snowfall (December 1 – January 6) ──
+initSnow();

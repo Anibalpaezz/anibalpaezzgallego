@@ -14,9 +14,11 @@ Production: <https://anibalpaezzgallego.com>
   the `/blog`, `/contact`, GitHub heatmap, delivery-tips card/viewer and
   cookie-consent UI.
 - **Styling:** Tailwind CSS v4 (via `@tailwindcss/vite`) with a custom
-  light/dark HSL theme plus seasonal accent themes (spring/summer/autumn/winter,
+  light/dark HSL theme, seasonal accent themes (spring/summer/autumn/winter,
   resolved from `localStorage` or the current date in `src/lib/seasonTheme.ts`)
-  and hand-written utilities in `src/styles/global.css`.
+  and hand-written utilities in `src/styles/global.css`. A Christmas snowfall
+  (`src/scripts/snow.ts`, detection in `src/lib/christmas.ts`) runs
+  automatically from December 1st to January 6th.
 - **i18n:** 5 locales — `es` (default), `en`, `fr`, `de`, `zh`. Copy lives in
   `src/lib/translations.ts` and is read at build time with `t(lang, key)`
   (`.astro` pages) and at runtime with `LanguageContext` (React islands).
@@ -93,6 +95,24 @@ commits and language breakdown for `@Anibalpaezz`. It uses the GraphQL API when
 `GITHUB_TOKEN` is set (required for calendar data) and falls back to the public
 REST API otherwise. `/about` renders the data through the `GithubHeatmap`
 island plus stat cards.
+
+## Seasonal snowfall
+
+During the Christmas season (December 1 – January 6, Europe/Madrid) the site
+automatically enables a discreet interactive snowfall (`src/scripts/snow.ts`,
+detection in `src/lib/christmas.ts`):
+
+- Small, slow flakes fall across the page on a fixed canvas.
+- Snow settles and builds up on the top edge of any element marked with
+  `data-snow` (optional value caps the height in px, e.g. `data-snow="8"`).
+- Moving the pointer pushes flakes and settled snow; dragging across snow (or an
+  existing snowball) rolls a growing snowball that can be picked up, thrown,
+  bounces, melts, and bursts on a hard landing.
+- It respects `prefers-reduced-motion` (disabled), adapts to light/dark themes,
+  and pauses while the tab is hidden. A snowflake button in the nav
+  (visible only during the season) turns it off/on and remembers the choice in
+  `localStorage` (`snow_enabled`).
+- Preview/test any time of year with `?snow=1` (or force off with `?snow=0`).
 
 ## Environment variables
 

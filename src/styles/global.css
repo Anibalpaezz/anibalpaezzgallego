@@ -400,6 +400,26 @@ html[data-season="invierno"].dark {
   color: hsl(45 30% 60%);
 }
 
+/* ── 9b. Nieve navideña (canvas overlay + cursor) ── */
+#snowfall-canvas {
+  position: fixed;
+  inset: 0;
+  width: 100vw;
+  height: 100vh;
+  z-index: 40;
+  pointer-events: none;
+}
+
+html[data-snow-cursor="grab"],
+html[data-snow-cursor="grab"] * {
+  cursor: grab !important;
+}
+
+html[data-snow-cursor="grabbing"],
+html[data-snow-cursor="grabbing"] * {
+  cursor: grabbing !important;
+}
+
 /* ── 10. Reduced motion ── */
 @media (prefers-reduced-motion: reduce) {
   html {

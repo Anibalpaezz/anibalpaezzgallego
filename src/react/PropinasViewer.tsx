@@ -134,6 +134,7 @@ export default function PropinasViewer({ lang }: PropinasViewerProps) {
 
         <div
           ref={cardRef}
+          data-snow=""
           className="mx-auto max-w-6xl animate-slide-up rounded-xl border border-border bg-card p-4 sm:p-6"
         >
           <div className="mb-4 flex flex-wrap items-center gap-3">
