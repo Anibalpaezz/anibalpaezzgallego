@@ -815,6 +815,25 @@ class SnowController {
 
   // ── Simulation ───────────────────────────────────────────────────────────
 
+  /**
+   * Snow keeps building up slowly and constantly on every visible surface,
+   * even when no flake happens to land on it.
+   */
+  private accumulateSnow(dt: number): void {
+    for (const s of this.surfaces.values()) {
+      if (!s.visible) continue;
+      const n = s.cols.length;
+      if (n === 0) continue;
+      for (let i = 0; i < n; i++) {
+        const col = s.cols[i];
+        if (col >= s.maxCap) continue;
+        // Slightly uneven drift so caps keep a soft, natural shape.
+        const gain = dt * (0.22 + Math.random() * 0.3);
+        s.cols[i] = Math.min(s.maxCap, col + gain);
+      }
+    }
+  }
+
   private updateFlakes(dt: number): void {
     const wind = Math.sin(this.elapsed * 0.0002) * 5;
     const pointer = this.pointer;
@@ -1171,6 +1190,7 @@ class SnowController {
     }
 
     this.updateSurfaceRects();
+    this.accumulateSnow(dt);
     this.updateFlakes(dt);
     this.updateBalls(dt);
     this.updateCrumbs(dt);
