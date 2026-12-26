@@ -28,7 +28,7 @@ function isActive(itemPath: string): boolean {
 }
 ---
 
-<nav class="fixed top-0 left-0 right-0 z-50 bg-background/80 backdrop-blur-md border-b border-border">
+<nav class="site-nav fixed top-0 left-0 right-0 z-50 bg-background/80 backdrop-blur-md border-b border-border">
   <div class="container mx-auto px-4">
     <div class="flex items-center justify-between h-16">
       <a href={localHref("/")} class="text-xl font-display text-primary">
@@ -39,10 +39,11 @@ function isActive(itemPath: string): boolean {
         {navItems.map((item) => (
           <a
             href={localHref(item.href)}
+            aria-current={isActive(item.href) ? "page" : undefined}
             class:list={[
               "px-4 py-2 rounded-lg transition-colors",
               isActive(item.href)
-                ? "bg-primary text-primary-foreground"
+                ? "text-foreground underline decoration-primary decoration-2 underline-offset-8"
                 : "hover:bg-secondary",
             ]}
           >
@@ -162,10 +163,11 @@ function isActive(itemPath: string): boolean {
         {navItems.map((item) => (
           <a
             href={localHref(item.href)}
+            aria-current={isActive(item.href) ? "page" : undefined}
             class:list={[
               "px-4 py-3 rounded-lg transition-colors",
               isActive(item.href)
-                ? "bg-primary text-primary-foreground"
+                ? "border-l-2 border-primary text-foreground"
                 : "hover:bg-secondary",
             ]}
           >

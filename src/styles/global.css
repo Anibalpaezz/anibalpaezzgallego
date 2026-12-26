@@ -7,6 +7,20 @@
   navigation: auto;
 }
 
+/* La barra fija y el botón de volver arriba no se animan al cambiar de página. */
+::view-transition-group(site-nav),
+::view-transition-group(scroll-top) {
+  animation: none;
+}
+
+.site-nav {
+  view-transition-name: site-nav;
+}
+
+#scroll-top {
+  view-transition-name: scroll-top;
+}
+
 /* ── 2. Mapa de variables para que Tailwind las reconozca como clases ── */
 @theme {
   --color-background: hsl(var(--background));
@@ -172,12 +186,13 @@ body {
 
 /* Primavera: brote/menta con acento rosa floral */
 html[data-season="primavera"] {
-  --primary: 158 55% 45%;
+  --primary: 158 55% 33%;
   --primary-light: 158 55% 55%;
   --primary-dark: 158 55% 35%;
   --accent: 350 80% 70%;
   --accent-light: 350 80% 80%;
-  --ring: 158 55% 45%;
+  --accent-foreground: 0 0% 10%;
+  --ring: 158 55% 33%;
   --gh-level-0: 158 20% 90%;
   --gh-level-1: 158 45% 82%;
   --gh-level-2: 158 50% 65%;
@@ -192,8 +207,10 @@ html[data-season="primavera"].dark {
   --primary: 158 55% 55%;
   --primary-light: 158 55% 65%;
   --primary-dark: 158 55% 45%;
+  --primary-foreground: 0 0% 10%;
   --accent: 350 80% 75%;
   --accent-light: 350 80% 85%;
+  --accent-foreground: 0 0% 10%;
   --ring: 158 55% 55%;
   --gh-level-0: 158 15% 18%;
   --gh-level-1: 158 40% 28%;
@@ -204,12 +221,13 @@ html[data-season="primavera"].dark {
 
 /* Verano: azul océano con acento coral y amarillo solar */
 html[data-season="verano"] {
-  --primary: 175 90% 35%;
+  --primary: 175 90% 27%;
   --primary-light: 175 90% 45%;
   --primary-dark: 175 90% 28%;
   --accent: 358 85% 62%;
   --accent-light: 358 85% 72%;
-  --ring: 175 90% 35%;
+  --accent-foreground: 0 0% 10%;
+  --ring: 175 90% 27%;
   --gh-level-0: 175 25% 88%;
   --gh-level-1: 175 45% 78%;
   --gh-level-2: 175 60% 60%;
@@ -224,8 +242,10 @@ html[data-season="verano"].dark {
   --primary: 175 90% 45%;
   --primary-light: 175 90% 55%;
   --primary-dark: 175 90% 35%;
+  --primary-foreground: 0 0% 10%;
   --accent: 358 85% 68%;
   --accent-light: 358 85% 78%;
+  --accent-foreground: 0 0% 10%;
   --ring: 175 90% 45%;
   --gh-level-0: 175 15% 18%;
   --gh-level-1: 175 40% 26%;
@@ -236,13 +256,14 @@ html[data-season="verano"].dark {
 
 /* Otoño: terracota cálido con acento ocre y secundario vino */
 html[data-season="otono"] {
-  --primary: 16 60% 48%;
+  --primary: 16 60% 47%;
   --primary-light: 16 60% 58%;
   --primary-dark: 16 60% 38%;
   --accent: 38 75% 52%;
   --accent-secondary: 346 60% 32%;
   --accent-light: 38 75% 62%;
-  --ring: 16 60% 48%;
+  --accent-foreground: 0 0% 10%;
+  --ring: 16 60% 47%;
   --gh-level-0: 16 15% 90%;
   --gh-level-1: 16 35% 82%;
   --gh-level-2: 16 45% 68%;
@@ -257,8 +278,10 @@ html[data-season="otono"].dark {
   --primary: 16 60% 58%;
   --primary-light: 16 60% 68%;
   --primary-dark: 16 60% 48%;
+  --primary-foreground: 0 0% 10%;
   --accent: 38 75% 62%;
   --accent-light: 38 75% 72%;
+  --accent-foreground: 0 0% 10%;
   --ring: 16 60% 58%;
   --gh-level-0: 16 15% 18%;
   --gh-level-1: 16 30% 30%;
@@ -290,8 +313,10 @@ html[data-season="invierno"].dark {
   --primary: 210 40% 55%;
   --primary-light: 210 40% 65%;
   --primary-dark: 210 40% 45%;
+  --primary-foreground: 0 0% 10%;
   --accent: 160 35% 50%;
   --accent-light: 160 35% 60%;
+  --accent-foreground: 0 0% 10%;
   --ring: 210 40% 55%;
   --gh-level-0: 210 15% 17%;
   --gh-level-1: 210 30% 28%;
