@@ -72,6 +72,12 @@ interface Snowball {
   meltAt: number | null;
 }
 
+interface Snowplow {
+  surface: SnowSurface;
+  x: number;
+  speed: number;
+}
+
 interface PointerState {
   x: number;
   y: number;
@@ -185,6 +191,10 @@ class SnowController {
   private crumbs: Crumb[] = [];
   private balls: Snowball[] = [];
   private heldBall: Snowball | null = null;
+  private plow: Snowplow | null = null;
+  private plowQueue: SnowSurface[] = [];
+  private plowPressure = 0;
+  private plowCooldown = 5;
   private pointer: PointerState = {
     x: -9999,
     y: -9999,
@@ -220,6 +230,10 @@ class SnowController {
     this.pointer.vy = 0;
     this.setCursorHint("");
   };
+  private onDragStart = (event: DragEvent) => {
+    // Don't let images/links start a native drag while rolling a snowball.
+    if (this.heldBall || this.pointer.down) event.preventDefault();
+  };
   private onBlur = () => {
     this.releaseHeldBall();
     this.pointer.active = false;
@@ -253,12 +267,13 @@ class SnowController {
       passive: true,
     });
     window.addEventListener("pointerdown", this.onPointerDown, {
-      passive: true,
+      passive: false,
     });
     window.addEventListener("pointerup", this.onPointerUp, { passive: true });
     window.addEventListener("pointercancel", this.onPointerUp, {
       passive: true,
     });
+    window.addEventListener("dragstart", this.onDragStart, true);
     this.root.addEventListener("pointerleave", this.onPointerLeave, {
       passive: true,
     });
@@ -278,6 +293,7 @@ class SnowController {
     window.removeEventListener("pointerdown", this.onPointerDown);
     window.removeEventListener("pointerup", this.onPointerUp);
     window.removeEventListener("pointercancel", this.onPointerUp);
+    window.removeEventListener("dragstart", this.onDragStart, true);
     this.root.removeEventListener("pointerleave", this.onPointerLeave);
     window.removeEventListener("blur", this.onBlur);
     this.canvas.remove();
@@ -286,6 +302,8 @@ class SnowController {
     this.flakes = [];
     this.crumbs = [];
     this.balls = [];
+    this.plow = null;
+    this.plowQueue = [];
   }
 
   // ── Canvas / surfaces ────────────────────────────────────────────────────
@@ -464,7 +482,7 @@ class SnowController {
       const h = this.columnHeightAt(s, x);
       if (h <= bestHeight) continue;
       const top = s.y - h;
-      if (y < top - 9 || y > s.y + 9) continue;
+      if (y < top - 10 || y > s.y + 4) continue;
       best = s;
       bestHeight = h;
     }
@@ -546,6 +564,7 @@ class SnowController {
       const dx = b.x - x;
       const dy = b.y - y;
       if (dx * dx + dy * dy > (b.r + 5) * (b.r + 5)) continue;
+      event.preventDefault();
       b.held = true;
       b.restingOn = null;
       b.meltAt = null;
@@ -563,6 +582,7 @@ class SnowController {
     if (!surface) return;
     const h = this.columnHeightAt(surface, x);
     if (h < 0.8) return;
+    event.preventDefault();
     const ball = this.createBall(x, Math.min(y, surface.y - 2), 3.2);
     ball.held = true;
     this.heldBall = ball;
@@ -797,6 +817,26 @@ class SnowController {
     }
   }
 
+  /** Break a snowball against a page border: chunks fly inwards and fall. */
+  private shatterBall(ball: Snowball, wall: "left" | "right" | "top"): void {
+    const count = 12 + Math.round(ball.r * 0.8);
+    for (let i = 0; i < count; i++) {
+      let vx = (Math.random() - 0.5) * 160;
+      let vy = -Math.random() * 90;
+      if (wall === "left") vx = 25 + Math.random() * 130;
+      else if (wall === "right") vx = -25 - Math.random() * 130;
+      else vy = 30 + Math.random() * 100;
+      this.spawnCrumb(
+        ball.x,
+        ball.y,
+        vx,
+        vy,
+        0.8 + Math.random() * 1.2,
+        0.55 + Math.random() * 0.55,
+      );
+    }
+  }
+
   private burstBall(ball: Snowball): void {
     const count = 14 + Math.round(ball.r * 0.6);
     for (let i = 0; i < count; i++) {
@@ -916,6 +956,96 @@ class SnowController {
     }
   }
 
+  /** Snowplow: clear snow caps when too much snow has piled up. */
+  private updatePlow(dt: number): void {
+    if (this.plowCooldown > 0)
+      this.plowCooldown = Math.max(0, this.plowCooldown - dt);
+
+    if (!this.plow) {
+      let mass = 0;
+      let capacity = 0;
+      for (const s of this.surfaces.values()) {
+        if (!s.visible || s.cols.length === 0) continue;
+        const n = s.cols.length;
+        capacity += n * s.maxCap;
+        for (let i = 0; i < n; i++) mass += s.cols[i];
+      }
+      const ratio = capacity > 0 ? mass / capacity : 0;
+      if (ratio > 0.68) this.plowPressure += dt;
+      else this.plowPressure = Math.max(0, this.plowPressure - dt * 0.5);
+
+      if (this.plowPressure > 1.2 && this.plowCooldown === 0) this.startPlow();
+      return;
+    }
+
+    const p = this.plow;
+    const s = p.surface;
+    if (!s.el.isConnected || !s.visible || s.cols.length === 0) {
+      this.advancePlow();
+      return;
+    }
+
+    p.x += p.speed * dt;
+    this.plowClear(s, p.x);
+    if (p.x > s.right + 30) this.advancePlow();
+  }
+
+  private startPlow(): void {
+    const queue: SnowSurface[] = [];
+    for (const s of this.surfaces.values()) {
+      if (!s.visible || s.cols.length === 0) continue;
+      let total = 0;
+      for (let i = 0; i < s.cols.length; i++) total += s.cols[i];
+      if (total / s.cols.length > 0.8) queue.push(s);
+    }
+    if (queue.length === 0) return;
+    queue.sort((a, b) => a.y - b.y || a.left - b.left);
+    this.plowQueue = queue;
+    this.plowPressure = 0;
+    this.plowCooldown = 16;
+    const first = this.plowQueue.shift();
+    if (!first) return;
+    this.plow = { surface: first, x: first.left - 30, speed: 190 };
+  }
+
+  private advancePlow(): void {
+    let next = this.plowQueue.shift();
+    while (
+      next &&
+      (!next.el.isConnected || !next.visible || next.cols.length === 0)
+    ) {
+      next = this.plowQueue.shift();
+    }
+    if (next) this.plow = { surface: next, x: next.left - 30, speed: 190 };
+    else {
+      this.plow = null;
+      this.plowQueue = [];
+      this.plowCooldown = 16;
+      this.plowPressure = 0;
+    }
+  }
+
+  private plowClear(s: SnowSurface, frontX: number): void {
+    const n = s.cols.length;
+    for (let i = 0; i < n; i++) {
+      const cx = s.left + (i + 0.5) * s.cellW;
+      if (cx > frontX - 4) break;
+      const col = s.cols[i];
+      if (col <= 0.03) continue;
+      s.cols[i] = 0;
+      if (Math.random() < 0.45) {
+        this.spawnCrumb(
+          cx,
+          s.y - col * 0.6,
+          15 + Math.random() * 55,
+          -18 - Math.random() * 32,
+          0.7 + Math.random() * 0.8,
+          0.5 + Math.random() * 0.4,
+        );
+      }
+    }
+  }
+
   private updateBalls(dt: number): void {
     const pointerSpeed = Math.hypot(this.pointer.vx, this.pointer.vy);
     for (let i = this.balls.length - 1; i >= 0; i--) {
@@ -988,8 +1118,27 @@ class SnowController {
         }
       }
 
+      // Page borders act like walls: a snowball hitting one shatters and falls.
+      if (!remove && !ball.restingOn) {
+        let wall: "left" | "right" | "top" | null = null;
+        if (ball.x - ball.r <= 0) wall = "left";
+        else if (ball.x + ball.r >= this.width) wall = "right";
+        else if (ball.y - ball.r <= 0 && ball.vy < 0) wall = "top";
+        if (wall) {
+          if (wall === "left") ball.x = ball.r;
+          else if (wall === "right") ball.x = this.width - ball.r;
+          else ball.y = ball.r;
+          this.shatterBall(ball, wall);
+          remove = true;
+        }
+      }
+
+      if (remove) {
+        this.balls.splice(i, 1);
+        continue;
+      }
+
       if (
-        remove ||
         ball.y - ball.r > this.height + 40 ||
         ball.x < -80 ||
         ball.x > this.width + 80
@@ -1112,6 +1261,75 @@ class SnowController {
     ctx.globalAlpha = 1;
   }
 
+  private drawPlow(dark: boolean): void {
+    const p = this.plow;
+    if (!p) return;
+    const s = p.surface;
+    if (!s.visible) return;
+    const ctx = this.ctx;
+    const bob = Math.sin(this.elapsed * 17) * 0.35;
+    ctx.save();
+    ctx.translate(p.x, s.y + 1.2 + bob);
+
+    // Plow blade at the front (facing right).
+    ctx.beginPath();
+    ctx.moveTo(3, 0);
+    ctx.lineTo(8, -1);
+    ctx.lineTo(14, -16);
+    ctx.lineTo(9, -16);
+    ctx.closePath();
+    ctx.fillStyle = dark ? "#cbd5e1" : "#94a3b8";
+    ctx.fill();
+    ctx.strokeStyle = dark ? "#64748b" : "#475569";
+    ctx.lineWidth = 1;
+    ctx.stroke();
+
+    // Truck bed.
+    ctx.fillStyle = dark ? "#d97706" : "#ea8a0c";
+    ctx.fillRect(-23, -12, 15, 8);
+    // Cab.
+    ctx.beginPath();
+    ctx.roundRect(-9, -19, 14, 15, 2);
+    ctx.fill();
+    // Window.
+    ctx.fillStyle = dark ? "#bfdbfe" : "#e0f2fe";
+    ctx.fillRect(-6, -17, 8, 6);
+    // Highlight stripe.
+    ctx.fillStyle = dark ? "#fbbf24" : "#f7b955";
+    ctx.fillRect(-23, -9, 28, 1.5);
+
+    // Flashing beacon.
+    const flash = Math.sin(this.elapsed * 12) > 0;
+    ctx.beginPath();
+    ctx.arc(-2, -21, 2, 0, TAU);
+    ctx.fillStyle = flash ? "#fde047" : "#f59e0b";
+    ctx.fill();
+    if (flash) {
+      ctx.globalAlpha = 0.35;
+      ctx.beginPath();
+      ctx.arc(-2, -21, 5, 0, TAU);
+      ctx.fill();
+      ctx.globalAlpha = 1;
+    }
+
+    // Wheels (spin with travel).
+    const spin = p.x * 0.22;
+    ctx.fillStyle = "#1e293b";
+    for (const wx of [-18, -3]) {
+      ctx.beginPath();
+      ctx.arc(wx, -3.4, 3.8, 0, TAU);
+      ctx.fill();
+      ctx.strokeStyle = dark ? "#94a3b8" : "#cbd5e1";
+      ctx.lineWidth = 1;
+      ctx.beginPath();
+      ctx.moveTo(wx + Math.cos(spin) * 2.2, -3.4 + Math.sin(spin) * 2.2);
+      ctx.lineTo(wx - Math.cos(spin) * 2.2, -3.4 - Math.sin(spin) * 2.2);
+      ctx.stroke();
+    }
+
+    ctx.restore();
+  }
+
   private drawBalls(dark: boolean): void {
     if (this.balls.length === 0) return;
     const ctx = this.ctx;
@@ -1160,6 +1378,7 @@ class SnowController {
     ctx.clearRect(0, 0, this.width, this.height);
     const dark = this.root.classList.contains("dark");
     this.drawCaps(dark);
+    this.drawPlow(dark);
     this.drawCrumbs(dark);
     this.drawBalls(dark);
     this.drawFlakes(dark);
@@ -1192,8 +1411,17 @@ class SnowController {
     this.updateSurfaceRects();
     this.accumulateSnow(dt);
     this.updateFlakes(dt);
+    this.updatePlow(dt);
     this.updateBalls(dt);
     this.updateCrumbs(dt);
+    if (
+      this.pointer.active &&
+      !this.pointer.down &&
+      !this.heldBall &&
+      this.frame % 6 === 0
+    ) {
+      this.updateCursorHint(this.pointer.x, this.pointer.y);
+    }
     if (this.frame % 4 === 0) {
       for (const s of this.surfaces.values()) {
         if (s.visible) this.smoothSurface(s);

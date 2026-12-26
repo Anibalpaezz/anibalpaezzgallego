@@ -103,11 +103,14 @@ automatically enables a discreet interactive snowfall (`src/scripts/snow.ts`,
 detection in `src/lib/christmas.ts`):
 
 - Small, slow flakes fall across the page on a fixed canvas.
-- Snow settles and builds up on the top edge of any element marked with
-  `data-snow` (optional value caps the height in px, e.g. `data-snow="8"`).
+- Snow settles and builds up continuously on the top edge of any element marked
+  with `data-snow` (optional value caps the height in px, e.g. `data-snow="8"`).
 - Moving the pointer pushes flakes and settled snow; dragging across snow (or an
   existing snowball) rolls a growing snowball that can be picked up, thrown,
-  bounces, melts, and bursts on a hard landing.
+  bounces, melts, and bursts on a hard landing. The page borders act as walls
+  that shatter the ball back into falling snow.
+- When too much snow piles up, a small snowplow drives across the snow caps and
+  clears them.
 - It respects `prefers-reduced-motion` (disabled), adapts to light/dark themes,
   and pauses while the tab is hidden. A snowflake button in the nav
   (visible only during the season) turns it off/on and remembers the choice in
