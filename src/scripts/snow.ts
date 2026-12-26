@@ -36,6 +36,9 @@ interface SnowSurface {
   right: number;
   cellW: number;
   cols: Float32Array;
+  /** Per-column depth multiplier (0..1) so caps form uneven drifts. */
+  profile: Float32Array;
+  seed: number;
   maxCap: number;
   visible: boolean;
 }
@@ -72,10 +75,27 @@ interface Snowball {
   meltAt: number | null;
 }
 
-interface Snowplow {
+interface PlowTarget {
   surface: SnowSurface;
+  dir: 1 | -1;
+}
+
+interface Snowplow {
   x: number;
+  y: number;
+  dir: 1 | -1;
+  state: "drop" | "drive" | "hop" | "exit";
+  surface: SnowSurface | null;
+  target: PlowTarget | null;
+  vy: number;
   speed: number;
+  hopT: number;
+  hopDur: number;
+  hopX0: number;
+  hopY0: number;
+  hopX1: number;
+  hopY1: number;
+  hopArc: number;
 }
 
 interface PointerState {
@@ -91,6 +111,12 @@ interface PointerState {
 
 function clamp(value: number, min: number, max: number): number {
   return value < min ? min : value > max ? max : value;
+}
+
+/** Deterministic 0..1 pseudo-random value used for stable snow texture. */
+function hash(value: number): number {
+  const v = Math.sin(value * 12.9898 + 78.233) * 43758.5453;
+  return v - Math.floor(v);
 }
 
 function readSnowQuery(): boolean | null {
@@ -192,7 +218,7 @@ class SnowController {
   private balls: Snowball[] = [];
   private heldBall: Snowball | null = null;
   private plow: Snowplow | null = null;
-  private plowQueue: SnowSurface[] = [];
+  private plowQueue: PlowTarget[] = [];
   private plowPressure = 0;
   private plowCooldown = 5;
   private pointer: PointerState = {
@@ -393,9 +419,65 @@ class SnowController {
       right: 0,
       cellW: CELL,
       cols: new Float32Array(0),
-      maxCap: Number.isFinite(custom) && custom > 0 ? Math.min(custom, 24) : 10,
+      profile: new Float32Array(0),
+      seed: Math.random() * 10000,
+      maxCap: Number.isFinite(custom) && custom > 0 ? Math.min(custom, 24) : 14,
       visible: false,
     };
+  }
+
+  /**
+   * Builds an uneven depth profile for a surface: a mix of soft drifts (mounds)
+   * and valleys so the cap reads as settled snow instead of a flat strip.
+   * Values are normalised so the tallest drift uses the full snow cap.
+   */
+  private buildProfile(n: number, seed: number): Float32Array {
+    const p = new Float32Array(n);
+    if (n === 0) return p;
+    const rnd = (k: number) => hash(seed * 0.0731 + k * 1.618);
+    const moundCount = clamp(Math.round(n / 30), 1, 5);
+    const mounds: Array<{ c: number; inv: number; amp: number }> = [];
+    for (let k = 0; k < moundCount; k++) {
+      const c =
+        (0.08 + (0.84 * (k + 0.25 + rnd(k * 3 + 1) * 0.5)) / moundCount) * n;
+      const width = n * (0.05 + rnd(k * 3 + 2) * 0.1);
+      mounds.push({
+        c,
+        inv: 1 / (2 * width * width),
+        amp: 0.5 + rnd(k * 3 + 3) * 0.5,
+      });
+    }
+    const ph1 = rnd(41) * TAU;
+    const ph2 = rnd(42) * TAU;
+    const f1 = 0.26 + rnd(43) * 0.32;
+    const f2 = 0.85 + rnd(44) * 0.75;
+    let maxV = 0;
+    for (let i = 0; i < n; i++) {
+      let mound = 0;
+      for (const m of mounds) {
+        const d = i - m.c;
+        const g = Math.exp(-d * d * m.inv) * m.amp;
+        // Sum separate peaks so real valleys appear between the drifts.
+        if (g > 0.01) mound += g;
+      }
+      const rolling =
+        0.3 + 0.13 * Math.sin(i * f1 + ph1) + 0.07 * Math.sin(i * f2 + ph2);
+      const grain =
+        Math.sin(i * 1.9 + seed * 0.11) * 0.06 +
+        Math.sin(i * 0.74 + seed * 0.37) * 0.035;
+      const v = rolling + mound * 0.82 + grain;
+      p[i] = v;
+      if (v > maxV) maxV = v;
+    }
+    if (maxV > 0) {
+      for (let i = 0; i < n; i++) p[i] = clamp(p[i] / maxV, 0.24, 1);
+    }
+    return p;
+  }
+
+  private columnCap(s: SnowSurface, i: number): number {
+    const p = s.profile[i];
+    return s.maxCap * (p === undefined ? 1 : p);
   }
 
   private updateSurfaceRects(): void {
@@ -424,6 +506,7 @@ class SnowController {
           }
         }
         s.cols = next;
+        s.profile = this.buildProfile(n, s.seed);
       }
       s.cellW = n > 0 ? usable / n : CELL;
       s.visible =
@@ -459,7 +542,9 @@ class SnowController {
     for (const [offset, weight] of spread) {
       const i = c + offset;
       if (i < 0 || i >= n) continue;
-      s.cols[i] = Math.min(s.maxCap, s.cols[i] + amount * weight);
+      const cap = this.columnCap(s, i);
+      if (s.cols[i] >= cap) continue;
+      s.cols[i] = Math.min(cap, s.cols[i] + amount * weight);
     }
   }
 
@@ -469,7 +554,7 @@ class SnowController {
     const a = s.cols;
     for (let i = 1; i < n - 1; i++) {
       const avg = (a[i - 1] + a[i] + a[i + 1]) / 3;
-      a[i] += (avg - a[i]) * 0.06;
+      a[i] += (avg - a[i]) * 0.028;
     }
   }
 
@@ -865,11 +950,15 @@ class SnowController {
       const n = s.cols.length;
       if (n === 0) continue;
       for (let i = 0; i < n; i++) {
+        const p = s.profile[i];
+        const cap = s.maxCap * (p === undefined ? 1 : p);
         const col = s.cols[i];
-        if (col >= s.maxCap) continue;
-        // Slightly uneven drift so caps keep a soft, natural shape.
-        const gain = dt * (0.22 + Math.random() * 0.3);
-        s.cols[i] = Math.min(s.maxCap, col + gain);
+        if (col >= cap) continue;
+        // Growth is proportional to each column's depth: peaks and valleys
+        // rise together so the drift profile is visible from the start
+        // instead of clipping into a flat mesa when the plow arrives.
+        const gain = dt * (0.065 + Math.random() * 0.045) * cap;
+        s.cols[i] = Math.min(cap, col + gain);
       }
     }
   }
@@ -967,69 +1056,187 @@ class SnowController {
       for (const s of this.surfaces.values()) {
         if (!s.visible || s.cols.length === 0) continue;
         const n = s.cols.length;
-        capacity += n * s.maxCap;
-        for (let i = 0; i < n; i++) mass += s.cols[i];
+        for (let i = 0; i < n; i++) {
+          mass += s.cols[i];
+          capacity += this.columnCap(s, i);
+        }
       }
       const ratio = capacity > 0 ? mass / capacity : 0;
-      if (ratio > 0.68) this.plowPressure += dt;
+      if (ratio > 0.84) this.plowPressure += dt;
       else this.plowPressure = Math.max(0, this.plowPressure - dt * 0.5);
 
-      if (this.plowPressure > 1.2 && this.plowCooldown === 0) this.startPlow();
+      if (this.plowPressure > 1.1 && this.plowCooldown === 0) this.startPlow();
       return;
     }
 
     const p = this.plow;
-    const s = p.surface;
-    if (!s.el.isConnected || !s.visible || s.cols.length === 0) {
-      this.advancePlow();
+
+    if (p.state === "drop") {
+      const target = p.target;
+      if (!target || !this.isPlowSurface(target.surface)) {
+        this.finishPlow();
+        return;
+      }
+      const s = target.surface;
+      p.vy += 760 * dt;
+      p.y += p.vy * dt;
+      if (p.y >= s.y) {
+        p.y = s.y;
+        p.surface = s;
+        p.vy = 0;
+        p.state = "drive";
+      }
       return;
     }
 
-    p.x += p.speed * dt;
-    this.plowClear(s, p.x);
-    if (p.x > s.right + 30) this.advancePlow();
+    if (p.state === "hop") {
+      p.hopT += dt;
+      const t = clamp(p.hopT / p.hopDur, 0, 1);
+      const mt = 1 - t;
+      const midX = (p.hopX0 + p.hopX1) / 2;
+      const apexY = Math.min(p.hopY0, p.hopY1) - p.hopArc;
+      p.x = mt * mt * p.hopX0 + 2 * mt * t * midX + t * t * p.hopX1;
+      p.y = mt * mt * p.hopY0 + 2 * mt * t * apexY + t * t * p.hopY1;
+      if (t >= 1) {
+        const target = p.target;
+        if (target && this.isPlowSurface(target.surface)) {
+          p.y = target.surface.y;
+          p.surface = target.surface;
+          p.state = "drive";
+        } else {
+          this.startNextPlowHop();
+        }
+      }
+      return;
+    }
+
+    if (p.state === "exit") {
+      // Keep driving across the page (instead of vanishing) until it leaves
+      // the viewport through the side it was already heading towards.
+      p.x += p.dir * p.speed * 1.15 * dt;
+      if (p.x < -70 || p.x > this.width + 70) this.finishPlow();
+      return;
+    }
+
+    // Driving along a snow cap.
+    const s = p.surface;
+    if (!s || !this.isPlowSurface(s)) {
+      this.startNextPlowHop();
+      return;
+    }
+    p.y = s.y;
+    p.x += p.dir * p.speed * dt;
+    this.plowClear(s, p.x, p.dir);
+    const pastEdge = p.dir === 1 ? p.x > s.right + 20 : p.x < s.left - 20;
+    if (pastEdge) this.startNextPlowHop();
+  }
+
+  private isPlowSurface(s: SnowSurface): boolean {
+    return s.el.isConnected && s.visible && s.cols.length > 0;
   }
 
   private startPlow(): void {
-    const queue: SnowSurface[] = [];
+    const pending: SnowSurface[] = [];
     for (const s of this.surfaces.values()) {
       if (!s.visible || s.cols.length === 0) continue;
       let total = 0;
-      for (let i = 0; i < s.cols.length; i++) total += s.cols[i];
-      if (total / s.cols.length > 0.8) queue.push(s);
+      let capacity = 0;
+      for (let i = 0; i < s.cols.length; i++) {
+        total += s.cols[i];
+        capacity += this.columnCap(s, i);
+      }
+      if (capacity > 0 && total / capacity > 0.5) pending.push(s);
     }
-    if (queue.length === 0) return;
-    queue.sort((a, b) => a.y - b.y || a.left - b.left);
-    this.plowQueue = queue;
+    if (pending.length === 0) return;
+    pending.sort((a, b) => a.y - b.y || a.left - b.left);
+
+    // Group surfaces into visual rows and sweep them in a back-and-forth
+    // route, so the plow drives continuously across the whole page.
+    const rows: SnowSurface[][] = [];
+    for (const s of pending) {
+      const row = rows[rows.length - 1];
+      if (row && Math.abs(row[0].y - s.y) <= 26) row.push(s);
+      else rows.push([s]);
+    }
+    const route: PlowTarget[] = [];
+    rows.forEach((row, rowIndex) => {
+      const dir: 1 | -1 = rowIndex % 2 === 0 ? 1 : -1;
+      row.sort((a, b) => (dir === 1 ? a.left - b.left : b.left - a.left));
+      for (const surface of row) route.push({ surface, dir });
+    });
+    const first = route.shift();
+    if (!first) return;
+    this.plowQueue = route;
     this.plowPressure = 0;
     this.plowCooldown = 16;
-    const first = this.plowQueue.shift();
-    if (!first) return;
-    this.plow = { surface: first, x: first.left - 30, speed: 190 };
+    const s = first.surface;
+    const inset = Math.min(26, s.right - s.left - 4);
+    const entryX = first.dir === 1 ? s.left + inset : s.right - inset;
+    this.plow = {
+      x: entryX,
+      y: -34,
+      dir: first.dir,
+      state: "drop",
+      surface: null,
+      target: first,
+      vy: 40,
+      speed: 190,
+      hopT: 0,
+      hopDur: 0.5,
+      hopX0: entryX,
+      hopY0: -34,
+      hopX1: entryX,
+      hopY1: s.y,
+      hopArc: 0,
+    };
   }
 
-  private advancePlow(): void {
+  private startNextPlowHop(): void {
+    const p = this.plow;
+    if (!p) return;
     let next = this.plowQueue.shift();
-    while (
-      next &&
-      (!next.el.isConnected || !next.visible || next.cols.length === 0)
-    ) {
+    while (next && !this.isPlowSurface(next.surface)) {
       next = this.plowQueue.shift();
     }
-    if (next) this.plow = { surface: next, x: next.left - 30, speed: 190 };
-    else {
-      this.plow = null;
-      this.plowQueue = [];
-      this.plowCooldown = 16;
-      this.plowPressure = 0;
+    if (!next) {
+      // Drive off into the void instead of vanishing in place.
+      p.state = "exit";
+      p.surface = null;
+      p.target = null;
+      p.vy = 30;
+      return;
     }
+    const s = next.surface;
+    const inset = Math.min(26, s.right - s.left - 4);
+    const x1 = next.dir === 1 ? s.left + inset : s.right - inset;
+    const y1 = s.y;
+    const dx = x1 - p.x;
+    const dy = y1 - p.y;
+    const dist = Math.hypot(dx, dy);
+    p.target = next;
+    p.dir = next.dir;
+    p.state = "hop";
+    p.hopT = 0;
+    p.hopDur = clamp(dist / 300, 0.28, 0.85);
+    p.hopX0 = p.x;
+    p.hopY0 = p.y;
+    p.hopX1 = x1;
+    p.hopY1 = y1;
+    p.hopArc = 18 + Math.min(42, Math.abs(dx) * 0.11);
   }
 
-  private plowClear(s: SnowSurface, frontX: number): void {
+  private finishPlow(): void {
+    this.plow = null;
+    this.plowQueue = [];
+    this.plowCooldown = 16;
+    this.plowPressure = 0;
+  }
+
+  private plowClear(s: SnowSurface, x: number, dir: 1 | -1): void {
     const n = s.cols.length;
     for (let i = 0; i < n; i++) {
       const cx = s.left + (i + 0.5) * s.cellW;
-      if (cx > frontX - 4) break;
+      if (dir === 1 ? cx > x + 4 : cx < x - 4) continue;
       const col = s.cols[i];
       if (col <= 0.03) continue;
       s.cols[i] = 0;
@@ -1037,7 +1244,7 @@ class SnowController {
         this.spawnCrumb(
           cx,
           s.y - col * 0.6,
-          15 + Math.random() * 55,
+          dir * (15 + Math.random() * 55),
           -18 - Math.random() * 32,
           0.7 + Math.random() * 0.8,
           0.5 + Math.random() * 0.4,
@@ -1212,15 +1419,15 @@ class SnowController {
       for (let i = 0; i < n; i++) if (s.cols[i] > max) max = s.cols[i];
       if (max < 0.15) continue;
 
-      const baseY = s.y + 0.75;
+      const baseY = s.y + 1.1;
       const m = n + 2;
       const px = (i: number) =>
         i === 0 ? s.left : i === n + 1 ? s.right : s.left + (i - 0.5) * s.cellW;
       const py = (i: number) =>
         i === 0
-          ? baseY - s.cols[0] * 0.45
+          ? baseY - s.cols[0] * 0.5
           : i === n + 1
-            ? baseY - s.cols[n - 1] * 0.45
+            ? baseY - s.cols[n - 1] * 0.5
             : baseY - s.cols[i - 1];
 
       ctx.beginPath();
@@ -1237,13 +1444,69 @@ class SnowController {
       ctx.lineTo(s.right, baseY);
       ctx.closePath();
 
-      ctx.fillStyle = dark
-        ? "rgba(228, 240, 255, 0.9)"
-        : "rgba(244, 250, 255, 0.98)";
+      // The drift casts a short soft shadow onto the element underneath, which
+      // makes the layer read as thick even over light backgrounds.
+      const shadow = ctx.createLinearGradient(0, baseY, 0, baseY + 3.5);
+      shadow.addColorStop(
+        0,
+        dark ? "rgba(8, 16, 32, 0.35)" : "rgba(48, 78, 128, 0.2)",
+      );
+      shadow.addColorStop(1, "rgba(48, 78, 128, 0)");
+      ctx.fillStyle = shadow;
+      ctx.fillRect(s.left, baseY, s.right - s.left, 3.5);
+
+      // Top-to-bottom shading gives the drift volume: bright crest, cool base.
+      const grad = ctx.createLinearGradient(0, baseY - max, 0, baseY);
+      if (dark) {
+        grad.addColorStop(0, "rgba(255, 255, 255, 0.99)");
+        grad.addColorStop(0.42, "rgba(232, 243, 255, 0.96)");
+        grad.addColorStop(0.78, "rgba(194, 216, 244, 0.94)");
+        grad.addColorStop(1, "rgba(154, 186, 228, 0.92)");
+      } else {
+        grad.addColorStop(0, "rgba(255, 255, 255, 1)");
+        grad.addColorStop(0.4, "rgba(243, 249, 255, 0.99)");
+        grad.addColorStop(0.75, "rgba(206, 223, 246, 0.98)");
+        grad.addColorStop(1, "rgba(163, 190, 228, 0.97)");
+      }
+      ctx.fillStyle = grad;
       ctx.fill();
+
+      // Speckled grain (cool shadow flecks + bright crystals) for texture.
+      ctx.save();
+      ctx.clip();
+      for (let i = 0; i < n; i++) {
+        const h = s.cols[i];
+        if (h < 1.2) continue;
+        const usable = h - 1.4;
+        if (usable <= 0.6) continue;
+        const r1 = hash(i * 1.13 + s.seed * 0.017);
+        const r2 = hash(i * 2.71 + s.seed * 0.031);
+        const r3 = hash(i * 0.57 + s.seed * 0.043);
+        const colTop = s.y - h;
+        const cx = s.left + (i + r1) * s.cellW;
+        if (r2 > 0.3) {
+          const cy = colTop + 1.2 + r3 * usable;
+          ctx.globalAlpha = 0.32 + r1 * 0.36;
+          ctx.fillStyle = dark ? "#8fb2e0" : "#6f93c4";
+          ctx.beginPath();
+          ctx.arc(cx, cy, 0.45 + r2 * 0.55, 0, TAU);
+          ctx.fill();
+        }
+        if (r3 > 0.5) {
+          const cy = colTop + 1.6 + r2 * Math.max(0.4, usable - 0.8);
+          ctx.globalAlpha = 0.6 + r1 * 0.4;
+          ctx.fillStyle = "#ffffff";
+          ctx.beginPath();
+          ctx.arc(cx + (r2 - 0.5) * 1.6, cy, 0.4 + r1 * 0.5, 0, TAU);
+          ctx.fill();
+        }
+      }
+      ctx.globalAlpha = 1;
+      ctx.restore();
+
       ctx.strokeStyle = dark
-        ? "rgba(190, 216, 248, 0.28)"
-        : "rgba(100, 134, 182, 0.55)";
+        ? "rgba(196, 220, 248, 0.42)"
+        : "rgba(78, 110, 158, 0.68)";
       ctx.stroke();
     }
   }
@@ -1264,14 +1527,13 @@ class SnowController {
   private drawPlow(dark: boolean): void {
     const p = this.plow;
     if (!p) return;
-    const s = p.surface;
-    if (!s.visible) return;
     const ctx = this.ctx;
-    const bob = Math.sin(this.elapsed * 17) * 0.35;
+    const bob = p.state === "drive" ? Math.sin(this.elapsed * 17) * 0.35 : 0;
     ctx.save();
-    ctx.translate(p.x, s.y + 1.2 + bob);
+    ctx.translate(p.x, p.y + 1.2 + bob);
+    if (p.dir === -1) ctx.scale(-1, 1);
 
-    // Plow blade at the front (facing right).
+    // Plow blade at the front (truck is drawn facing right).
     ctx.beginPath();
     ctx.moveTo(3, 0);
     ctx.lineTo(8, -1);
@@ -1313,7 +1575,7 @@ class SnowController {
     }
 
     // Wheels (spin with travel).
-    const spin = p.x * 0.22;
+    const spin = p.state === "drive" ? p.x * 0.22 : this.elapsed * 12;
     ctx.fillStyle = "#1e293b";
     for (const wx of [-18, -3]) {
       ctx.beginPath();
@@ -1422,7 +1684,7 @@ class SnowController {
     ) {
       this.updateCursorHint(this.pointer.x, this.pointer.y);
     }
-    if (this.frame % 4 === 0) {
+    if (this.frame % 6 === 0) {
       for (const s of this.surfaces.values()) {
         if (s.visible) this.smoothSurface(s);
       }

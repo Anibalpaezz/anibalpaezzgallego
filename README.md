@@ -104,13 +104,16 @@ detection in `src/lib/christmas.ts`):
 
 - Small, slow flakes fall across the page on a fixed canvas.
 - Snow settles and builds up continuously on the top edge of any element marked
-  with `data-snow` (optional value caps the height in px, e.g. `data-snow="8"`).
+  with `data-snow` (optional value caps the peak height in px, e.g.
+  `data-snow="8"`). Each surface gets its own uneven drifts and texture, so the
+  layer keeps volume instead of flattening into a strip.
 - Moving the pointer pushes flakes and settled snow; dragging across snow (or an
   existing snowball) rolls a growing snowball that can be picked up, thrown,
   bounces, melts, and bursts on a hard landing. The page borders act as walls
   that shatter the ball back into falling snow.
-- When too much snow piles up, a small snowplow drives across the snow caps and
-  clears them.
+- When too much snow piles up, a small snowplow drops in from the top of the
+  screen, drives along the snowy surfaces, hops between them, clears the caps
+  and drives off across the page.
 - It respects `prefers-reduced-motion` (disabled), adapts to light/dark themes,
   and pauses while the tab is hidden. A snowflake button in the nav
   (visible only during the season) turns it off/on and remembers the choice in
