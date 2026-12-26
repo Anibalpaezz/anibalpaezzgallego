@@ -2,43 +2,44 @@ export const translations = {
   es: {
     seo: {
       home: {
-        title: "Aníbal Páez Gallego | Portfolio",
+        title: "Aníbal Páez Gallego | Desarrollador full-stack",
         description:
-          "Portfolio de Aníbal Páez Gallego, desarrollador web full-stack especializado en React, TypeScript, Node.js y PostgreSQL.",
+          "Aníbal Páez Gallego, desarrollador full-stack. Backend, bases de datos y análisis funcional; proyectos con React, Node.js y PostgreSQL.",
       },
       about: {
-        title: "Sobre Mí | Aníbal Páez Gallego",
+        title: "Sobre mí | Aníbal Páez Gallego",
         description:
-          "Conoce más sobre Aníbal Páez Gallego: experiencia como desarrollador full-stack, especialización en bases de datos y formación.",
+          "Trayectoria de Aníbal Páez Gallego: desarrollo full-stack, bases de datos relacionales y formación en Ingeniería Informática.",
       },
       projects: {
         title: "Proyectos | Aníbal Páez Gallego",
         description:
-          "Selección de proyectos de Aníbal Páez Gallego: aplicaciones web, herramientas de automatización y más.",
+          "Proyectos de Aníbal Páez Gallego: una calculadora de subredes, la web del Club Atletismo San Clemente, un buscador de películas y herramientas de automatización.",
       },
       propinas: {
-        title: "Propinas de Repartidor | Aníbal Páez Gallego",
+        title: "Propinas de repartidor | Aníbal Páez Gallego",
         description:
           "Registro personal de las propinas que recogía mientras trabajaba como repartidor de Telepizza.",
       },
       resume: {
         title: "Currículum | Aníbal Páez Gallego",
         description:
-          "Experiencia laboral, educación y CV descargable de Aníbal Páez Gallego.",
+          "Experiencia laboral y formación de Aníbal Páez Gallego, con el currículum en PDF para descargar.",
       },
       blog: {
         title: "Blog | Aníbal Páez Gallego",
         description:
-          "Artículos y reflexiones sobre desarrollo, tecnología y bases de datos.",
+          "Notas de Aníbal Páez Gallego sobre desarrollo, PostgreSQL y frontend.",
       },
       contact: {
         title: "Contacto | Aníbal Páez Gallego",
         description:
-          "Ponte en contacto con Aníbal Páez Gallego para proyectos, colaboraciones o consultas.",
+          "Escríbele a Aníbal Páez Gallego si tienes un proyecto, una idea o una duda.",
       },
       "404": {
         title: "Página no encontrada | Aníbal Páez Gallego",
-        description: "La página que buscas no existe.",
+        description:
+          "Puede que el enlace haya cambiado o que la página ya no esté.",
       },
     },
     accessibility: {
@@ -51,11 +52,11 @@ export const translations = {
       logo: "logo",
     },
     notFound: {
-      message: "¡Ups! Página no encontrada",
+      message: "Vaya, esta página no existe",
       returnHome: "Volver al inicio",
     },
     navBar: {
-      brand: "Portfolio",
+      brand: "Aníbal Páez",
       home: "Inicio",
       about: "Sobre mí",
       projects: "Proyectos",
@@ -66,20 +67,20 @@ export const translations = {
     hero: {
       greeting: "Hola, soy",
       subtitle:
-        "Desarrollador Full Stack, gestor de bases de datos y estudiante de Ingeniería Informática",
+        "Desarrollador full-stack y estudiante de Ingeniería Informática. Me muevo entre el backend, las bases de datos y el análisis funcional.",
       description: "",
       currentlyWorking: "Actualmente trabajo en",
-      cta: "Ver Mi Trabajo",
+      cta: "Ver proyectos",
       contact: "Contactar",
     },
     about: {
-      title: "Sobre Mí",
+      title: "Sobre mí",
       subtitle:
-        "Soy desarrollador de software y estudiante de Ingeniería Informática en la UNED, con título en Desarrollo de Aplicaciones Web y experiencia en distintos ámbitos del desarrollo y la tecnología financiera. He desarrollado aplicaciones full-stack con React, Node.js, PostgreSQL y Supabase, participando tanto en el frontend como en la lógica de negocio y el diseño de bases de datos. Actualmente trabajo como analista técnico-funcional en proyectos de CIB para BBVA, donde combino el conocimiento técnico con el análisis funcional en sistemas de cumplimiento normativo, abuso de mercado y vigilancia de operaciones. Me interesa especialmente la aplicación de la tecnología al sector financiero y busco seguir creciendo en proyectos que combinen tecnología y negocio.",
-      skills: "Habilidades y Tecnologías",
-      dbTitle: "Especialización: Bases de Datos",
+        "Soy desarrollador de software y estudiante de Ingeniería Informática en la UNED. Vengo de Desarrollo de Aplicaciones Web y he tocado de todo: aplicaciones full-stack con React, Node.js, PostgreSQL y Supabase, y ahora sistemas de cumplimiento normativo y vigilancia de mercados. Trabajo como analista técnico-funcional en proyectos de CIB para BBVA, entre el desarrollo y el análisis funcional. Me tira el sector financiero y, sobre todo, tener los datos bien pensados antes de escribir la primera consulta.",
+      skills: "Habilidades y tecnologías",
+      dbTitle: "Especialización: bases de datos",
       dbDescription:
-        "Mi mayor interés técnico es el diseño, modelado y optimización de bases de datos relacionales. Trabajo con SQL a diario y disfruto especialmente del diseño de esquemas, escritura de consultas complejas y análisis de rendimiento.",
+        "Me gusta pensar cómo organizar los datos antes de escribir la primera consulta. Diseño esquemas, escribo SQL a diario y pierdo más tiempo del que debería mirando planes de ejecución.",
       githubTitle: "Actividad en GitHub",
       githubContributions: "Contribuciones (último año)",
       githubRepos: "Repositorios",
@@ -89,8 +90,7 @@ export const translations = {
       githubUpdated: "Actualizado",
       githubLess: "Menos",
       githubMore: "Más",
-      githubNoData:
-        "Sin datos de contribuciones. Define GITHUB_TOKEN en el entorno de build para generar el gráfico.",
+      githubNoData: "No hay datos de contribuciones disponibles ahora mismo.",
       statsTech: "Tecnologías",
       statsFocus: "Especialización",
       statsFormation: "Formación",
@@ -98,64 +98,67 @@ export const translations = {
       statsFormationValue: "DAW + Ing.",
     },
     projects: {
-      title: "Mis Proyectos",
-      subtitle: "Una selección de mi trabajo reciente",
-      viewProject: "Ver Proyecto",
-      viewCode: "Ver Código",
-      featured: "Proyecto Destacado",
+      title: "Proyectos",
+      subtitle:
+        "Algunas cosas que he ido construyendo, de la idea al despliegue.",
+      viewProject: "Ver proyecto",
+      viewCode: "Ver código",
+      featured: "Destacado",
     },
     resume: {
       title: "Currículum",
-      subtitle: "Descarga mi CV o visualízalo en línea",
+      subtitle: "Mi trayectoria en un PDF, lista para descargar.",
       download: "Descargar PDF",
-      experience: "Experiencia Laboral",
-      education: "Educación",
+      experience: "Experiencia laboral",
+      education: "Formación",
     },
     blog: {
       title: "Blog",
-      subtitle: "Reflexiones sobre desarrollo, tecnología y más",
-      readMore: "Leer Más",
+      subtitle:
+        "Notas sobre desarrollo, bases de datos y alguna que otra cosa.",
+      readMore: "Leer más",
       minutes: "min de lectura",
-      poweredBy: "Funciona con",
+      poweredBy: "Publicado en",
       fallback1: {
         title:
-          "Optimización de consultas PostgreSQL con Índices y EXPLAIN ANALYZE",
+          "Optimizar consultas de PostgreSQL con índices y EXPLAIN ANALYZE",
         excerpt:
-          "Una guía práctica para detectar cuellos de botella en consultas PostgreSQL usando EXPLAIN ANALYZE, índices parciales e índices de cobertura para acelerar tu base de datos.",
+          "Cómo uso EXPLAIN ANALYZE para encontrar cuellos de botella y cuándo merece la pena un índice parcial o de cobertura.",
       },
       fallback2: {
-        title: "React + TypeScript: patrones para aplicaciones escalables",
+        title: "React y TypeScript: cómo organizo proyectos que crecen",
         excerpt:
-          "Buenas prácticas para estructurar bases de código grandes de React + TypeScript: componentes compuestos, custom hooks y estrategias de tipado estricto que ahorran tiempo en producción.",
+          "Componentes compuestos, hooks propios y tipos estrictos: lo que uso para que un código React grande siga siendo fácil de tocar.",
       },
       fallback3: {
         title: "Supabase en producción: Row Level Security y Edge Functions",
         excerpt:
-          "Cómo configurar correctamente las políticas de Row Level Security en Supabase, combinarlas con Edge Functions y evitar los errores más comunes en entornos de producción.",
+          "Lo que he aprendido montando RLS y Edge Functions en Supabase: cómo encajar las políticas y qué errores evitar antes de desplegar.",
       },
     },
     contact: {
-      title: "Ponte en Contacto",
-      subtitle: "¿Tienes un proyecto en mente? ¡Hablemos!",
+      title: "Hablemos",
+      subtitle:
+        "¿Un proyecto, una idea o una duda? Escríbeme y te responderé lo antes posible.",
       name: "Nombre",
       namePlaceholder: "Tu nombre",
-      email: "Correo Electrónico",
-      emailPlaceholder: "tu.correo@ejemplo.com",
+      email: "Correo electrónico",
+      emailPlaceholder: "nombre@correo.com",
       subject: "Asunto",
-      subjectPlaceholder: "Consulta de proyecto",
+      subjectPlaceholder: "¿De qué quieres hablar?",
       message: "Mensaje",
-      messagePlaceholder: "Cuéntame sobre tu proyecto...",
-      send: "Enviar Mensaje",
+      messagePlaceholder: "Cuéntame qué tienes en mente…",
+      send: "Enviar mensaje",
       sending: "Enviando...",
-      success: "¡Mensaje enviado con éxito! Te responderé pronto.",
-      error: "Error al enviar el mensaje. Por favor, inténtalo de nuevo.",
-      cooldown: "Espera {n}s antes de enviar otro mensaje.",
+      success: "Mensaje enviado. Te responderé pronto.",
+      error: "No se pudo enviar el mensaje. Inténtalo de nuevo.",
+      cooldown: "Espera {n} s antes de enviar otro mensaje.",
       validation: {
         nameRequired: "El nombre es obligatorio",
         nameMin: "El nombre debe tener al menos 2 caracteres",
         nameMax: "El nombre debe tener menos de 100 caracteres",
         emailRequired: "El correo electrónico es obligatorio",
-        emailInvalid: "Por favor ingresa un correo válido",
+        emailInvalid: "Introduce un correo válido",
         subjectRequired: "El asunto es obligatorio",
         subjectMin: "El asunto debe tener al menos 3 caracteres",
         subjectMax: "El asunto debe tener menos de 150 caracteres",
@@ -166,7 +169,7 @@ export const translations = {
     },
     footer: {
       rights: "Todos los derechos reservados",
-      social: "Encuéntrame en",
+      social: "También estoy en",
       manageCookies: "Configurar cookies",
     },
     cookieBanner: {
@@ -199,74 +202,78 @@ export const translations = {
     features: {
       cleanCode: {
         title: "Bases de datos",
-        description: "Me gusta mucho administrar y diseñar bases de datos",
+        description:
+          "Diseño y optimizo bases de datos relacionales: modelado, consultas complejas y ajuste de rendimiento.",
       },
       modernDesign: {
         title: "Full Stack",
         description:
-          "Me gusta tanto el frontend como el backend, aunque tengo una especial predilección por el backend",
+          "Trabajo de punta a punta, aunque si tengo que elegir me quedo con el backend: APIs, lógica de negocio y datos.",
       },
       performance: {
-        title: "Aprendizaje Continuo",
+        title: "Aprendizaje continuo",
         description:
-          "Explorando constantemente nuevas tecnologías y expandiendo mi conjunto de habilidades",
+          "Sigo con Ingeniería Informática en la UNED y pruebo herramientas nuevas con proyectos propios.",
       },
     },
     work_together: {
-      title: "¿Te gustaría que charlásemos un rato?",
-      description: "Ponte en contacto conmigo y te responderé enseguida.",
-      button: "Empieza una conversación",
+      title: "¿Le damos una vuelta a tu idea?",
+      description:
+        "Cuéntame qué tienes en mente y te contesto en cuanto pueda.",
+      button: "Escríbeme",
     },
     myprojects: {
       project8: {
         title: "Calculadora de Subredes IPv4",
         description:
-          "Calculadora de subredes IPv4 con recálculo en tiempo real. Réplica moderna de ipcalc con React y TypeScript.",
+          "Calculadora de subredes IPv4 en el navegador, con cálculo instantáneo al cambiar los parámetros. Inspirada en ipcalc y hecha con React y TypeScript.",
       },
       project9: {
         title: "Club Atletismo San Clemente",
         description:
-          "Web oficial del Club Atletismo San Clemente. Escuela deportiva, competiciones, inscripciones, horarios y eventos de atletismo en San Clemente (Cuenca).",
+          "Web del Club Atletismo San Clemente: escuela deportiva, competiciones, inscripciones, horarios y eventos. Construida con Astro, React y Supabase.",
       },
       project1: {
         title: "Stock & Stir",
-        description: "Una aplicación web completa con React y Node.js.",
+        description:
+          "Proyecto full-stack con React, JavaScript y PostgreSQL sobre Supabase.",
       },
       project2: {
         title: "Herramientas de automatización",
         description:
-          "Diferentes programas de automatización para tareas como edición de PDFs, renombrado masivo y funciones de windows.",
+          "Scripts y utilidades para automatizar tareas repetitivas: editar PDFs, renombrar archivos en bloque y algún que otro atajo en Windows.",
       },
       project3: {
-        title: "Generador de Portafolios",
-        description: "Crea un portafolio impresionante en minutos.",
+        title: "Generador de portafolios",
+        description:
+          "Herramienta para montar un portafolio personal a partir de una plantilla y tus propios datos.",
       },
       project4: {
         title: "Golden Bucket Movies",
         description:
-          "Buscador de películas con Astro y la API de TMDB, con caché en Supabase. Búsqueda en tiempo real y detalles de cada película.",
+          "Buscador de películas hecho con Astro y la API de TMDB. Los resultados se cachean en Supabase para que la búsqueda vaya fina.",
       },
       project5: {
         title: "Proyectos varios",
         description:
-          "Diferentes proyectos personales y colaborativos en GitHub.",
+          "Ejercicios, pruebas de concepto y proyectos pequeños que voy subiendo a GitHub.",
       },
     },
     propinas: {
-      cardTitle: "Propinas de Repartidor",
+      cardTitle: "Propinas de repartidor",
       cardDescription:
         "Registro personal de las propinas que fui apuntando mientras trabajaba como repartidor de Telepizza: dónde, cuándo y cuánto.",
-      viewRecords: "Ver Registro",
-      totalAmount: "Total Ganado",
-      totalTips: "Propinas Recibidas",
-      averageTip: "Propina Media",
-      maxTip: "Propina Más Alta",
-      byShift: "Por Turno",
+      viewRecords: "Ver registro",
+      totalAmount: "Total ganado",
+      totalTips: "Propinas recibidas",
+      averageTip: "Propina media",
+      maxTip: "Propina más alta",
+      byShift: "Por turno",
       morning: "Mañana",
       afternoon: "Tarde",
       evening: "Noche",
-      recordsTitle: "Registro de Propinas",
-      recordsSubtitle: "Todas las propinas registradas",
+      recordsTitle: "Registro de propinas",
+      recordsSubtitle: "Todas las propinas apuntadas, con turno, pago y clima.",
       date: "Fecha",
       shift: "Turno",
       amount: "Cantidad",
@@ -287,31 +294,31 @@ export const translations = {
       selectFilter: "Filtrar",
     },
     work_experience1: {
-      title: "Repartidor en Moto",
+      title: "Repartidor en moto",
       period: "Junio 2023 - Junio 2026",
       description:
-        "Repartidor en moto para Telepizza, encargado de entregar pedidos a los clientes.",
+        "Reparto de pedidos en moto: rutas por la zona, trato directo con los clientes y turnos de mañana, tarde y noche.",
       achievements: {},
     },
     work_experience2: {
-      title: "Desarrollador Full-Stack",
+      title: "Desarrollador full-stack",
       period: "Febrero 2024 - Julio 2024",
       description:
-        "Desarrollador full-stack con tecnologías como React, Node.js, PostgreSQL y Supabase, desarrollando aplicaciones completas de principio a fin.",
+        "Desarrollo full-stack con React, Node.js, PostgreSQL y Supabase: interfaces, APIs y modelo de datos, de la idea a producción.",
       achievements: {},
     },
     work_experience3: {
-      title: "Analista Técnico-Funcional — BBVA CIB",
+      title: "Analista técnico-funcional · BBVA CIB",
       period: "Septiembre 2026 - Actualidad",
       description:
-        "Analista técnico-funcional en un proyecto de CIB para BBVA, con un rol híbrido entre el desarrollo técnico y el análisis funcional en sistemas críticos de cumplimiento normativo, abuso de mercado y vigilancia de operaciones.",
+        "Trabajo entre el análisis funcional y el desarrollo en proyectos de CIB para BBVA: sistemas de cumplimiento normativo, abuso de mercado y vigilancia de operaciones.",
       achievements: {},
     },
     work_experience4: {
-      title: "Becario Técnico-Funcional — BBVA CIB",
+      title: "Becario técnico-funcional · BBVA CIB",
       period: "Junio 2026 - Septiembre 2026",
       description:
-        "Prácticas en un proyecto de CIB para BBVA, con un rol híbrido entre el desarrollo técnico y el análisis funcional en sistemas críticos de cumplimiento normativo, abuso de mercado y vigilancia de operaciones.",
+        "Primera toma de contacto con el equipo: soporte al análisis funcional y al desarrollo en las mismas áreas de cumplimiento y vigilancia.",
       achievements: {},
     },
     education: {
@@ -320,41 +327,40 @@ export const translations = {
         institution: "UNED",
         period: "2024 - Actualidad",
         description:
-          "Actualmente cursando un grado en Ingeniería Informática en la Universidad Nacional de Educación a Distancia (UNED).",
+          "Grado en Ingeniería Informática a distancia por la UNED, compaginado con el trabajo.",
       },
       degree2: {
         title: "Grado superior en Desarrollo de Aplicaciones Web",
         institution: "IES Domenico Scarlatti",
         period: "2022 - 2024",
         description:
-          "Cursé el grado superior en Desarrollo de Aplicaciones Web en el IES Domenico Scarlatti, adquiriendo conocimientos en programación, diseño web y desarrollo de aplicaciones.",
+          "Desarrollo de Aplicaciones Web en el IES Domenico Scarlatti: programación, bases de datos y desarrollo web.",
       },
       degree3: {
         title: "Bachillerato Biológico",
         institution: "IES Alpajes",
         period: "2020 - 2022",
-        description:
-          "Bachillerato en la modalidad de Ciencias, rama Biológica.",
+        description: "Bachillerato de Ciencias, rama Biológica.",
       },
     },
     blogs: {
       blog1: {
-        title: "Construyendo Aplicaciones React Escalables",
+        title: "Cómo organizo una aplicación React grande",
         excerpt:
-          "Aprende las mejores prácticas para estructurar aplicaciones React a gran escala con TypeScript y herramientas modernas.",
-        slug: "construyendo-aplicaciones-react-escalables",
+          "Lo que uso en proyectos que crecen: componentes compuestos, hooks propios y tipos estrictos.",
+        slug: "como-organizo-una-aplicacion-react-grande",
       },
       blog2: {
-        title: "Entendiendo la Indexación en Bases de Datos",
+        title: "Qué hace un índice en PostgreSQL",
         excerpt:
-          "Una guía completa sobre cómo funciona la indexación en bases de datos y su importancia en el rendimiento de las consultas.",
-        slug: "entendiendo-la-indexacion-en-bases-de-datos",
+          "Cuándo un índice acelera una consulta, cuándo no sirve de nada y cómo comprobarlo con EXPLAIN.",
+        slug: "que-hace-un-indice-en-postgresql",
       },
       blog3: {
-        title: "Técnicas Modernas de CSS",
+        title: "CSS que uso a diario",
         excerpt:
-          "Explorando las últimas características de CSS y cómo utilizarlas para crear diseños responsivos y atractivos.",
-        slug: "tecnicas-modernas-de-css",
+          "Grid, container queries y unas pocas variables: lo que de verdad me ahorra tiempo maquetando.",
+        slug: "css-que-uso-a-diario",
       },
     },
   },
@@ -362,19 +368,19 @@ export const translations = {
   en: {
     seo: {
       home: {
-        title: "Aníbal Páez Gallego | Portfolio",
+        title: "Aníbal Páez Gallego | Full-stack developer",
         description:
-          "Portfolio of Aníbal Páez Gallego, full-stack web developer specialized in React, TypeScript, Node.js and PostgreSQL.",
+          "Aníbal Páez Gallego, full-stack developer. Backend, databases and functional analysis; projects built with React, Node.js and PostgreSQL.",
       },
       about: {
-        title: "About Me | Aníbal Páez Gallego",
+        title: "About me | Aníbal Páez Gallego",
         description:
-          "Learn more about Aníbal Páez Gallego: full-stack development experience, database specialization and education.",
+          "Aníbal Páez Gallego's background: full-stack development, relational databases and a Computer Engineering degree in progress.",
       },
       projects: {
         title: "Projects | Aníbal Páez Gallego",
         description:
-          "A selection of projects by Aníbal Páez Gallego: web apps, automation tools and more.",
+          "Projects by Aníbal Páez Gallego: an IPv4 subnet calculator, the San Clemente Athletics Club site, a movie search app and automation tools.",
       },
       propinas: {
         title: "Delivery Tips | Aníbal Páez Gallego",
@@ -384,21 +390,22 @@ export const translations = {
       resume: {
         title: "Resume | Aníbal Páez Gallego",
         description:
-          "Work experience, education and downloadable CV of Aníbal Páez Gallego.",
+          "Work experience and education of Aníbal Páez Gallego, with a downloadable PDF CV.",
       },
       blog: {
         title: "Blog | Aníbal Páez Gallego",
         description:
-          "Articles and thoughts about development, technology and databases.",
+          "Notes by Aníbal Páez Gallego on development, PostgreSQL and frontend work.",
       },
       contact: {
         title: "Contact | Aníbal Páez Gallego",
         description:
-          "Get in touch with Aníbal Páez Gallego for projects, collaborations or enquiries.",
+          "Email Aníbal Páez Gallego about a project, an idea or a quick question.",
       },
       "404": {
         title: "Page not found | Aníbal Páez Gallego",
-        description: "The page you are looking for does not exist.",
+        description:
+          "The link may have changed or the page may no longer exist.",
       },
     },
     accessibility: {
@@ -411,11 +418,11 @@ export const translations = {
       logo: "logo",
     },
     notFound: {
-      message: "Oops! Page not found",
+      message: "Sorry, this page doesn't exist",
       returnHome: "Return to Home",
     },
     navBar: {
-      brand: "Portfolio",
+      brand: "Aníbal Páez",
       home: "Home",
       about: "About Me",
       projects: "Projects",
@@ -425,20 +432,21 @@ export const translations = {
     },
     hero: {
       greeting: "Hello, I'm",
-      subtitle: "Full-Stack Developer & Computer Engineering Student",
+      subtitle:
+        "Full-stack developer and Computer Engineering student. I work across backends, databases and functional analysis.",
       description: "",
       currentlyWorking: "Currently working at",
-      cta: "View My Work",
-      contact: "Get In Touch",
+      cta: "See my projects",
+      contact: "Get in touch",
     },
     about: {
       title: "About Me",
       subtitle:
-        "I'm a software developer and Computer Engineering student at UNED, with a degree in Web Application Development and experience across software development and financial technology. I have built full-stack applications with React, Node.js, PostgreSQL and Supabase, working on everything from the frontend to business logic and database design. I currently work as a technical-functional analyst on CIB projects for BBVA, combining technical knowledge with functional analysis in regulatory compliance, market abuse and trade surveillance systems. I am particularly interested in applying technology to the financial sector, and I want to keep growing in projects that bring technology and business together.",
-      skills: "Skills & Technologies",
-      dbTitle: "Specialization: Databases",
+        "I'm a software developer and a Computer Engineering student at UNED. I started out in Web Application Development and have worked on plenty of things since: full-stack apps with React, Node.js, PostgreSQL and Supabase, and now compliance and market surveillance systems. I work as a technical-functional analyst on CIB projects for BBVA, somewhere between development and functional analysis. I'm drawn to the financial sector and, above all, to getting the data model right before writing the first query.",
+      skills: "Skills & technologies",
+      dbTitle: "Specialization: databases",
       dbDescription:
-        "My biggest technical interest is the design, modelling and optimization of relational databases. I work with SQL daily and especially enjoy schema design, writing complex queries and performance analysis.",
+        "I like thinking through how data should be organised before writing the first query. I design schemas, write SQL every day and spend more time than I should staring at query plans.",
       githubTitle: "GitHub Activity",
       githubContributions: "Contributions (last year)",
       githubRepos: "Repositories",
@@ -448,8 +456,7 @@ export const translations = {
       githubUpdated: "Updated",
       githubLess: "Less",
       githubMore: "More",
-      githubNoData:
-        "No contribution data. Set GITHUB_TOKEN in the build environment to generate the graph.",
+      githubNoData: "No contribution data available right now.",
       statsTech: "Technologies",
       statsFocus: "Specialization",
       statsFormation: "Education",
@@ -457,56 +464,57 @@ export const translations = {
       statsFormationValue: "Web Dev + Eng.",
     },
     projects: {
-      title: "My Projects",
-      subtitle: "A selection of my recent work",
-      viewProject: "View Project",
-      viewCode: "View Code",
-      featured: "Featured Project",
+      title: "Projects",
+      subtitle: "Some things I've built, from idea to deployment.",
+      viewProject: "View project",
+      viewCode: "View code",
+      featured: "Featured",
     },
     resume: {
       title: "Resume",
-      subtitle: "Download my CV or view online",
+      subtitle: "My experience and education in one PDF, ready to download.",
       download: "Download PDF",
-      experience: "Work Experience",
+      experience: "Work experience",
       education: "Education",
     },
     blog: {
       title: "Blog",
-      subtitle: "Thoughts on development, technology, and more",
-      readMore: "Read More",
+      subtitle: "Notes on development, databases and the odd side quest.",
+      readMore: "Read more",
       minutes: "min read",
-      poweredBy: "Powered by",
+      poweredBy: "Published on",
       fallback1: {
-        title: "Optimizing PostgreSQL Queries with Indexes & EXPLAIN ANALYZE",
+        title: "Optimizing PostgreSQL queries with indexes and EXPLAIN ANALYZE",
         excerpt:
-          "A practical guide to finding query bottlenecks in PostgreSQL using EXPLAIN ANALYZE, partial indexes, and covering indexes to speed up your database.",
+          "How I use EXPLAIN ANALYZE to spot bottlenecks, and when a partial or covering index is worth it.",
       },
       fallback2: {
-        title: "React + TypeScript: Patterns for Scalable Applications",
+        title: "React and TypeScript: how I organize projects that grow",
         excerpt:
-          "Best practices for structuring large React + TypeScript codebases: compound components, custom hooks, and strict typing strategies that save time in production.",
+          "Compound components, custom hooks and strict types: what I use to keep a large React codebase easy to work with.",
       },
       fallback3: {
         title: "Supabase in Production: Row Level Security & Edge Functions",
         excerpt:
-          "How to properly configure Row Level Security policies in Supabase, combine them with Edge Functions, and avoid the most common pitfalls in production setups.",
+          "What I've learned setting up RLS and Edge Functions in Supabase: how policies fit together and which mistakes to avoid before shipping.",
       },
     },
     contact: {
-      title: "Get In Touch",
-      subtitle: "Have a project in mind? Let's talk!",
+      title: "Let's talk",
+      subtitle:
+        "A project, an idea or a quick question? Send a message and I'll get back to you as soon as I can.",
       name: "Name",
       namePlaceholder: "Your name",
       email: "Email",
-      emailPlaceholder: "your.email@example.com",
+      emailPlaceholder: "name@email.com",
       subject: "Subject",
-      subjectPlaceholder: "Project inquiry",
+      subjectPlaceholder: "What would you like to talk about?",
       message: "Message",
-      messagePlaceholder: "Tell me about your project...",
-      send: "Send Message",
+      messagePlaceholder: "Tell me what you have in mind…",
+      send: "Send message",
       sending: "Sending...",
-      success: "Message sent successfully! I'll get back to you soon.",
-      error: "Failed to send message. Please try again.",
+      success: "Message sent. I'll get back to you soon.",
+      error: "Couldn't send the message. Please try again.",
       cooldown: "Please wait {n}s before sending another message.",
       validation: {
         nameRequired: "Name is required",
@@ -524,7 +532,7 @@ export const translations = {
     },
     footer: {
       rights: "All rights reserved",
-      social: "Find me on",
+      social: "Also on",
       manageCookies: "Cookie settings",
     },
     cookieBanner: {
@@ -557,74 +565,79 @@ export const translations = {
     features: {
       cleanCode: {
         title: "Databases",
-        description: "I really enjoy designing and managing databases",
+        description:
+          "I design and tune relational databases: schema modelling, complex queries and performance tweaks.",
       },
       modernDesign: {
-        title: "Full Stack",
+        title: "Full stack",
         description:
-          "I enjoy both frontend and backend, though I have a particular preference for backend",
+          "I work end to end, though if I have to pick a side it's the backend: APIs, business logic and data.",
       },
       performance: {
-        title: "Continuous Learning",
+        title: "Always learning",
         description:
-          "I'm always exploring new technologies and expanding my skill set",
+          "I'm still studying Computer Engineering at UNED and try out new tools with my own projects.",
       },
     },
     work_together: {
-      title: "Ready to work together?",
+      title: "Want to run an idea past me?",
       description:
-        "Let's create something amazing together. Get in touch and let's discuss your project.",
-      button: "Start a Conversation",
+        "Tell me what you have in mind and I'll reply as soon as I can.",
+      button: "Send me a message",
     },
     myprojects: {
       project8: {
         title: "IPv4 Subnet Calculator",
         description:
-          "IPv4 subnet calculator with real-time recalculations. A modern ipcalc replica built with React and TypeScript.",
+          "An IPv4 subnet calculator that recalculates as you type. Inspired by ipcalc and built with React and TypeScript.",
       },
       project9: {
         title: "San Clemente Athletics Club",
         description:
-          "Official website of the San Clemente Athletics Club (Cuenca, Spain). Sports school, competitions, registrations, schedules and athletics events.",
+          "Website for Club Atletismo San Clemente: youth athletics, competitions, sign-ups, schedules and events. Built with Astro, React and Supabase.",
       },
       project1: {
         title: "Stock & Stir",
-        description: "A full-stack web application with React and Node.js.",
+        description:
+          "Full-stack project built with React, JavaScript and PostgreSQL on Supabase.",
       },
       project2: {
         title: "Automation Tools",
         description:
-          "Various automation programs for tasks like PDF editing, mass renaming, and Windows functions.",
+          "Scripts and utilities to automate repetitive tasks: editing PDFs, bulk renaming files and the odd Windows shortcut.",
       },
       project3: {
-        title: "Portfolio Generator",
-        description: "Create an impressive portfolio in minutes.",
+        title: "Portfolio generator",
+        description:
+          "Tool for putting together a personal portfolio from a template and your own data.",
       },
       project4: {
         title: "Golden Bucket Movies",
         description:
-          "Movie search app built with Astro and the TMDB API, cached in Supabase. Real-time search and movie details.",
+          "Movie search built with Astro and the TMDB API. Results are cached in Supabase to keep searches snappy.",
       },
       project5: {
-        title: "Various projects",
-        description: "Different personal and collaborative projects on GitHub.",
+        title: "Small projects",
+        description:
+          "Exercises, proof-of-concepts and small projects I keep pushing to GitHub.",
       },
     },
     propinas: {
-      cardTitle: "Delivery Tips",
+      cardTitle: "Delivery driver tips",
       cardDescription:
         "Personal log of the tips I recorded while working as a delivery driver for Telepizza: where, when and how much.",
-      viewRecords: "View Records",
-      totalAmount: "Total Earned",
-      totalTips: "Tips Received",
-      averageTip: "Average Tip",
-      maxTip: "Highest Tip",
-      byShift: "By Shift",
+      viewRecords: "View log",
+      totalAmount: "Total earned",
+      totalTips: "Tips received",
+      averageTip: "Average tip",
+      maxTip: "Biggest tip",
+      byShift: "By shift",
       morning: "Morning",
       afternoon: "Afternoon",
       evening: "Evening",
-      recordsTitle: "Tip Records",
-      recordsSubtitle: "All recorded tips",
+      recordsTitle: "Tip log",
+      recordsSubtitle:
+        "Every tip I wrote down, with shift, payment and weather.",
       date: "Date",
       shift: "Shift",
       amount: "Amount",
@@ -645,31 +658,31 @@ export const translations = {
       selectFilter: "Filter",
     },
     work_experience1: {
-      title: "Motorcycle Delivery Driver",
+      title: "Motorcycle delivery rider",
       period: "June 2023 - June 2026",
       description:
-        "Motorcycle delivery driver for Telepizza, responsible for delivering orders to customers.",
+        "Delivering orders on a motorbike: local routes, dealing with customers face to face and morning, afternoon and evening shifts.",
       achievements: {},
     },
     work_experience2: {
-      title: "Full-Stack Developer",
+      title: "Full-stack developer",
       period: "February 2024 - July 2024",
       description:
-        "Full-Stack developer with technologies like React, Node.js, PostgreSQL and Supabase, developing complete applications from start to finish.",
+        "Full-stack work with React, Node.js, PostgreSQL and Supabase: UIs, APIs and data models, from idea to production.",
       achievements: {},
     },
     work_experience3: {
-      title: "Technical-Functional Analyst — BBVA CIB",
+      title: "Technical-functional analyst · BBVA CIB",
       period: "September 2026 - Present",
       description:
-        "Technical-functional analyst on a CIB project for BBVA, in a hybrid role spanning technical development and functional analysis in critical regulatory compliance, market abuse and trade surveillance systems.",
+        "I sit between functional analysis and development on CIB projects for BBVA: regulatory compliance, market abuse and trade surveillance systems.",
       achievements: {},
     },
     work_experience4: {
-      title: "Technical-Functional Intern — BBVA CIB",
+      title: "Technical-functional intern · BBVA CIB",
       period: "June 2026 - September 2026",
       description:
-        "Internship on a CIB project for BBVA, in a hybrid role spanning technical development and functional analysis in critical regulatory compliance, market abuse and trade surveillance systems.",
+        "First stint with the team: supporting functional analysis and development in the same compliance and surveillance areas.",
       achievements: {},
     },
     education: {
@@ -678,40 +691,40 @@ export const translations = {
         institution: "UNED",
         period: "2024 - Present",
         description:
-          "Currently pursuing a degree in Computer Science at the National University of Distance Education (UNED).",
+          "Computer Engineering degree at UNED, studied by distance learning alongside work.",
       },
       degree2: {
         title: "Higher Degree in Web Application Development",
         institution: "IES Domenico Scarlatti",
         period: "2022 - 2024",
         description:
-          "Completed the Higher Degree in Web Application Development at IES Domenico Scarlatti, acquiring knowledge in programming, web design, and application development.",
+          "Web Application Development at IES Domenico Scarlatti: programming, databases and web development.",
       },
       degree3: {
         title: "Biological Baccalaureate",
         institution: "IES Alpajes",
         period: "2020 - 2022",
-        description: "Baccalaureate in the Sciences track, Biology branch.",
+        description: "Science A-levels, Biology track.",
       },
     },
     blogs: {
       blog1: {
-        title: "Building Scalable React Applications",
+        title: "How I keep a large React app manageable",
         excerpt:
-          "Learn best practices for structuring large-scale React applications with TypeScript and modern tools.",
-        slug: "building-scalable-react-applications",
+          "What I reach for in growing projects: compound components, custom hooks and strict types.",
+        slug: "how-i-keep-a-large-react-app-manageable",
       },
       blog2: {
-        title: "Understanding Database Indexing",
+        title: "What an index actually does in PostgreSQL",
         excerpt:
-          "A comprehensive guide to how indexing works in databases and its importance for query performance.",
-        slug: "understanding-database-indexing",
+          "When an index speeds up a query, when it does nothing, and how to check with EXPLAIN.",
+        slug: "what-an-index-actually-does-in-postgresql",
       },
       blog3: {
-        title: "Modern CSS Techniques",
+        title: "CSS I use every day",
         excerpt:
-          "Exploring the latest features of CSS and how to use them to create responsive and attractive designs.",
-        slug: "modern-css-techniques",
+          "Grid, container queries and a few variables: the bits that actually save me time in layouts.",
+        slug: "css-i-use-every-day",
       },
     },
   },
@@ -719,19 +732,19 @@ export const translations = {
   fr: {
     seo: {
       home: {
-        title: "Aníbal Páez Gallego | Portfolio",
+        title: "Aníbal Páez Gallego | Développeur full-stack",
         description:
-          "Portfolio d'Aníbal Páez Gallego, développeur web full-stack spécialisé en React, TypeScript, Node.js et PostgreSQL.",
+          "Aníbal Páez Gallego, développeur full-stack. Backend, bases de données et analyse fonctionnelle ; projets avec React, Node.js et PostgreSQL.",
       },
       about: {
         title: "À propos | Aníbal Páez Gallego",
         description:
-          "En savoir plus sur Aníbal Páez Gallego : expérience en développement full-stack, spécialisation en bases de données et formation.",
+          "Parcours d'Aníbal Páez Gallego : développement full-stack, bases de données relationnelles et études d'ingénierie informatique.",
       },
       projects: {
         title: "Projets | Aníbal Páez Gallego",
         description:
-          "Une sélection de projets d'Aníbal Páez Gallego : applications web, outils d'automatisation et plus.",
+          "Projets d'Aníbal Páez Gallego : calculatrice de sous-réseaux, site du Club d'athlétisme de San Clemente, recherche de films et outils d'automatisation.",
       },
       propinas: {
         title: "Pourboires de Livraison | Aníbal Páez Gallego",
@@ -741,21 +754,21 @@ export const translations = {
       resume: {
         title: "CV | Aníbal Páez Gallego",
         description:
-          "Expérience professionnelle, formation et CV téléchargeable d'Aníbal Páez Gallego.",
+          "Expérience professionnelle et formation d'Aníbal Páez Gallego, avec CV PDF à télécharger.",
       },
       blog: {
         title: "Blog | Aníbal Páez Gallego",
         description:
-          "Articles et réflexions sur le développement, la technologie et les bases de données.",
+          "Notes d'Aníbal Páez Gallego sur le développement, PostgreSQL et le frontend.",
       },
       contact: {
         title: "Contact | Aníbal Páez Gallego",
         description:
-          "Contactez Aníbal Páez Gallego pour des projets, collaborations ou demandes.",
+          "Écrivez à Aníbal Páez Gallego pour un projet, une idée ou une question.",
       },
       "404": {
         title: "Page introuvable | Aníbal Páez Gallego",
-        description: "La page que vous recherchez n'existe pas.",
+        description: "Le lien a peut-être changé ou la page n'existe plus.",
       },
     },
     accessibility: {
@@ -768,11 +781,11 @@ export const translations = {
       logo: "logo",
     },
     notFound: {
-      message: "Oups ! Page introuvable",
+      message: "Oups, cette page n'existe pas",
       returnHome: "Retour à l'accueil",
     },
     navBar: {
-      brand: "Portfolio",
+      brand: "Aníbal Páez",
       home: "Accueil",
       about: "À propos",
       projects: "Projets",
@@ -782,20 +795,21 @@ export const translations = {
     },
     hero: {
       greeting: "Bonjour, je suis",
-      subtitle: "Développeur Full-Stack & Étudiant en Ingénierie Informatique",
+      subtitle:
+        "Développeur full-stack et étudiant en ingénierie informatique. Je travaille entre le backend, les bases de données et l'analyse fonctionnelle.",
       description: "",
       currentlyWorking: "Je travaille actuellement chez",
-      cta: "Voir Mon Travail",
-      contact: "Contacter",
+      cta: "Voir mes projets",
+      contact: "Me contacter",
     },
     about: {
       title: "À Propos de Moi",
       subtitle:
-        "Je suis développeur logiciel et étudiant en ingénierie informatique à l'UNED, titulaire d'un diplôme en développement d'applications web et doté d'une expérience dans le développement logiciel et la technologie financière. J'ai développé des applications full-stack avec React, Node.js, PostgreSQL et Supabase, en intervenant aussi bien sur le frontend que sur la logique métier et la conception de bases de données. Je travaille actuellement comme analyste technico-fonctionnel sur des projets CIB pour BBVA, où je combine connaissances techniques et analyse fonctionnelle dans des systèmes de conformité réglementaire, d'abus de marché et de surveillance des opérations. Je m'intéresse particulièrement à l'application de la technologie au secteur financier et je souhaite continuer à progresser sur des projets qui allient technologie et métier.",
-      skills: "Compétences et Technologies",
-      dbTitle: "Spécialisation : Bases de données",
+        "Je suis développeur logiciel et étudiant en ingénierie informatique à l'UNED. J'ai commencé par le développement d'applications web et j'ai touché à pas mal de choses depuis : des applications full-stack avec React, Node.js, PostgreSQL et Supabase, et aujourd'hui des systèmes de conformité et de surveillance des marchés. Je travaille comme analyste technico-fonctionnel sur des projets CIB pour BBVA, à mi-chemin entre le développement et l'analyse fonctionnelle. Le secteur financier m'attire et, surtout, j'aime avoir bien pensé les données avant d'écrire la première requête.",
+      skills: "Compétences et technologies",
+      dbTitle: "Spécialisation : bases de données",
       dbDescription:
-        "Mon plus grand intérêt technique est la conception, la modélisation et l'optimisation des bases de données relationnelles. Je travaille avec SQL au quotidien et apprécie particulièrement le design de schémas, l'écriture de requêtes complexes et l'analyse des performances.",
+        "J'aime réfléchir à la façon d'organiser les données avant d'écrire la première requête. Je conçois des schémas, j'écris du SQL au quotidien et je passe plus de temps que prévu à regarder les plans d'exécution.",
       githubTitle: "Activité GitHub",
       githubContributions: "Contributions (année)",
       githubRepos: "Dépôts",
@@ -805,8 +819,7 @@ export const translations = {
       githubUpdated: "Mis à jour",
       githubLess: "Moins",
       githubMore: "Plus",
-      githubNoData:
-        "Aucune donnée de contribution. Définissez GITHUB_TOKEN dans l'environnement de build pour générer le graphique.",
+      githubNoData: "Aucune donnée de contribution disponible pour le moment.",
       statsTech: "Technologies",
       statsFocus: "Spécialisation",
       statsFormation: "Formation",
@@ -814,59 +827,62 @@ export const translations = {
       statsFormationValue: "BTS + Ing.",
     },
     projects: {
-      title: "Mes Projets",
-      subtitle: "Une sélection de mon travail récent",
-      viewProject: "Voir Projet",
-      viewCode: "Voir Code",
-      featured: "Projet Vedette",
+      title: "Projets",
+      subtitle:
+        "Quelques projets que j'ai construits, de l'idée à la mise en ligne.",
+      viewProject: "Voir le projet",
+      viewCode: "Voir le code",
+      featured: "À la une",
     },
     resume: {
       title: "Currículum",
-      subtitle: "Téléchargez mon CV ou consultez-le en ligne",
+      subtitle: "Mon parcours en un PDF, prêt à télécharger.",
       download: "Télécharger le PDF",
-      experience: "Expérience Professionnelle",
-      education: "Éducation",
+      experience: "Expérience professionnelle",
+      education: "Formation",
     },
     blog: {
       title: "Blog",
-      subtitle: "Réflexions sur le développement, la technologie et plus",
-      readMore: "Lire Plus",
+      subtitle:
+        "Notes sur le développement, les bases de données et quelques détours.",
+      readMore: "Lire la suite",
       minutes: "min de lecture",
-      poweredBy: "Propulsé par",
+      poweredBy: "Publié sur",
       fallback1: {
         title:
-          "Optimisation des requêtes PostgreSQL avec les index et EXPLAIN ANALYZE",
+          "Optimiser ses requêtes PostgreSQL avec les index et EXPLAIN ANALYZE",
         excerpt:
-          "Un guide pratique pour trouver les goulots d'étranglement des requêtes PostgreSQL avec EXPLAIN ANALYZE, les index partiels et les index de couverture pour accélérer votre base de données.",
+          "Comment j'utilise EXPLAIN ANALYZE pour repérer les goulots d'étranglement, et quand un index partiel ou de couverture vaut le coup.",
       },
       fallback2: {
         title:
-          "React + TypeScript : des modèles pour des applications évolutives",
+          "React et TypeScript : comment j'organise les projets qui grandissent",
         excerpt:
-          "Bonnes pratiques pour structurer de grandes bases de code React + TypeScript : composants composés, hooks personnalisés et stratégies de typage strict qui font gagner du temps en production.",
+          "Composants composés, hooks maison et typage strict : ce que j'utilise pour qu'une grosse base de code React reste facile à faire évoluer.",
       },
       fallback3: {
         title: "Supabase en production : Row Level Security et Edge Functions",
         excerpt:
-          "Comment configurer correctement les politiques Row Level Security dans Supabase, les combiner avec les Edge Functions et éviter les pièges les plus courants en production.",
+          "Ce que j'ai appris en mettant en place RLS et Edge Functions dans Supabase : comment accorder les politiques et quelles erreurs éviter avant de déployer.",
       },
     },
     contact: {
-      title: "Contact",
-      subtitle: "Vous avez un projet en tête? Parlons-en!",
+      title: "Discutons",
+      subtitle:
+        "Un projet, une idée ou une question ? Écrivez-moi et je vous réponds dès que possible.",
       name: "Nom",
       namePlaceholder: "Votre nom",
       email: "Email",
-      emailPlaceholder: "votre.email@exemple.com",
+      emailPlaceholder: "nom@email.com",
       subject: "Sujet",
-      subjectPlaceholder: "Demande de projet",
+      subjectPlaceholder: "De quoi voulez-vous parler ?",
       message: "Message",
-      messagePlaceholder: "Parlez-moi de votre projet...",
-      send: "Envoyer",
+      messagePlaceholder: "Dites-moi ce que vous avez en tête…",
+      send: "Envoyer le message",
       sending: "Envoi en cours...",
-      success: "Message envoyé avec succès! Je vous répondrai bientôt.",
-      error: "Échec de l'envoi. Veuillez réessayer.",
-      cooldown: "Veuillez patienter {n}s avant d'envoyer un autre message.",
+      success: "Message envoyé. Je vous réponds vite.",
+      error: "Impossible d'envoyer le message. Réessayez.",
+      cooldown: "Veuillez patienter {n} s avant d'envoyer un autre message.",
       validation: {
         nameRequired: "Le nom est obligatoire",
         nameMin: "Le nom doit comporter au moins 2 caractères",
@@ -883,7 +899,7 @@ export const translations = {
     },
     footer: {
       rights: "Tous droits réservés",
-      social: "Retrouvez-moi sur",
+      social: "Aussi sur",
       manageCookies: "Gérer les cookies",
     },
     cookieBanner: {
@@ -917,75 +933,78 @@ export const translations = {
       cleanCode: {
         title: "Bases de données",
         description:
-          "J'aime beaucoup administrer et concevoir des bases de données",
+          "Je conçois et optimise des bases de données relationnelles : modélisation, requêtes complexes et réglages de performance.",
       },
       modernDesign: {
         title: "Full Stack",
         description:
-          "J'apprécie autant le frontend que le backend, bien que j'aie une préférence particulière pour le backend",
+          "Je travaille de bout en bout, mais s'il faut choisir, je reste côté backend : API, logique métier et données.",
       },
       performance: {
-        title: "Apprentissage continu",
+        title: "Toujours en train d'apprendre",
         description:
-          "J'explore constamment de nouvelles technologies pour élargir mes compétences",
+          "Je poursuis mes études d'ingénierie informatique à l'UNED et je teste de nouveaux outils sur mes propres projets.",
       },
     },
     work_together: {
-      title: "Prêt à travailler ensemble?",
+      title: "On creuse votre idée ?",
       description:
-        "Créons quelque chose d'incroyable ensemble. Contactez-moi et parlons de votre projet.",
-      button: "Commencer une conversation",
+        "Dites-moi ce que vous avez en tête et je vous réponds dès que possible.",
+      button: "M'écrire",
     },
     myprojects: {
       project8: {
         title: "Calculatrice de sous-réseaux IPv4",
         description:
-          "Calculatrice de sous-réseaux IPv4 avec recalcul en temps réel. Une réplique moderne d'ipcalc avec React et TypeScript.",
+          "Une calculatrice de sous-réseaux IPv4 qui recalcule à la volée. Inspirée d'ipcalc et développée avec React et TypeScript.",
       },
       project9: {
         title: "Club d'athlétisme de San Clemente",
         description:
-          "Site officiel du Club d'athlétisme de San Clemente. École sportive, compétitions, inscriptions, horaires et événements d'athlétisme à San Clemente (Cuenca).",
+          "Le site du Club d'athlétisme de San Clemente : école sportive, compétitions, inscriptions, horaires et événements. Construit avec Astro, React et Supabase.",
       },
       project1: {
         title: "Stock & Stir",
-        description: "Une application web complète avec React et Node.js.",
+        description:
+          "Projet full-stack construit avec React, JavaScript et PostgreSQL sur Supabase.",
       },
       project2: {
         title: "Outils d'automatisation",
         description:
-          "Différents programmes d'automatisation pour des tâches telles que l'édition de PDF, le renommage en masse et les fonctions Windows.",
+          "Scripts et outils pour automatiser les tâches répétitives : modifier des PDF, renommer des fichiers en masse et quelques raccourcis Windows.",
       },
       project3: {
-        title: "Générateur de Portfolios",
-        description: "Créez un portfolio impressionnant en quelques minutes.",
+        title: "Générateur de portfolio",
+        description:
+          "Outil pour monter un portfolio personnel à partir d'un modèle et de vos propres données.",
       },
       project4: {
         title: "Golden Bucket Movies",
         description:
-          "Application de recherche de films construite avec Astro et l'API TMDB, avec cache dans Supabase. Recherche en temps réel et détails des films.",
+          "Recherche de films construite avec Astro et l'API TMDB. Les résultats sont mis en cache dans Supabase pour que la recherche reste fluide.",
       },
       project5: {
-        title: "Projets divers",
+        title: "Petits projets",
         description:
-          "Différents projets personnels et collaboratifs sur GitHub.",
+          "Exercices, prototypes et petits projets que je pousse sur GitHub.",
       },
     },
     propinas: {
-      cardTitle: "Pourboires de Livraison",
+      cardTitle: "Pourboires de livreur",
       cardDescription:
         "Registre personnel des pourboires que je notais en travaillant comme livreur chez Telepizza : où, quand et combien.",
-      viewRecords: "Voir les enregistrements",
-      totalAmount: "Total Gagné",
-      totalTips: "Pourboires Reçus",
-      averageTip: "Pourboire Moyen",
-      maxTip: "Plus Gros Pourboire",
-      byShift: "Par Horaire",
+      viewRecords: "Voir le registre",
+      totalAmount: "Total gagné",
+      totalTips: "Pourboires reçus",
+      averageTip: "Pourboire moyen",
+      maxTip: "Plus gros pourboire",
+      byShift: "Par horaire",
       morning: "Matin",
       afternoon: "Après-midi",
       evening: "Soir",
-      recordsTitle: "Registre des Pourboires",
-      recordsSubtitle: "Tous les pourboires enregistrés",
+      recordsTitle: "Registre des pourboires",
+      recordsSubtitle:
+        "Tous les pourboires notés, avec horaire, paiement et météo.",
       date: "Date",
       shift: "Horaire",
       amount: "Montant",
@@ -1006,31 +1025,31 @@ export const translations = {
       selectFilter: "Filtrer",
     },
     work_experience1: {
-      title: "Livreur à Moto",
+      title: "Livreur à moto",
       period: "Juin 2023 - Juin 2026",
       description:
-        "Livreur à moto pour Telepizza, chargé de livrer les commandes aux clients.",
+        "Livraisons à moto : tournées de quartier, contact direct avec les clients et horaires du matin, de l'après-midi et du soir.",
       achievements: {},
     },
     work_experience2: {
-      title: "Développeur Full-Stack",
+      title: "Développeur full-stack",
       period: "Février 2024 - Juillet 2024",
       description:
-        "Développeur full-stack utilisant des technologies telles que React, Node.js, PostgreSQL et Supabase, développant des applications complètes de bout en bout.",
+        "Développement full-stack avec React, Node.js, PostgreSQL et Supabase : interfaces, API et modèle de données, de l'idée à la mise en production.",
       achievements: {},
     },
     work_experience3: {
-      title: "Analyste technico-fonctionnel — BBVA CIB",
+      title: "Analyste technico-fonctionnel · BBVA CIB",
       period: "Septembre 2026 - Aujourd'hui",
       description:
-        "Analyste technico-fonctionnel sur un projet CIB pour BBVA, avec un rôle hybride entre développement technique et analyse fonctionnelle dans des systèmes critiques de conformité réglementaire, d'abus de marché et de surveillance des opérations.",
+        "Je travaille entre l'analyse fonctionnelle et le développement sur des projets CIB pour BBVA : conformité réglementaire, abus de marché et surveillance des opérations.",
       achievements: {},
     },
     work_experience4: {
-      title: "Stagiaire technico-fonctionnel — BBVA CIB",
+      title: "Stagiaire technico-fonctionnel · BBVA CIB",
       period: "Juin 2026 - Septembre 2026",
       description:
-        "Stage sur un projet CIB pour BBVA, avec un rôle hybride entre développement technique et analyse fonctionnelle dans des systèmes critiques de conformité réglementaire, d'abus de marché et de surveillance des opérations.",
+        "Premiers pas dans l'équipe : appui à l'analyse fonctionnelle et au développement dans les mêmes domaines de conformité et de surveillance.",
       achievements: {},
     },
     education: {
@@ -1039,7 +1058,7 @@ export const translations = {
         institution: "UNED",
         period: "2024 - Actualité",
         description:
-          "Actuellement en train de poursuivre un diplôme en Ingénierie Informatique à l'Université Nationale de l'Éducation à Distance (UNED).",
+          "Licence d'ingénierie informatique à distance à l'UNED, en parallèle du travail.",
       },
       degree2: {
         title:
@@ -1047,33 +1066,33 @@ export const translations = {
         institution: "IES Domenico Scarlatti",
         period: "2022 - 2024",
         description:
-          "J'ai suivi le diplôme de Technicien Supérieur en Développement d'Applications Web à l'IES Domenico Scarlatti, acquérant des connaissances en programmation, design web et développement d'applications.",
+          "Développement d'applications web à l'IES Domenico Scarlatti : programmation, bases de données et développement web.",
       },
       degree3: {
         title: "Baccalauréat Biologique",
         institution: "IES Alpajes",
         period: "2020 - 2022",
-        description: "Baccalauréat dans la filière Sciences, branche Biologie.",
+        description: "Baccalauréat scientifique, spécialité biologie.",
       },
     },
     blogs: {
       blog1: {
-        title: "Construire des Applications React Scalables",
+        title: "Comment je garde une grosse appli React lisible",
         excerpt:
-          "Apprenez les meilleures pratiques pour structurer des applications React à grande échelle avec TypeScript et des outils modernes.",
-        slug: "construire-des-applications-react-scalables",
+          "Ce que j'utilise sur les projets qui grandissent : composants composés, hooks maison et types stricts.",
+        slug: "comment-je-garde-une-grosse-appli-react-lisible",
       },
       blog2: {
-        title: "Comprendre l'Indexation dans les Bases de Données",
+        title: "Ce que fait vraiment un index dans PostgreSQL",
         excerpt:
-          "Un guide complet sur le fonctionnement de l'indexation dans les bases de données et son importance pour les performances des requêtes.",
-        slug: "comprendre-l-indexation-dans-les-bases-de-donnees",
+          "Quand un index accélère une requête, quand il ne sert à rien et comment le vérifier avec EXPLAIN.",
+        slug: "ce-que-fait-vraiment-un-index-dans-postgresql",
       },
       blog3: {
-        title: "Techniques Modernes de CSS",
+        title: "Le CSS que j'utilise tous les jours",
         excerpt:
-          "Explorez les dernières fonctionnalités de CSS et comment les utiliser pour créer des designs responsifs et attrayants.",
-        slug: "techniques-modernes-de-css",
+          "Grid, container queries et quelques variables : ce qui me fait vraiment gagner du temps en intégration.",
+        slug: "le-css-que-j-utilise-tous-les-jours",
       },
     },
   },
@@ -1081,19 +1100,19 @@ export const translations = {
   de: {
     seo: {
       home: {
-        title: "Aníbal Páez Gallego | Portfolio",
+        title: "Aníbal Páez Gallego | Full-Stack-Entwickler",
         description:
-          "Portfolio von Aníbal Páez Gallego, Full-Stack-Webentwickler spezialisiert auf React, TypeScript, Node.js und PostgreSQL.",
+          "Aníbal Páez Gallego, Full-Stack-Entwickler. Backend, Datenbanken und funktionale Analyse; Projekte mit React, Node.js und PostgreSQL.",
       },
       about: {
         title: "Über mich | Aníbal Páez Gallego",
         description:
-          "Mehr über Aníbal Páez Gallego: Full-Stack-Entwicklerfahrung, Datenbank-Spezialisierung und Ausbildung.",
+          "Werdegang von Aníbal Páez Gallego: Full-Stack-Entwicklung, relationale Datenbanken und Informatikstudium.",
       },
       projects: {
         title: "Projekte | Aníbal Páez Gallego",
         description:
-          "Eine Auswahl von Projekten von Aníbal Páez Gallego: Webanwendungen, Automatisierungswerkzeuge und mehr.",
+          "Projekte von Aníbal Páez Gallego: IPv4-Subnetzrechner, Website des Leichtathletik-Clubs San Clemente, Filmsuche und Automatisierungswerkzeuge.",
       },
       propinas: {
         title: "Trinkgelder als Kurier | Aníbal Páez Gallego",
@@ -1103,21 +1122,22 @@ export const translations = {
       resume: {
         title: "Lebenslauf | Aníbal Páez Gallego",
         description:
-          "Berufserfahrung, Ausbildung und herunterladbarer Lebenslauf von Aníbal Páez Gallego.",
+          "Berufserfahrung und Ausbildung von Aníbal Páez Gallego, mit Lebenslauf als PDF zum Herunterladen.",
       },
       blog: {
         title: "Blog | Aníbal Páez Gallego",
         description:
-          "Artikel und Gedanken über Entwicklung, Technologie und Datenbanken.",
+          "Notizen von Aníbal Páez Gallego zu Entwicklung, PostgreSQL und Frontend.",
       },
       contact: {
         title: "Kontakt | Aníbal Páez Gallego",
         description:
-          "Kontaktieren Sie Aníbal Páez Gallego für Projekte, Zusammenarbeit oder Anfragen.",
+          "Schreiben Sie Aníbal Páez Gallego zu einem Projekt, einer Idee oder einer Frage.",
       },
       "404": {
         title: "Seite nicht gefunden | Aníbal Páez Gallego",
-        description: "Die gesuchte Seite existiert nicht.",
+        description:
+          "Vielleicht hat sich der Link geändert oder die Seite gibt es nicht mehr.",
       },
     },
     accessibility: {
@@ -1130,11 +1150,11 @@ export const translations = {
       logo: "Logo",
     },
     notFound: {
-      message: "Hoppla! Seite nicht gefunden",
+      message: "Diese Seite gibt es nicht",
       returnHome: "Zurück zur Startseite",
     },
     navBar: {
-      brand: "Portfolio",
+      brand: "Aníbal Páez",
       home: "Startseite",
       about: "Über mich",
       projects: "Projekte",
@@ -1144,20 +1164,21 @@ export const translations = {
     },
     hero: {
       greeting: "Hallo, ich bin",
-      subtitle: "Full-Stack-Entwickler & Informatikstudent",
+      subtitle:
+        "Full-Stack-Entwickler und Informatikstudent. Ich arbeite zwischen Backend, Datenbanken und funktionaler Analyse.",
       description: "",
       currentlyWorking: "Ich arbeite derzeit bei",
-      cta: "Siehe Meine Arbeit",
-      contact: "Kontaktieren Sie mich",
+      cta: "Meine Projekte ansehen",
+      contact: "Kontakt aufnehmen",
     },
     about: {
       title: "Über Mich",
       subtitle:
-        "Ich bin Softwareentwickler und Student der Informatik an der UNED, mit einem Abschluss in Webanwendungsentwicklung und Erfahrung in der Softwareentwicklung und im Bereich Finanztechnologie. Ich habe Full-Stack-Anwendungen mit React, Node.js, PostgreSQL und Supabase entwickelt und dabei sowohl das Frontend als auch die Geschäftslogik und das Datenbankdesign verantwortet. Derzeit arbeite ich als technisch-funktionaler Analyst in CIB-Projekten für BBVA, wo ich technisches Wissen mit funktionaler Analyse in Systemen für regulatorische Compliance, Marktmissbrauch und Handelsüberwachung verbinde. Besonders interessiert mich die Anwendung von Technologie im Finanzsektor, und ich möchte mich in Projekten weiterentwickeln, die Technik und Geschäft verbinden.",
+        "Ich bin Softwareentwickler und studiere Informatik an der UNED. Angefangen habe ich mit Webanwendungsentwicklung, seitdem habe ich einiges ausprobiert: Full-Stack-Anwendungen mit React, Node.js, PostgreSQL und Supabase und inzwischen Systeme für Compliance und Marktüberwachung. Derzeit arbeite ich als technisch-funktionaler Analyst in CIB-Projekten für BBVA, irgendwo zwischen Entwicklung und funktionaler Analyse. Mich reizt der Finanzsektor und vor allem, die Daten sauber zu denken, bevor ich die erste Abfrage schreibe.",
       skills: "Fähigkeiten und Technologien",
-      dbTitle: "Spezialisierung: Datenbanken",
+      dbTitle: "Schwerpunkt: Datenbanken",
       dbDescription:
-        "Mein größtes technisches Interesse ist das Design, die Modellierung und Optimierung relationaler Datenbanken. Ich arbeite täglich mit SQL und freue mich besonders über Schema-Design, das Schreiben komplexer Abfragen und Leistungsanalyse.",
+        "Ich denke gern erst darüber nach, wie die Daten organisiert sein sollten, bevor ich die erste Abfrage schreibe. Ich entwerfe Schemata, schreibe täglich SQL und schaue mir länger als nötig Ausführungspläne an.",
       githubTitle: "GitHub-Aktivität",
       githubContributions: "Beiträge (letztes Jahr)",
       githubRepos: "Repositories",
@@ -1167,8 +1188,7 @@ export const translations = {
       githubUpdated: "Aktualisiert",
       githubLess: "Weniger",
       githubMore: "Mehr",
-      githubNoData:
-        "Keine Beitragsdaten. Setzen Sie GITHUB_TOKEN in der Build-Umgebung, um das Diagramm zu erzeugen.",
+      githubNoData: "Derzeit sind keine Beitragsdaten verfügbar.",
       statsTech: "Technologien",
       statsFocus: "Spezialisierung",
       statsFormation: "Ausbildung",
@@ -1176,62 +1196,64 @@ export const translations = {
       statsFormationValue: "WebDev + Ing.",
     },
     projects: {
-      title: "Meine Projekte",
-      subtitle: "Eine Auswahl meiner aktuellen Arbeiten",
-      viewProject: "Projekt Ansehen",
-      viewCode: "Code Ansehen",
-      featured: "Hervorgehobenes Projekt",
+      title: "Projekte",
+      subtitle:
+        "Ein paar Dinge, die ich gebaut habe – von der Idee bis zum Deploy.",
+      viewProject: "Projekt ansehen",
+      viewCode: "Code ansehen",
+      featured: "Hervorgehoben",
     },
     resume: {
       title: "Lebenslauf",
-      subtitle:
-        "Laden Sie meinen Lebenslauf herunter oder sehen Sie ihn online an",
-      download: "PDF Herunterladen",
+      subtitle: "Mein Werdegang in einem PDF, bereit zum Herunterladen.",
+      download: "PDF herunterladen",
       experience: "Berufserfahrung",
       education: "Bildung",
     },
     blog: {
       title: "Blog",
-      subtitle: "Reflexionen über Entwicklung, Technologie und mehr",
-      readMore: "Mehr Lesen",
+      subtitle:
+        "Notizen zu Entwicklung, Datenbanken und dem einen oder anderen Seitensprung.",
+      readMore: "Weiterlesen",
       minutes: "min Lesezeit",
-      poweredBy: "Unterstützt durch",
+      poweredBy: "Veröffentlicht auf",
       fallback1: {
-        title:
-          "Optimierung von PostgreSQL-Abfragen mit Indizes und EXPLAIN ANALYZE",
+        title: "PostgreSQL-Abfragen mit Indizes und EXPLAIN ANALYZE optimieren",
         excerpt:
-          "Ein praktischer Leitfaden zum Auffinden von Abfrage-Flaschenhälsen in PostgreSQL mit EXPLAIN ANALYZE, partiellen Indizes und abdeckenden Indizes, um Ihre Datenbank zu beschleunigen.",
+          "Wie ich mit EXPLAIN ANALYZE Engpässe finde und wann sich ein partieller oder abdeckender Index lohnt.",
       },
       fallback2: {
-        title: "React + TypeScript: Muster für skalierbare Anwendungen",
+        title:
+          "React und TypeScript: Wie ich Projekte organisiere, die wachsen",
         excerpt:
-          "Bewährte Methoden für die Strukturierung großer React + TypeScript-Codebasen: zusammengesetzte Komponenten, benutzerdefinierte Hooks und strenge Typisierungsstrategien, die in der Produktion Zeit sparen.",
+          "Zusammengesetzte Komponenten, eigene Hooks und strikte Typen: Damit bleibt eine große React-Codebasis angenehm zu ändern.",
       },
       fallback3: {
         title:
           "Supabase in der Produktion: Row Level Security und Edge Functions",
         excerpt:
-          "So konfigurieren Sie Row-Level-Security-Richtlinien in Supabase richtig, kombinieren sie mit Edge Functions und vermeiden die häufigsten Fallstricke in Produktionsumgebungen.",
+          "Was ich beim Einrichten von RLS und Edge Functions in Supabase gelernt habe: wie die Richtlinien zusammenpassen und welche Fehler man vor dem Deploy vermeidet.",
       },
     },
     contact: {
       title: "Kontakt",
-      subtitle: "Haben Sie ein Projekt im Kopf? Lassen Sie uns sprechen!",
+      subtitle:
+        "Projekt, Idee oder kurze Frage? Schreiben Sie mir, ich melde mich so schnell wie möglich.",
       name: "Name",
       namePlaceholder: "Ihr Name",
       email: "E-Mail",
-      emailPlaceholder: "ihre.email@beispiel.com",
+      emailPlaceholder: "name@email.com",
       subject: "Betreff",
-      subjectPlaceholder: "Projektanfrage",
+      subjectPlaceholder: "Worum geht es?",
       message: "Nachricht",
-      messagePlaceholder: "Erzählen Sie mir von Ihrem Projekt...",
+      messagePlaceholder: "Erzählen Sie mir, was Sie vorhaben…",
       send: "Nachricht senden",
       sending: "Nachricht wird gesendet...",
-      success:
-        "Nachricht erfolgreich gesendet! Ich werde Ihnen bald antworten.",
-      error: "Fehler beim Senden der Nachricht. Bitte versuchen Sie es erneut.",
+      success: "Nachricht gesendet. Ich melde mich bald.",
+      error:
+        "Die Nachricht konnte nicht gesendet werden. Bitte erneut versuchen.",
       cooldown:
-        "Bitte warten Sie {n}s, bevor Sie eine weitere Nachricht senden.",
+        "Bitte warten Sie {n} s, bevor Sie eine weitere Nachricht senden.",
       validation: {
         nameRequired: "Der Name ist erforderlich",
         nameMin: "Der Name muss mindestens 2 Zeichen enthalten",
@@ -1248,7 +1270,7 @@ export const translations = {
     },
     footer: {
       rights: "Alle Rechte vorbehalten",
-      social: "Finde mich auf",
+      social: "Außerdem auf",
       manageCookies: "Cookie-Einstellungen",
     },
     cookieBanner: {
@@ -1281,76 +1303,79 @@ export const translations = {
     features: {
       cleanCode: {
         title: "Datenbanken",
-        description: "Ich verwalte und entwerfe sehr gerne Datenbanken",
+        description:
+          "Ich entwerfe und optimiere relationale Datenbanken: Modellierung, komplexe Abfragen und Performance-Feintuning.",
       },
       modernDesign: {
         title: "Full Stack",
         description:
-          "Ich mag sowohl Frontend als auch Backend, habe aber eine besondere Vorliebe für Backend",
+          "Ich arbeite von vorne bis hinten, aber wenn ich wählen müsste, bleibe ich beim Backend: APIs, Geschäftslogik und Daten.",
       },
       performance: {
-        title: "Kontinuierliches Lernen",
+        title: "Lernen hört nicht auf",
         description:
-          "Ich erkunde ständig neue Technologien und erweitere meine Fähigkeiten",
+          "Ich studiere weiter Informatik an der UNED und probiere neue Werkzeuge in eigenen Projekten aus.",
       },
     },
     work_together: {
-      title: "Bereit, zusammenzuarbeiten?",
+      title: "Sollen wir Ihre Idee durchdenken?",
       description:
-        "Lass uns gemeinsam etwas Unglaubliches schaffen. Kontaktiere mich und lass uns über dein Projekt sprechen.",
-      button: "Ein Gespräch beginnen",
+        "Erzählen Sie mir, was Sie vorhaben, und ich antworte so schnell ich kann.",
+      button: "Schreiben Sie mir",
     },
     myprojects: {
       project8: {
         title: "IPv4-Subnetzrechner",
         description:
-          "IPv4-Subnetzrechner mit Echtzeit-Neuberechnung. Eine moderne ipcalc-Replik mit React und TypeScript.",
+          "Ein IPv4-Subnetzrechner, der beim Ändern der Werte sofort neu rechnet. Inspiriert von ipcalc, gebaut mit React und TypeScript.",
       },
       project9: {
         title: "Leichtathletik-Club San Clemente",
         description:
-          "Offizielle Website des Leichtathletik-Clubs San Clemente. Sportschule, Wettkämpfe, Anmeldungen, Zeitpläne und Leichtathletik-Veranstaltungen in San Clemente (Cuenca).",
+          "Website des Leichtathletik-Clubs San Clemente: Sportschule, Wettkämpfe, Anmeldungen, Termine und Veranstaltungen. Gebaut mit Astro, React und Supabase.",
       },
       project1: {
         title: "Stock & Stir",
-        description: "Eine vollständige Webanwendung mit React und Node.js.",
+        description:
+          "Full-Stack-Projekt mit React, JavaScript und PostgreSQL auf Supabase.",
       },
       project2: {
         title: "Automatisierungstools",
         description:
-          "Verschiedene Automatisierungsprogramme für Aufgaben wie PDF-Bearbeitung, Massenumbenennung und Windows-Funktionen.",
+          "Skripte und Werkzeuge für wiederkehrende Aufgaben: PDFs bearbeiten, Dateien stapelweise umbenennen und der eine oder andere Windows-Kniff.",
       },
       project3: {
         title: "Portfolio-Generator",
         description:
-          "Erstellen Sie in wenigen Minuten ein beeindruckendes Portfolio.",
+          "Werkzeug, um aus einer Vorlage und eigenen Daten ein persönliches Portfolio zu bauen.",
       },
       project4: {
         title: "Golden Bucket Movies",
         description:
-          "Film-Suchapp mit Astro und der TMDB-API, zwischengespeichert in Supabase. Echtzeitsuche und Filmdetails.",
+          "Filmsuche mit Astro und der TMDB-API. Die Ergebnisse werden in Supabase zwischengespeichert, damit die Suche flott bleibt.",
       },
       project5: {
         title: "Verschiedene Projekte",
         description:
-          "Verschiedene persönliche und kollaborative Projekte auf GitHub.",
+          "Übungen, Machbarkeitstests und kleine Projekte, die ich auf GitHub sammle.",
       },
     },
     propinas: {
       cardTitle: "Trinkgelder als Kurier",
       cardDescription:
         "Persönliches Protokoll der Trinkgelder, die ich als Kurier bei Telepizza notiert habe: wo, wann und wie viel.",
-      viewRecords: "Einträge ansehen",
-      totalAmount: "Gesamtverdienst",
-      totalTips: "Trinkgelder erhalten",
-      averageTip: "Durchschnittliches Trinkgeld",
+      viewRecords: "Protokoll ansehen",
+      totalAmount: "Insgesamt verdient",
+      totalTips: "Erhaltene Trinkgelder",
+      averageTip: "Durchschnitt",
       maxTip: "Höchstes Trinkgeld",
       byShift: "Nach Schicht",
       morning: "Morgen",
       afternoon: "Nachmittag",
       evening: "Abend",
       recordsTitle: "Trinkgeld-Protokoll",
-      recordsSubtitle: "Alle erfassten Trinkgelder",
+      recordsSubtitle:
+        "Alle notierten Trinkgelder mit Schicht, Zahlungsart und Wetter.",
       date: "Datum",
       shift: "Schicht",
       amount: "Betrag",
@@ -1374,28 +1399,28 @@ export const translations = {
       title: "Motorradkurier",
       period: "Juni 2023 - Juni 2026",
       description:
-        "Motorradkurier für Telepizza, verantwortlich für die Auslieferung von Bestellungen an Kunden.",
+        "Bestellungen per Motorrad ausfahren: Touren in der Umgebung, direkter Kundenkontakt und Früh-, Spät- und Nachtschichten.",
       achievements: {},
     },
     work_experience2: {
       title: "Full-Stack-Entwickler",
       period: "Februar 2024 - Juli 2024",
       description:
-        "Full-Stack-Entwickler mit Technologien wie React, Node.js, PostgreSQL und Supabase, mit denen vollständige Anwendungen von Grund auf entwickelt wurden.",
+        "Full-Stack-Entwicklung mit React, Node.js, PostgreSQL und Supabase: Oberflächen, APIs und Datenmodelle, von der Idee bis zum Betrieb.",
       achievements: {},
     },
     work_experience3: {
-      title: "Technisch-funktionaler Analyst — BBVA CIB",
+      title: "Technisch-funktionaler Analyst · BBVA CIB",
       period: "September 2026 - Heute",
       description:
-        "Technisch-funktionaler Analyst in einem CIB-Projekt für BBVA mit einer hybriden Rolle zwischen technischer Entwicklung und funktionaler Analyse in kritischen Systemen für regulatorische Compliance, Marktmissbrauch und Handelsüberwachung.",
+        "Ich arbeite zwischen funktionaler Analyse und Entwicklung in CIB-Projekten für BBVA: regulatorische Compliance, Marktmissbrauch und Handelsüberwachung.",
       achievements: {},
     },
     work_experience4: {
-      title: "Praktikant (technisch-funktional) — BBVA CIB",
+      title: "Praktikant (technisch-funktional) · BBVA CIB",
       period: "Juni 2026 - September 2026",
       description:
-        "Praktikum in einem CIB-Projekt für BBVA mit einer hybriden Rolle zwischen technischer Entwicklung und funktionaler Analyse in kritischen Systemen für regulatorische Compliance, Marktmissbrauch und Handelsüberwachung.",
+        "Erster Einsatz im Team: Unterstützung bei funktionaler Analyse und Entwicklung in denselben Compliance- und Überwachungsthemen.",
       achievements: {},
     },
     education: {
@@ -1404,14 +1429,14 @@ export const translations = {
         institution: "UNED",
         period: "2024 - Aktuell",
         description:
-          "Derzeit verfolge ich einen Abschluss in Informatik an der Universidad Nacional de Educación a Distancia (UNED).",
+          "Informatikstudium an der UNED im Fernstudium, parallel zur Arbeit.",
       },
       degree2: {
         title: "Diplom als Techniker für die Entwicklung von Webanwendungen",
         institution: "IES Domenico Scarlatti",
         period: "2022 - 2024",
         description:
-          "Ich habe das Diplom als Techniker für die Entwicklung von Webanwendungen am IES Domenico Scarlatti absolviert und Kenntnisse in Programmierung, Webdesign und Anwendungsentwicklung erworben.",
+          "Webanwendungsentwicklung an der IES Domenico Scarlatti: Programmierung, Datenbanken und Webentwicklung.",
       },
       degree3: {
         title: "Biologisches Abitur",
@@ -1423,22 +1448,22 @@ export const translations = {
     },
     blogs: {
       blog1: {
-        title: "Bauen von skalierbaren React-Anwendungen",
+        title: "Wie ich eine große React-App wartbar halte",
         excerpt:
-          "Lernen Sie die besten Praktiken zur Strukturierung von groß angelegten React-Anwendungen mit TypeScript und modernen Tools.",
-        slug: "bauen-von-skalierbaren-react-anwendungen",
+          "Was ich in wachsenden Projekten nutze: zusammengesetzte Komponenten, eigene Hooks und strikte Typen.",
+        slug: "wie-ich-eine-grosse-react-app-wartbar-halte",
       },
       blog2: {
-        title: "Datenbank-Indexierung verstehen",
+        title: "Was ein Index in PostgreSQL wirklich tut",
         excerpt:
-          "Ein umfassender Leitfaden zur Funktionsweise der Indexierung in Datenbanken und ihrer Bedeutung für die Abfrageleistung.",
-        slug: "datenbank-indexierung-verstehen",
+          "Wann ein Index eine Abfrage beschleunigt, wann er nichts bringt und wie man es mit EXPLAIN prüft.",
+        slug: "was-ein-index-in-postgresql-wirklich-tut",
       },
       blog3: {
-        title: "Moderne CSS-Techniken",
+        title: "CSS, das ich täglich nutze",
         excerpt:
-          "Entdecken Sie die neuesten Funktionen von CSS und wie Sie sie nutzen können, um ansprechende und responsive Designs zu erstellen.",
-        slug: "moderne-css-techniken",
+          "Grid, Container Queries und ein paar Variablen: die Dinge, die mir beim Layouten wirklich Zeit sparen.",
+        slug: "css-das-ich-taeglich-nutze",
       },
     },
   },
@@ -1446,18 +1471,19 @@ export const translations = {
   zh: {
     seo: {
       home: {
-        title: "Aníbal Páez Gallego | Portfolio",
+        title: "Aníbal Páez Gallego | 全栈开发者",
         description:
-          "Aníbal Páez Gallego 的作品集，专注于 React、TypeScript、Node.js 和 PostgreSQL 的全栈网页开发者。",
+          "Aníbal Páez Gallego，全栈开发者，做后端、数据库和功能分析，项目使用 React、Node.js 和 PostgreSQL。",
       },
       about: {
         title: "关于我 | Aníbal Páez Gallego",
         description:
-          "了解更多关于 Aníbal Páez Gallego：全栈开发经验、数据库专长与教育背景。",
+          "Aníbal Páez Gallego 的经历：全栈开发、关系型数据库，以及正在攻读的计算机工程学位。",
       },
       projects: {
         title: "项目 | Aníbal Páez Gallego",
-        description: "Aníbal Páez Gallego 的项目精选：Web 应用、自动化工具等。",
+        description:
+          "Aníbal Páez Gallego 的项目：IPv4 子网计算器、圣克莱门特田径俱乐部网站、电影搜索和自动化工具。",
       },
       propinas: {
         title: "外送小费记录 | Aníbal Páez Gallego",
@@ -1466,19 +1492,20 @@ export const translations = {
       },
       resume: {
         title: "简历 | Aníbal Páez Gallego",
-        description: "Aníbal Páez Gallego 的工作经历、教育背景与可下载简历。",
+        description:
+          "Aníbal Páez Gallego 的工作经历与教育背景，附带可下载的 PDF 简历。",
       },
       blog: {
         title: "博客 | Aníbal Páez Gallego",
-        description: "关于开发、技术与数据库的文章与思考。",
+        description: "Aníbal Páez Gallego 关于开发、PostgreSQL 和前端的笔记。",
       },
       contact: {
         title: "联系 | Aníbal Páez Gallego",
-        description: "就项目、合作或咨询联系 Aníbal Páez Gallego。",
+        description: "有项目、想法或问题，可以给 Aníbal Páez Gallego 留言。",
       },
       "404": {
         title: "页面未找到 | Aníbal Páez Gallego",
-        description: "您查找的页面不存在。",
+        description: "可能是链接变了，或者页面已经不在了。",
       },
     },
     accessibility: {
@@ -1491,11 +1518,11 @@ export const translations = {
       logo: "标志",
     },
     notFound: {
-      message: "哎呀！页面未找到",
+      message: "这个页面不存在",
       returnHome: "返回首页",
     },
     navBar: {
-      brand: "作品集",
+      brand: "Aníbal Páez",
       home: "首页",
       about: "关于我",
       projects: "项目",
@@ -1505,20 +1532,21 @@ export const translations = {
     },
     hero: {
       greeting: "你好，我是",
-      subtitle: "全栈开发者 & 计算机工程专业学生",
+      subtitle:
+        "全栈开发者、计算机工程专业学生，主要做后端、数据库和功能分析。",
       description: "",
       currentlyWorking: "目前任职于",
-      cta: "查看我的作品",
+      cta: "查看项目",
       contact: "与我联系",
     },
     about: {
       title: "关于我",
       subtitle:
-        "我是一名软件开发工程师，同时也是 UNED 计算机工程专业的学生，拥有 Web 应用开发学位，并在软件开发与金融科技领域积累了经验。我曾使用 React、Node.js、PostgreSQL 和 Supabase 开发全栈应用，参与前端、业务逻辑与数据库设计。目前我在 BBVA 的 CIB 项目中担任技术功能分析师，将技术能力与功能分析相结合，服务于合规监管、市场滥用与交易监控系统。我尤其关注技术在企业金融领域的应用，并希望在技术与业务结合的项目中持续成长。",
-      skills: "技能和技术",
-      dbTitle: "专业方向：数据库",
+        "我是一名软件开发工程师，也是 UNED 计算机工程专业的学生。最早学的是 Web 应用开发，后来做过不少东西：用 React、Node.js、PostgreSQL 和 Supabase 做全栈应用，现在也接触合规监管和市场监控系统。目前在 BBVA 的 CIB 项目中担任技术功能分析师，工作介于开发和功能分析之间。我对金融行业很感兴趣，也喜欢在写第一条查询之前先把数据想明白。",
+      skills: "技能与技术",
+      dbTitle: "方向：数据库",
       dbDescription:
-        "我最大的技术兴趣是关系型数据库的设计、建模和优化。我每天使用SQL，特别享受数据库架构设计、复杂查询编写和性能分析。",
+        "写第一条查询之前，我喜欢先想清楚数据该怎么组织。设计表结构、每天写 SQL，也会花比预期更多的时间去看执行计划。",
       githubTitle: "GitHub 活动",
       githubContributions: "贡献（最近一年）",
       githubRepos: "仓库",
@@ -1528,8 +1556,7 @@ export const translations = {
       githubUpdated: "更新于",
       githubLess: "少",
       githubMore: "多",
-      githubNoData:
-        "暂无贡献数据。请在构建环境中设置 GITHUB_TOKEN 以生成图表。",
+      githubNoData: "暂时没有可显示的贡献数据。",
       statsTech: "技术栈",
       statsFocus: "专业方向",
       statsFormation: "教育背景",
@@ -1537,56 +1564,56 @@ export const translations = {
       statsFormationValue: "高等文凭 + 工程",
     },
     projects: {
-      title: "我的项目",
-      subtitle: "我当前工作的精选",
+      title: "项目",
+      subtitle: "做过的一些东西，从想法到上线。",
       viewProject: "查看项目",
       viewCode: "查看代码",
-      featured: "精选项目",
+      featured: "精选",
     },
     resume: {
       title: "简历",
-      subtitle: "下载我的简历或在线查看",
-      download: "下载PDF",
+      subtitle: "把经历整理成一份 PDF，随时可以下载。",
+      download: "下载 PDF",
       experience: "工作经验",
       education: "教育背景",
     },
     blog: {
       title: "博客",
-      subtitle: "关于开发、技术等的反思",
+      subtitle: "关于开发、数据库以及一些杂七杂八的笔记。",
       readMore: "阅读更多",
       minutes: "分钟阅读时间",
-      poweredBy: "由以下提供",
+      poweredBy: "发布于",
       fallback1: {
-        title: "使用索引与EXPLAIN ANALYZE优化PostgreSQL查询",
+        title: "用索引和 EXPLAIN ANALYZE 优化 PostgreSQL 查询",
         excerpt:
-          "实用指南：使用EXPLAIN ANALYZE、部分索引和覆盖索引查找PostgreSQL查询瓶颈，加速您的数据库。",
+          "我怎么用 EXPLAIN ANALYZE 找瓶颈，以及什么时候值得用部分索引或覆盖索引。",
       },
       fallback2: {
-        title: "React + TypeScript：构建可扩展应用的设计模式",
+        title: "React 和 TypeScript：项目变大后我是怎么组织的",
         excerpt:
-          "大型React + TypeScript代码库的最佳实践：复合组件、自定义Hooks和严格类型策略，助您在开发阶段节省时间。",
+          "复合组件、自定义 Hook 和严格类型：让大型 React 代码库依然好改的几件事。",
       },
       fallback3: {
         title: "生产环境中的Supabase：行级安全与Edge Functions",
         excerpt:
-          "如何正确配置Supabase的行级安全策略，将其与Edge Functions结合，并避免生产环境中最常见的陷阱。",
+          "在 Supabase 里配置 RLS 和 Edge Functions 的一些体会：策略如何配合，以及上线前要避开的坑。",
       },
     },
     contact: {
       title: "联系",
-      subtitle: "您有一个项目想法吗？让我们谈谈！",
+      subtitle: "有项目、想法或者问题？给我留言，我会尽快回复。",
       name: "姓名",
       namePlaceholder: "您的姓名",
       email: "电子邮件",
-      emailPlaceholder: "您的电子邮件@示例.com",
+      emailPlaceholder: "name@email.com",
       subject: "主题",
-      subjectPlaceholder: "项目请求",
+      subjectPlaceholder: "想聊点什么？",
       message: "消息",
-      messagePlaceholder: "告诉我关于您的项目...",
+      messagePlaceholder: "说说你的想法…",
       send: "发送消息",
       sending: "正在发送消息...",
-      success: "消息发送成功！我会尽快回复您。",
-      error: "发送消息时出错。请再试一次。",
+      success: "消息已发送，我会尽快回复。",
+      error: "消息发送失败，请再试一次。",
       cooldown: "请在 {n} 秒后再发送一条消息。",
       validation: {
         nameRequired: "姓名是必填项",
@@ -1604,7 +1631,7 @@ export const translations = {
     },
     footer: {
       rights: "保留所有权利",
-      social: "关注我",
+      social: "其他平台",
       manageCookies: "Cookie 设置",
     },
     cookieBanner: {
@@ -1634,54 +1661,56 @@ export const translations = {
     features: {
       cleanCode: {
         title: "数据库",
-        description: "我非常喜欢管理和设计数据库",
+        description: "设计并优化关系型数据库：表结构建模、复杂查询和性能调优。",
       },
       modernDesign: {
         title: "全栈开发",
-        description: "我既喜欢前端也喜欢后端，但对后端有特别的偏好",
+        description:
+          "前后端都能做，但如果一定要选，我更偏向 backend：API、业务逻辑和数据。",
       },
       performance: {
-        title: "持续学习",
-        description: "我不断探索新技术，持续扩展自己的技能",
+        title: "一直在学",
+        description: "还在 UNED 读计算机工程，也会用自己项目试新工具。",
       },
     },
     work_together: {
-      title: "准备好合作了吗？",
-      description: "让我们共同创造卓越成果。联系我，聊聊您的项目。",
-      button: "开始对话",
+      title: "要不要聊聊你的想法？",
+      description: "告诉我你在想什么，我尽快回复。",
+      button: "给我留言",
     },
     myprojects: {
       project8: {
         title: "IPv4子网计算器",
         description:
-          "支持实时计算的IPv4子网计算器。使用React和TypeScript构建的ipcalc现代版本。",
+          "在浏览器里计算 IPv4 子网，改参数就立即重算。灵感来自 ipcalc，用 React 和 TypeScript 写的。",
       },
       project9: {
         title: "圣克莱门特田径俱乐部",
         description:
-          "圣克莱门特田径俱乐部官方网站。位于圣克莱门特（昆卡）的体育学校、比赛、报名、课程安排和径赛活动。",
+          "圣克莱门特田径俱乐部网站：体育学校、比赛、报名、课程表和活动。用 Astro、React 和 Supabase 构建。",
       },
       project1: {
         title: "Stock & Stir",
-        description: "使用React和Node.js构建的完整Web应用程序",
+        description:
+          "用 React、JavaScript 和 PostgreSQL（Supabase）做的全栈项目。",
       },
       project2: {
         title: "自动化工具",
         description:
-          "用于PDF编辑、大规模重命名和Windows功能等任务的各种自动化程序",
+          "用来处理重复工作的小脚本和工具：编辑 PDF、批量重命名文件，还有一些 Windows 小技巧。",
       },
       project3: {
         title: "作品集生成器",
-        description: "几分钟内创建令人印象深刻的个人作品集",
+        description: "用模板和自己的资料生成个人作品集的工具。",
       },
       project4: {
         title: "Golden Bucket Movies",
         description:
-          "使用Astro和TMDB API构建的电影搜索应用，并通过Supabase缓存。支持实时搜索和电影详情。",
+          "用 Astro 和 TMDB API 做的电影搜索，结果缓存在 Supabase，搜索起来更顺畅。",
       },
       project5: {
-        title: "各类项目",
-        description: "GitHub上的各种个人和协作项目。",
+        title: "小项目",
+        description: "平时练手、做原型和小项目，都会陆续推到 GitHub。",
       },
     },
     propinas: {
@@ -1689,8 +1718,8 @@ export const translations = {
       cardDescription:
         "我在 Telepizza 担任外送员时记录的小费：地点、时间与金额。",
       viewRecords: "查看记录",
-      totalAmount: "总赚金额",
-      totalTips: "收到小费次数",
+      totalAmount: "总收入",
+      totalTips: "收到笔数",
       averageTip: "平均小费",
       maxTip: "最高小费",
       byShift: "按时段",
@@ -1698,7 +1727,7 @@ export const translations = {
       afternoon: "下午",
       evening: "晚上",
       recordsTitle: "小费记录",
-      recordsSubtitle: "全部已记录的小费",
+      recordsSubtitle: "记下的每一笔小费，包括班次、支付方式和天气。",
       date: "日期",
       shift: "时段",
       amount: "金额",
@@ -1721,28 +1750,28 @@ export const translations = {
     work_experience1: {
       title: "摩托车外送员",
       period: "2023年6月 - 2026年6月",
-      description: "担任 Telepizza 摩托车外送员，负责将订单送达客户手中。",
+      description:
+        "骑摩托送外卖：跑片区路线，直接和客户打交道，早班、午班、晚班都上过。",
       achievements: {},
     },
     work_experience2: {
       title: "全栈开发者",
       period: "2024年2月 - 2024年7月",
       description:
-        "使用 React、Node.js、PostgreSQL 和 Supabase 等技术的全栈开发者，独立完成完整应用的开发。",
+        "用 React、Node.js、PostgreSQL 和 Supabase 做全栈开发：界面、API 和数据模型，从想法做到上线。",
       achievements: {},
     },
     work_experience3: {
-      title: "技术功能分析师 — BBVA CIB",
+      title: "技术功能分析师 · BBVA CIB",
       period: "2026年9月 - 至今",
       description:
-        "在 BBVA 的 CIB 项目中担任技术功能分析师，角色兼具技术开发与功能分析，服务于合规监管、市场滥用与交易监控等关键系统。",
+        "在 BBVA 的 CIB 项目里做功能分析和开发之间的工作：合规监管、市场滥用和交易监控系统。",
       achievements: {},
     },
     work_experience4: {
-      title: "技术功能实习生 — BBVA CIB",
+      title: "技术功能实习生 · BBVA CIB",
       period: "2026年6月 - 2026年9月",
-      description:
-        "在 BBVA 的 CIB 项目中实习，角色兼具技术开发与功能分析，服务于合规监管、市场滥用与交易监控等关键系统。",
+      description: "第一次接触团队：在相同的合规与监控领域协助功能分析和开发。",
       achievements: {},
     },
     education: {
@@ -1750,14 +1779,14 @@ export const translations = {
         title: "计算机科学",
         institution: "国家远程教育大学",
         period: "2024年至今",
-        description: "目前正在国家远程教育大学攻读计算机科学学位",
+        description: "在 UNED 远程攻读计算机工程专业，同时工作。",
       },
       degree2: {
         title: "Web应用开发技术专家文凭",
         institution: "多米尼科·斯卡拉蒂中学",
         period: "2022-2024年",
         description:
-          "获得多米尼科·斯卡拉蒂中学颁发的Web应用开发技术专家文凭，掌握了编程、网页设计和应用开发知识",
+          "在 IES Domenico Scarlatti 学习 Web 应用开发：编程、数据库和网页开发。",
       },
       degree3: {
         title: "生物学高中毕业证书",
@@ -1768,19 +1797,20 @@ export const translations = {
     },
     blogs: {
       blog1: {
-        title: "构建可扩展的React应用",
-        excerpt: "学习使用TypeScript和现代工具构建大型React应用的最佳实践",
-        slug: "构建可扩展的react应用",
+        title: "我怎样让大型 React 应用保持好改",
+        excerpt: "项目变大后我会用的东西：复合组件、自定义 Hook 和严格类型。",
+        slug: "我怎样让大型-react-应用保持好改",
       },
       blog2: {
-        title: "理解数据库索引",
-        excerpt: "全面指南：数据库索引的工作原理及其对查询性能的重要性",
-        slug: "理解数据库索引",
+        title: "PostgreSQL 索引到底在做什么",
+        excerpt:
+          "索引什么时候能加速查询、什么时候没用，以及怎么用 EXPLAIN 验证。",
+        slug: "postgresql-索引到底在做什么",
       },
       blog3: {
-        title: "现代CSS技术",
-        excerpt: "探索CSS最新功能，创建引人入胜的响应式设计",
-        slug: "现代css技术",
+        title: "我每天都在用的 CSS",
+        excerpt: "Grid、容器查询和几个变量：写布局时真正省时间的那部分。",
+        slug: "我每天都在用的-css",
       },
     },
   },

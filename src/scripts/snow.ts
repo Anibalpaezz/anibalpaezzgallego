@@ -1,29 +1,43 @@
 /**
  * Seasonal interactive snowfall.
  *
- * Runs automatically during the Christmas season (Dec 1 – Jan 6, Europe/Madrid)
- * and can be tested any time of the year with `?snow=1` (or disabled with
- * `?snow=0`). It is also disabled while `prefers-reduced-motion: reduce` is set.
+ * Runs automatically during the Christmas season (December 10 – January 10,
+ * Europe/Madrid) and can be tested any time of the year with `?snow=1` (or
+ * disabled with `?snow=0`). It is also disabled while
+ * `prefers-reduced-motion: reduce` is set.
  *
  * What it does:
- *  - Draws a sparse layer of small, slow, low-opacity flakes on a fixed canvas.
+ *  - Draws a generous layer of small, slow, low-opacity flakes on a fixed
+ *    canvas and decorates the navbar with icicles and little hanging lights.
  *  - Lets flakes settle on the top edge of any element marked with `[data-snow]`
  *    (optional numeric value caps the snow height in px, e.g. `data-snow="8"`).
  *  - Moving the pointer pushes flakes and shoves settled snow aside.
  *  - Dragging across a snow cap (or an existing snowball) picks up snow into a
- *    snowball that grows as it rolls, can be thrown, bounces, melts away, and
- *    bursts on a hard landing.
+ *    snowball that visibly rolls and grows, can be thrown, bounces, melts away,
+ *    and bursts on a hard landing.
+ *  - When too much snow piles up, Santa flies in from above on his sleigh,
+ *    clears the caps as he glides along them, hops and drops wrapped gifts
+ *    along the way, then flies off across the page.
  *  - Respects light/dark themes (bluish flakes on light backgrounds) and pauses
  *    when the tab is hidden.
  */
 import { isChristmasSeason } from "@/lib/christmas";
+import { attachChristmasDecor } from "@/scripts/christmas-decor";
 
 const PREF_KEY = "snow_enabled";
 const CELL = 4;
 const MAX_BALL_R = 22;
 const MAX_BALLS = 6;
 const MAX_CRUMBS = 140;
+const MAX_GIFTS = 26;
 const TAU = Math.PI * 2;
+const GIFT_PALETTE = [
+  { box: "#c94b4b", ribbon: "#f8de9b" },
+  { box: "#2f8a63", ribbon: "#f2e6c9" },
+  { box: "#3f6fbd", ribbon: "#edf2ff" },
+  { box: "#b04c91", ribbon: "#ffd98a" },
+  { box: "#cf8733", ribbon: "#fff0c7" },
+];
 
 interface SnowSurface {
   el: HTMLElement;
@@ -73,29 +87,47 @@ interface Snowball {
   held: boolean;
   restingOn: SnowSurface | null;
   meltAt: number | null;
+  /** Rotation angle, advanced by rolling so the packed texture spins. */
+  spin: number;
 }
 
-interface PlowTarget {
+interface SantaTarget {
   surface: SnowSurface;
   dir: 1 | -1;
 }
 
-interface Snowplow {
+interface Santa {
   x: number;
   y: number;
   dir: 1 | -1;
-  state: "drop" | "drive" | "hop" | "exit";
+  state: "arrive" | "glide" | "swoop" | "leave";
   surface: SnowSurface | null;
-  target: PlowTarget | null;
-  vy: number;
+  target: SantaTarget | null;
+  leaveDir: 1 | -1;
   speed: number;
-  hopT: number;
-  hopDur: number;
-  hopX0: number;
-  hopY0: number;
-  hopX1: number;
-  hopY1: number;
-  hopArc: number;
+  travelT: number;
+  travelDur: number;
+  fromX: number;
+  fromY: number;
+  toX: number;
+  toY: number;
+  arc: number;
+  giftTimer: number;
+}
+
+interface Gift {
+  x: number;
+  y: number;
+  vx: number;
+  vy: number;
+  size: number;
+  color: string;
+  ribbon: string;
+  rot: number;
+  spin: number;
+  restingOn: SnowSurface | null;
+  life: number;
+  maxLife: number;
 }
 
 interface PointerState {
@@ -217,10 +249,12 @@ class SnowController {
   private crumbs: Crumb[] = [];
   private balls: Snowball[] = [];
   private heldBall: Snowball | null = null;
-  private plow: Snowplow | null = null;
-  private plowQueue: PlowTarget[] = [];
-  private plowPressure = 0;
-  private plowCooldown = 5;
+  private gifts: Gift[] = [];
+  private santa: Santa | null = null;
+  private santaQueue: SantaTarget[] = [];
+  private santaPressure = 0;
+  private santaCooldown = 5;
+  private detachDecor: () => void = () => {};
   private pointer: PointerState = {
     x: -9999,
     y: -9999,
@@ -284,6 +318,7 @@ class SnowController {
     }
     this.ctx = ctx;
 
+    this.detachDecor = attachChristmasDecor();
     this.resize();
     this.scanSurfaces();
 
@@ -322,14 +357,17 @@ class SnowController {
     window.removeEventListener("dragstart", this.onDragStart, true);
     this.root.removeEventListener("pointerleave", this.onPointerLeave);
     window.removeEventListener("blur", this.onBlur);
+    this.detachDecor();
+    this.detachDecor = () => {};
     this.canvas.remove();
     delete this.root.dataset.snowCursor;
     this.surfaces.clear();
     this.flakes = [];
     this.crumbs = [];
     this.balls = [];
-    this.plow = null;
-    this.plowQueue = [];
+    this.gifts = [];
+    this.santa = null;
+    this.santaQueue = [];
   }
 
   // ── Canvas / surfaces ────────────────────────────────────────────────────
@@ -344,9 +382,9 @@ class SnowController {
     this.canvas.style.height = `${this.height}px`;
     this.ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
 
-    // Sparse, discreet snowfall: ~16 flakes on mobile, capped at ~64.
+    // Proper snowfall: ~55 flakes on mobile, ~150 on a laptop, capped at ~190.
     const target = Math.round(
-      clamp((this.width * this.height) / 24000, 16, 64),
+      clamp((this.width * this.height) / 8500, 55, 190),
     );
     while (this.flakes.length < target) this.flakes.push(this.makeFlake(true));
     if (this.flakes.length > target) this.flakes.length = target;
@@ -623,6 +661,8 @@ class SnowController {
     this.pointer.lastMove = now;
 
     if (this.heldBall) {
+      const dx = x - this.heldBall.x;
+      this.heldBall.spin += dx / Math.max(3, this.heldBall.r);
       this.heldBall.x = x;
       this.heldBall.y = y;
       this.heldBall.vx = this.pointer.vx;
@@ -798,6 +838,7 @@ class SnowController {
       held: true,
       restingOn: null,
       meltAt: null,
+      spin: Math.random() * TAU,
     };
     this.balls.push(ball);
     while (this.balls.length > MAX_BALLS) {
@@ -956,7 +997,7 @@ class SnowController {
         if (col >= cap) continue;
         // Growth is proportional to each column's depth: peaks and valleys
         // rise together so the drift profile is visible from the start
-        // instead of clipping into a flat mesa when the plow arrives.
+        // instead of clipping into a flat mesa when Santa arrives.
         const gain = dt * (0.065 + Math.random() * 0.045) * cap;
         s.cols[i] = Math.min(cap, col + gain);
       }
@@ -1045,12 +1086,12 @@ class SnowController {
     }
   }
 
-  /** Snowplow: clear snow caps when too much snow has piled up. */
-  private updatePlow(dt: number): void {
-    if (this.plowCooldown > 0)
-      this.plowCooldown = Math.max(0, this.plowCooldown - dt);
+  /** Santa: clear snow caps and drop gifts when too much snow has piled up. */
+  private updateSanta(dt: number): void {
+    if (this.santaCooldown > 0)
+      this.santaCooldown = Math.max(0, this.santaCooldown - dt);
 
-    if (!this.plow) {
+    if (!this.santa) {
       let mass = 0;
       let capacity = 0;
       for (const s of this.surfaces.values()) {
@@ -1062,80 +1103,94 @@ class SnowController {
         }
       }
       const ratio = capacity > 0 ? mass / capacity : 0;
-      if (ratio > 0.84) this.plowPressure += dt;
-      else this.plowPressure = Math.max(0, this.plowPressure - dt * 0.5);
+      if (ratio > 0.84) this.santaPressure += dt;
+      else this.santaPressure = Math.max(0, this.santaPressure - dt * 0.5);
 
-      if (this.plowPressure > 1.1 && this.plowCooldown === 0) this.startPlow();
+      if (this.santaPressure > 1.1 && this.santaCooldown === 0)
+        this.startSanta();
       return;
     }
 
-    const p = this.plow;
+    const p = this.santa;
 
-    if (p.state === "drop") {
-      const target = p.target;
-      if (!target || !this.isPlowSurface(target.surface)) {
-        this.finishPlow();
+    // Leave a trail of wrapped presents behind the sleigh.
+    if (p.state !== "arrive") {
+      p.giftTimer -= dt;
+      if (p.giftTimer <= 0) {
+        p.giftTimer = 0.32 + Math.random() * 0.3;
+        this.spawnGift(
+          p.x - p.dir * 6,
+          p.y - 12,
+          p.dir * (p.speed * 0.32) + (Math.random() - 0.5) * 36,
+          10 + Math.random() * 28,
+        );
+      }
+    }
+
+    if (p.state === "arrive" || p.state === "swoop") {
+      p.travelT += dt;
+      const t = clamp(p.travelT / p.travelDur, 0, 1);
+      const eased = t * t * (3 - 2 * t);
+      const mt = 1 - eased;
+      const midX = (p.fromX + p.toX) / 2;
+      const apexY = Math.min(p.fromY, p.toY) - p.arc;
+      p.x = mt * mt * p.fromX + 2 * mt * eased * midX + eased * eased * p.toX;
+      p.y = mt * mt * p.fromY + 2 * mt * eased * apexY + eased * eased * p.toY;
+      if (t < 1) return;
+
+      if (p.state === "arrive") {
+        const target = p.target;
+        if (target && this.isSantaSurface(target.surface)) {
+          p.x = p.toX;
+          p.y = target.surface.y - 7;
+          p.surface = target.surface;
+          p.state = "glide";
+        } else {
+          this.finishSanta();
+        }
         return;
       }
-      const s = target.surface;
-      p.vy += 760 * dt;
-      p.y += p.vy * dt;
-      if (p.y >= s.y) {
-        p.y = s.y;
-        p.surface = s;
-        p.vy = 0;
-        p.state = "drive";
+
+      const target = p.target;
+      if (target && this.isSantaSurface(target.surface)) {
+        p.x = p.toX;
+        p.y = target.surface.y - 7;
+        p.surface = target.surface;
+        p.state = "glide";
+      } else {
+        this.startNextSantaSwoop();
       }
       return;
     }
 
-    if (p.state === "hop") {
-      p.hopT += dt;
-      const t = clamp(p.hopT / p.hopDur, 0, 1);
-      const mt = 1 - t;
-      const midX = (p.hopX0 + p.hopX1) / 2;
-      const apexY = Math.min(p.hopY0, p.hopY1) - p.hopArc;
-      p.x = mt * mt * p.hopX0 + 2 * mt * t * midX + t * t * p.hopX1;
-      p.y = mt * mt * p.hopY0 + 2 * mt * t * apexY + t * t * p.hopY1;
-      if (t >= 1) {
-        const target = p.target;
-        if (target && this.isPlowSurface(target.surface)) {
-          p.y = target.surface.y;
-          p.surface = target.surface;
-          p.state = "drive";
-        } else {
-          this.startNextPlowHop();
-        }
+    if (p.state === "leave") {
+      // Fly off across the page (climbing gently) instead of vanishing.
+      p.x += p.leaveDir * p.speed * 1.35 * dt;
+      p.y -= 46 * dt;
+      if (p.x < -130 || p.x > this.width + 130 || p.y < -130) {
+        this.finishSanta();
       }
       return;
     }
 
-    if (p.state === "exit") {
-      // Keep driving across the page (instead of vanishing) until it leaves
-      // the viewport through the side it was already heading towards.
-      p.x += p.dir * p.speed * 1.15 * dt;
-      if (p.x < -70 || p.x > this.width + 70) this.finishPlow();
-      return;
-    }
-
-    // Driving along a snow cap.
+    // Gliding along a snow cap, clearing it as he goes.
     const s = p.surface;
-    if (!s || !this.isPlowSurface(s)) {
-      this.startNextPlowHop();
+    if (!s || !this.isSantaSurface(s)) {
+      this.startNextSantaSwoop();
       return;
     }
-    p.y = s.y;
+    p.y = s.y - 7 + Math.sin(this.elapsed * 7.5) * 1.3;
     p.x += p.dir * p.speed * dt;
-    this.plowClear(s, p.x, p.dir);
-    const pastEdge = p.dir === 1 ? p.x > s.right + 20 : p.x < s.left - 20;
-    if (pastEdge) this.startNextPlowHop();
+    this.santaClear(s, p.x, p.dir);
+    const pastEdge = p.dir === 1 ? p.x > s.right + 24 : p.x < s.left - 24;
+    if (pastEdge) this.startNextSantaSwoop();
   }
 
-  private isPlowSurface(s: SnowSurface): boolean {
+  private isSantaSurface(s: SnowSurface): boolean {
     return s.el.isConnected && s.visible && s.cols.length > 0;
   }
 
-  private startPlow(): void {
+  private startSanta(): void {
     const pending: SnowSurface[] = [];
     for (const s of this.surfaces.values()) {
       if (!s.visible || s.cols.length === 0) continue;
@@ -1150,15 +1205,14 @@ class SnowController {
     if (pending.length === 0) return;
     pending.sort((a, b) => a.y - b.y || a.left - b.left);
 
-    // Group surfaces into visual rows and sweep them in a back-and-forth
-    // route, so the plow drives continuously across the whole page.
+    // Group surfaces into visual rows and sweep them back and forth.
     const rows: SnowSurface[][] = [];
     for (const s of pending) {
       const row = rows[rows.length - 1];
       if (row && Math.abs(row[0].y - s.y) <= 26) row.push(s);
       else rows.push([s]);
     }
-    const route: PlowTarget[] = [];
+    const route: SantaTarget[] = [];
     rows.forEach((row, rowIndex) => {
       const dir: 1 | -1 = rowIndex % 2 === 0 ? 1 : -1;
       row.sort((a, b) => (dir === 1 ? a.left - b.left : b.left - a.left));
@@ -1166,73 +1220,71 @@ class SnowController {
     });
     const first = route.shift();
     if (!first) return;
-    this.plowQueue = route;
-    this.plowPressure = 0;
-    this.plowCooldown = 16;
+    this.santaQueue = route;
+    this.santaPressure = 0;
+    this.santaCooldown = 16;
     const s = first.surface;
     const inset = Math.min(26, s.right - s.left - 4);
     const entryX = first.dir === 1 ? s.left + inset : s.right - inset;
-    this.plow = {
-      x: entryX,
-      y: -34,
+    this.santa = {
+      x: entryX - first.dir * 150,
+      y: -92,
       dir: first.dir,
-      state: "drop",
+      state: "arrive",
       surface: null,
       target: first,
-      vy: 40,
-      speed: 190,
-      hopT: 0,
-      hopDur: 0.5,
-      hopX0: entryX,
-      hopY0: -34,
-      hopX1: entryX,
-      hopY1: s.y,
-      hopArc: 0,
+      leaveDir: first.dir,
+      speed: 205,
+      travelT: 0,
+      travelDur: 0.95,
+      fromX: entryX - first.dir * 150,
+      fromY: -92,
+      toX: entryX,
+      toY: s.y - 7,
+      arc: 26,
+      giftTimer: 0.25,
     };
   }
 
-  private startNextPlowHop(): void {
-    const p = this.plow;
+  private startNextSantaSwoop(): void {
+    const p = this.santa;
     if (!p) return;
-    let next = this.plowQueue.shift();
-    while (next && !this.isPlowSurface(next.surface)) {
-      next = this.plowQueue.shift();
+    let next = this.santaQueue.shift();
+    while (next && !this.isSantaSurface(next.surface)) {
+      next = this.santaQueue.shift();
     }
     if (!next) {
-      // Drive off into the void instead of vanishing in place.
-      p.state = "exit";
+      p.state = "leave";
+      p.leaveDir = p.dir;
       p.surface = null;
       p.target = null;
-      p.vy = 30;
       return;
     }
     const s = next.surface;
     const inset = Math.min(26, s.right - s.left - 4);
-    const x1 = next.dir === 1 ? s.left + inset : s.right - inset;
-    const y1 = s.y;
-    const dx = x1 - p.x;
-    const dy = y1 - p.y;
-    const dist = Math.hypot(dx, dy);
+    const toX = next.dir === 1 ? s.left + inset : s.right - inset;
+    const toY = s.y - 7;
+    const dist = Math.hypot(toX - p.x, toY - p.y);
     p.target = next;
     p.dir = next.dir;
-    p.state = "hop";
-    p.hopT = 0;
-    p.hopDur = clamp(dist / 300, 0.28, 0.85);
-    p.hopX0 = p.x;
-    p.hopY0 = p.y;
-    p.hopX1 = x1;
-    p.hopY1 = y1;
-    p.hopArc = 18 + Math.min(42, Math.abs(dx) * 0.11);
+    p.state = "swoop";
+    p.travelT = 0;
+    p.travelDur = clamp(dist / 320, 0.34, 0.9);
+    p.fromX = p.x;
+    p.fromY = p.y;
+    p.toX = toX;
+    p.toY = toY;
+    p.arc = 28 + Math.min(46, Math.abs(toX - p.x) * 0.1);
   }
 
-  private finishPlow(): void {
-    this.plow = null;
-    this.plowQueue = [];
-    this.plowCooldown = 16;
-    this.plowPressure = 0;
+  private finishSanta(): void {
+    this.santa = null;
+    this.santaQueue = [];
+    this.santaCooldown = 16;
+    this.santaPressure = 0;
   }
 
-  private plowClear(s: SnowSurface, x: number, dir: 1 | -1): void {
+  private santaClear(s: SnowSurface, x: number, dir: 1 | -1): void {
     const n = s.cols.length;
     for (let i = 0; i < n; i++) {
       const cx = s.left + (i + 0.5) * s.cellW;
@@ -1240,7 +1292,7 @@ class SnowController {
       const col = s.cols[i];
       if (col <= 0.03) continue;
       s.cols[i] = 0;
-      if (Math.random() < 0.45) {
+      if (Math.random() < 0.4) {
         this.spawnCrumb(
           cx,
           s.y - col * 0.6,
@@ -1249,6 +1301,80 @@ class SnowController {
           0.7 + Math.random() * 0.8,
           0.5 + Math.random() * 0.4,
         );
+      }
+    }
+  }
+
+  private spawnGift(x: number, y: number, vx: number, vy: number): void {
+    if (this.gifts.length >= MAX_GIFTS) this.gifts.shift();
+    const palette =
+      GIFT_PALETTE[Math.floor(Math.random() * GIFT_PALETTE.length)];
+    const maxLife = 22 + Math.random() * 10;
+    this.gifts.push({
+      x,
+      y,
+      vx,
+      vy,
+      size: 2.7 + Math.random() * 1.8,
+      color: palette.box,
+      ribbon: palette.ribbon,
+      rot: Math.random() * TAU,
+      spin: (Math.random() - 0.5) * 9,
+      restingOn: null,
+      life: maxLife,
+      maxLife,
+    });
+  }
+
+  private updateGifts(dt: number): void {
+    for (let i = this.gifts.length - 1; i >= 0; i--) {
+      const g = this.gifts[i];
+      g.life -= dt;
+      if (g.life <= 0) {
+        this.gifts.splice(i, 1);
+        continue;
+      }
+
+      if (g.restingOn) {
+        const s = g.restingOn;
+        if (!s.el.isConnected || s.cols.length === 0) {
+          this.gifts.splice(i, 1);
+          continue;
+        }
+        const top = s.y - this.columnHeightAt(s, g.x);
+        g.y = top - g.size;
+        continue;
+      }
+
+      const prevBottom = g.y + g.size;
+      g.vy += 380 * dt;
+      g.x += g.vx * dt;
+      g.y += g.vy * dt;
+      g.rot += g.spin * dt;
+
+      let landed = false;
+      if (g.vy > 0) {
+        for (const s of this.surfaces.values()) {
+          if (!s.visible || s.cols.length === 0) continue;
+          if (g.x < s.left || g.x > s.right) continue;
+          const top = s.y - this.columnHeightAt(s, g.x);
+          if (prevBottom > top + 2 || g.y + g.size < top) continue;
+          g.y = top - g.size;
+          g.restingOn = s;
+          g.vx = 0;
+          g.vy = 0;
+          g.spin = 0;
+          g.rot = (Math.random() - 0.5) * 0.42;
+          landed = true;
+          break;
+        }
+      }
+
+      if (
+        !landed &&
+        (g.y - g.size > this.height + 40 || g.x < -40 || g.x > this.width + 40)
+      ) {
+        this.gifts.splice(i, 1);
       }
     }
   }
@@ -1278,6 +1404,7 @@ class SnowController {
           continue;
         }
         ball.x += ball.vx * dt;
+        ball.spin += (ball.vx * dt) / Math.max(2.5, ball.r);
         ball.vx *= Math.exp(-2.4 * dt);
         if (ball.x < s.left || ball.x > s.right) {
           ball.restingOn = null;
@@ -1301,6 +1428,7 @@ class SnowController {
       const prevBottom = ball.y + ball.r;
       ball.x += ball.vx * dt;
       ball.y += ball.vy * dt;
+      ball.spin += ((ball.vx * dt) / Math.max(4, ball.r)) * 0.6;
       let remove = false;
 
       if (ball.vy >= 0) {
@@ -1524,70 +1652,245 @@ class SnowController {
     ctx.globalAlpha = 1;
   }
 
-  private drawPlow(dark: boolean): void {
-    const p = this.plow;
+  private drawGifts(dark: boolean): void {
+    if (this.gifts.length === 0) return;
+    const ctx = this.ctx;
+    for (const g of this.gifts) {
+      const s = g.size;
+      ctx.save();
+      ctx.globalAlpha = clamp(g.life / 1.6, 0, 1);
+      ctx.translate(g.x, g.y);
+      ctx.rotate(g.rot);
+
+      // Wrapped box with a ribbon cross and a little bow.
+      ctx.beginPath();
+      ctx.roundRect(-s, -s, s * 2, s * 2, 1.1);
+      ctx.fillStyle = g.color;
+      ctx.fill();
+      ctx.strokeStyle = dark ? "rgba(255,255,255,0.3)" : "rgba(30,41,59,0.32)";
+      ctx.lineWidth = 0.7;
+      ctx.stroke();
+
+      ctx.fillStyle = g.ribbon;
+      ctx.fillRect(-s * 0.17, -s, s * 0.34, s * 2);
+      ctx.fillRect(-s, -s * 0.17, s * 2, s * 0.34);
+      ctx.beginPath();
+      ctx.arc(-s * 0.36, -s * 1.02, s * 0.34, 0, TAU);
+      ctx.arc(s * 0.36, -s * 1.02, s * 0.34, 0, TAU);
+      ctx.fill();
+      ctx.restore();
+    }
+    ctx.globalAlpha = 1;
+  }
+
+  private drawSanta(dark: boolean): void {
+    const p = this.santa;
     if (!p) return;
     const ctx = this.ctx;
-    const bob = p.state === "drive" ? Math.sin(this.elapsed * 17) * 0.35 : 0;
+    const t =
+      p.state === "swoop" || p.state === "arrive"
+        ? p.travelT / Math.max(0.001, p.travelDur)
+        : 0;
+    const tilt =
+      p.state === "leave"
+        ? 0.07
+        : p.state === "swoop" || p.state === "arrive"
+          ? -Math.sin(t * Math.PI) * 0.07
+          : Math.sin(this.elapsed * 2.2) * 0.018;
+    const outlined = dark ? "rgba(18,24,38,0.45)" : "rgba(52,64,88,0.35)";
+
     ctx.save();
-    ctx.translate(p.x, p.y + 1.2 + bob);
+    ctx.translate(p.x, p.y);
     if (p.dir === -1) ctx.scale(-1, 1);
+    ctx.rotate(tilt);
 
-    // Plow blade at the front (truck is drawn facing right).
+    // Reindeer leading the sleigh (Rudolph with his red nose).
+    ctx.lineJoin = "round";
+    ctx.lineCap = "round";
+    ctx.fillStyle = "#8a5a3c";
+    ctx.strokeStyle = outlined;
+    ctx.lineWidth = 0.8;
     ctx.beginPath();
-    ctx.moveTo(3, 0);
-    ctx.lineTo(8, -1);
-    ctx.lineTo(14, -16);
-    ctx.lineTo(9, -16);
-    ctx.closePath();
-    ctx.fillStyle = dark ? "#cbd5e1" : "#94a3b8";
+    ctx.ellipse(34, -11, 8.5, 5, -0.06, 0, TAU);
     ctx.fill();
-    ctx.strokeStyle = dark ? "#64748b" : "#475569";
-    ctx.lineWidth = 1;
     ctx.stroke();
-
-    // Truck bed.
-    ctx.fillStyle = dark ? "#d97706" : "#ea8a0c";
-    ctx.fillRect(-23, -12, 15, 8);
-    // Cab.
     ctx.beginPath();
-    ctx.roundRect(-9, -19, 14, 15, 2);
+    ctx.ellipse(42.5, -18, 4.2, 3.6, 0.25, 0, TAU);
     ctx.fill();
-    // Window.
-    ctx.fillStyle = dark ? "#bfdbfe" : "#e0f2fe";
-    ctx.fillRect(-6, -17, 8, 6);
-    // Highlight stripe.
-    ctx.fillStyle = dark ? "#fbbf24" : "#f7b955";
-    ctx.fillRect(-23, -9, 28, 1.5);
-
-    // Flashing beacon.
-    const flash = Math.sin(this.elapsed * 12) > 0;
+    ctx.stroke();
+    // Tucked legs.
+    ctx.strokeStyle = "#74492f";
+    ctx.lineWidth = 1.9;
     ctx.beginPath();
-    ctx.arc(-2, -21, 2, 0, TAU);
-    ctx.fillStyle = flash ? "#fde047" : "#f59e0b";
+    ctx.moveTo(29, -7.5);
+    ctx.lineTo(25.5, -1.8);
+    ctx.moveTo(37, -7.5);
+    ctx.lineTo(34, -1.8);
+    ctx.stroke();
+    // Antlers and ear.
+    ctx.strokeStyle = "#6b4429";
+    ctx.lineWidth = 1.1;
+    ctx.beginPath();
+    ctx.moveTo(41.5, -21);
+    ctx.lineTo(39.8, -26.2);
+    ctx.moveTo(40.6, -23.6);
+    ctx.lineTo(37.8, -24.6);
+    ctx.moveTo(43, -21.2);
+    ctx.lineTo(43.3, -26);
+    ctx.moveTo(43.2, -23.8);
+    ctx.lineTo(45.6, -24.8);
+    ctx.stroke();
+    // Eye and red nose.
+    ctx.fillStyle = "#1f2937";
+    ctx.beginPath();
+    ctx.arc(43.2, -19, 0.8, 0, TAU);
     ctx.fill();
-    if (flash) {
+    ctx.fillStyle = "#ef4444";
+    ctx.beginPath();
+    ctx.arc(46.5, -17.6, 1.75, 0, TAU);
+    ctx.fill();
+    if (dark) {
       ctx.globalAlpha = 0.35;
       ctx.beginPath();
-      ctx.arc(-2, -21, 5, 0, TAU);
+      ctx.arc(46.5, -17.6, 3.2, 0, TAU);
       ctx.fill();
       ctx.globalAlpha = 1;
     }
 
-    // Wheels (spin with travel).
-    const spin = p.state === "drive" ? p.x * 0.22 : this.elapsed * 12;
-    ctx.fillStyle = "#1e293b";
-    for (const wx of [-18, -3]) {
-      ctx.beginPath();
-      ctx.arc(wx, -3.4, 3.8, 0, TAU);
-      ctx.fill();
-      ctx.strokeStyle = dark ? "#94a3b8" : "#cbd5e1";
-      ctx.lineWidth = 1;
-      ctx.beginPath();
-      ctx.moveTo(wx + Math.cos(spin) * 2.2, -3.4 + Math.sin(spin) * 2.2);
-      ctx.lineTo(wx - Math.cos(spin) * 2.2, -3.4 - Math.sin(spin) * 2.2);
-      ctx.stroke();
-    }
+    // Reins from the sleigh to the reindeer.
+    ctx.strokeStyle = "#b45309";
+    ctx.lineWidth = 0.9;
+    ctx.beginPath();
+    ctx.moveTo(8, -17);
+    ctx.quadraticCurveTo(24, -12, 40, -15.5);
+    ctx.stroke();
+
+    // Sack of presents at the back of the sleigh.
+    ctx.fillStyle = "#9a6b35";
+    ctx.strokeStyle = outlined;
+    ctx.lineWidth = 0.8;
+    ctx.beginPath();
+    ctx.ellipse(-19, -25, 7.2, 8, -0.15, 0, TAU);
+    ctx.fill();
+    ctx.stroke();
+    ctx.fillStyle = "#c58a44";
+    ctx.beginPath();
+    ctx.ellipse(-19.5, -27, 4.2, 4.6, -0.2, 0, TAU);
+    ctx.fill();
+    ctx.strokeStyle = "#6b4429";
+    ctx.beginPath();
+    ctx.moveTo(-23, -32.5);
+    ctx.quadraticCurveTo(-19, -34, -15.5, -32.8);
+    ctx.stroke();
+
+    // Sleigh runner (gold) and supports.
+    ctx.strokeStyle = "#d9a441";
+    ctx.lineWidth = 2.2;
+    ctx.beginPath();
+    ctx.moveTo(-27, 0.5);
+    ctx.lineTo(4, 0.5);
+    ctx.quadraticCurveTo(13, 0.5, 16, -7);
+    ctx.stroke();
+    ctx.lineWidth = 1.2;
+    ctx.beginPath();
+    ctx.moveTo(-23, -5);
+    ctx.lineTo(-23, 0);
+    ctx.moveTo(-8, -5);
+    ctx.lineTo(-8, 0);
+    ctx.moveTo(4, -5);
+    ctx.lineTo(4, 0);
+    ctx.stroke();
+
+    // Sleigh body.
+    ctx.beginPath();
+    ctx.moveTo(-26, -19);
+    ctx.quadraticCurveTo(-28.5, -11, -23, -5.5);
+    ctx.lineTo(4, -5.5);
+    ctx.quadraticCurveTo(12, -5.5, 15.5, -13);
+    ctx.quadraticCurveTo(10, -10.5, 7, -13);
+    ctx.lineTo(7, -19);
+    ctx.closePath();
+    ctx.fillStyle = "#c0392b";
+    ctx.fill();
+    ctx.strokeStyle = dark ? "#7f1d1d" : "#8f2a22";
+    ctx.lineWidth = 0.9;
+    ctx.stroke();
+    // Gold trim along the sleigh.
+    ctx.strokeStyle = "#e7c15a";
+    ctx.lineWidth = 1.2;
+    ctx.beginPath();
+    ctx.moveTo(-23.5, -7.3);
+    ctx.lineTo(3.5, -7.3);
+    ctx.quadraticCurveTo(10.5, -7.3, 13.2, -11.2);
+    ctx.stroke();
+
+    // Santa's coat, belt and white trim.
+    ctx.fillStyle = "#cf3d36";
+    ctx.strokeStyle = dark ? "#7f1d1d" : "#8f2a22";
+    ctx.lineWidth = 0.8;
+    ctx.beginPath();
+    ctx.ellipse(-1, -22, 6.6, 8.4, 0.05, 0, TAU);
+    ctx.fill();
+    ctx.stroke();
+    ctx.fillStyle = "#f8fafc";
+    ctx.beginPath();
+    ctx.ellipse(-1, -15.2, 6.4, 2.1, 0.05, 0, TAU);
+    ctx.fill();
+    ctx.fillStyle = "#1f2937";
+    ctx.fillRect(-7.2, -20, 12.4, 1.7);
+    ctx.fillStyle = "#facc15";
+    ctx.fillRect(-1.4, -20.2, 2.4, 2.1);
+
+    // Arm reaching for the reins.
+    ctx.strokeStyle = "#cf3d36";
+    ctx.lineWidth = 3.2;
+    ctx.beginPath();
+    ctx.moveTo(3.5, -23.5);
+    ctx.lineTo(8.5, -19.5);
+    ctx.stroke();
+    ctx.fillStyle = "#f8fafc";
+    ctx.beginPath();
+    ctx.arc(9.2, -19, 1.9, 0, TAU);
+    ctx.fill();
+
+    // Head, beard and hat.
+    ctx.fillStyle = "#f1c19a";
+    ctx.beginPath();
+    ctx.arc(3.2, -31, 4.7, 0, TAU);
+    ctx.fill();
+    ctx.fillStyle = "#f8fafc";
+    ctx.beginPath();
+    ctx.ellipse(1.6, -27.5, 5.3, 4.3, -0.1, 0, TAU);
+    ctx.fill();
+    ctx.beginPath();
+    ctx.arc(-0.5, -25.6, 2.2, 0, TAU);
+    ctx.arc(2.3, -25.2, 2.1, 0, TAU);
+    ctx.fill();
+    // Eye, cheek and smile hint.
+    ctx.fillStyle = "#1f2937";
+    ctx.beginPath();
+    ctx.arc(5.2, -31.8, 0.65, 0, TAU);
+    ctx.fill();
+    ctx.fillStyle = "#e88f86";
+    ctx.beginPath();
+    ctx.arc(7.2, -29.8, 1.05, 0, TAU);
+    ctx.fill();
+
+    // Red hat with white brim and pompom.
+    ctx.fillStyle = "#c0392b";
+    ctx.beginPath();
+    ctx.moveTo(-1.5, -34.8);
+    ctx.quadraticCurveTo(-0.5, -42.4, -7.2, -42.6);
+    ctx.quadraticCurveTo(-2.8, -39.4, 3.2, -36.8);
+    ctx.closePath();
+    ctx.fill();
+    ctx.fillStyle = "#f8fafc";
+    ctx.beginPath();
+    ctx.roundRect(-1.8, -36.8, 9.8, 2.6, 1.3);
+    ctx.fill();
+    ctx.beginPath();
+    ctx.arc(-8.1, -42.5, 2.1, 0, TAU);
+    ctx.fill();
 
     ctx.restore();
   }
@@ -1614,11 +1917,68 @@ class SnowController {
       ctx.arc(b.x, b.y, b.r, 0, TAU);
       ctx.fillStyle = gradient;
       ctx.fill();
+
+      // Packed-snow texture that rotates with the ball, so rolling is obvious.
+      ctx.save();
+      ctx.beginPath();
+      ctx.arc(b.x, b.y, Math.max(0.5, b.r - 0.4), 0, TAU);
+      ctx.clip();
+      ctx.translate(b.x, b.y);
+      ctx.rotate(b.spin);
+      const ink = dark
+        ? "rgba(126, 160, 204, 0.6)"
+        : "rgba(96, 130, 176, 0.52)";
+      ctx.strokeStyle = ink;
+      ctx.fillStyle = ink;
+      ctx.lineWidth = Math.max(0.8, b.r * 0.075);
+      ctx.lineCap = "round";
+      ctx.beginPath();
+      ctx.arc(0, 0, b.r * 0.68, -1.05, 0.35);
+      ctx.stroke();
+      ctx.beginPath();
+      ctx.arc(0, 0, b.r * 0.4, 0.65, 2.1);
+      ctx.stroke();
+      for (let k = 0; k < 5; k++) {
+        const a = k * 1.9 + 0.7;
+        const dist = b.r * (0.3 + 0.42 * hash(k * 3.3 + 1.2));
+        ctx.beginPath();
+        ctx.arc(
+          Math.cos(a) * dist,
+          Math.sin(a) * dist,
+          Math.max(0.5, b.r * (0.075 + 0.035 * hash(k * 1.7 + 0.3))),
+          0,
+          TAU,
+        );
+        ctx.fill();
+      }
+      ctx.restore();
+
+      ctx.beginPath();
+      ctx.arc(b.x, b.y, b.r, 0, TAU);
       ctx.strokeStyle = dark
         ? "rgba(214, 230, 250, 0.55)"
         : "rgba(110, 140, 185, 0.5)";
       ctx.lineWidth = 1;
       ctx.stroke();
+
+      // Fixed highlight (light comes from the top-left, not from the ball).
+      if (b.r > 2.2) {
+        ctx.save();
+        ctx.globalAlpha = 0.7;
+        ctx.fillStyle = "rgba(255, 255, 255, 0.9)";
+        ctx.beginPath();
+        ctx.ellipse(
+          b.x - b.r * 0.34,
+          b.y - b.r * 0.42,
+          b.r * 0.2,
+          b.r * 0.12,
+          -0.5,
+          0,
+          TAU,
+        );
+        ctx.fill();
+        ctx.restore();
+      }
     }
   }
 
@@ -1640,7 +2000,8 @@ class SnowController {
     ctx.clearRect(0, 0, this.width, this.height);
     const dark = this.root.classList.contains("dark");
     this.drawCaps(dark);
-    this.drawPlow(dark);
+    this.drawGifts(dark);
+    this.drawSanta(dark);
     this.drawCrumbs(dark);
     this.drawBalls(dark);
     this.drawFlakes(dark);
@@ -1673,7 +2034,8 @@ class SnowController {
     this.updateSurfaceRects();
     this.accumulateSnow(dt);
     this.updateFlakes(dt);
-    this.updatePlow(dt);
+    this.updateSanta(dt);
+    this.updateGifts(dt);
     this.updateBalls(dt);
     this.updateCrumbs(dt);
     if (

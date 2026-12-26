@@ -1,9 +1,9 @@
 /**
  * Christmas season detection (Europe/Madrid).
  *
- * The seasonal snowfall runs automatically from December 1st through
- * January 6th (Three Kings' Day), regardless of the `theme_season` accent
- * preference, which follows the astronomical seasons instead.
+ * The seasonal snowfall and decorations run automatically from December 10th
+ * through January 10th, regardless of the `theme_season` accent preference,
+ * which follows the astronomical seasons instead.
  */
 const MADRID_TZ = "Europe/Madrid";
 
@@ -26,5 +26,5 @@ export function isChristmasSeason(date: Date = new Date()): boolean {
     day = date.getDate();
   }
 
-  return month === 12 || (month === 1 && day <= 6);
+  return (month === 12 && day >= 10) || (month === 1 && day <= 10);
 }

@@ -150,5 +150,5 @@ document
   els.forEach((el) => obs.observe(el));
 })();
 
-// ── Seasonal snowfall (December 1 – January 6) ──
+// ── Seasonal snowfall (December 10 – January 10) ──
 initSnow();
