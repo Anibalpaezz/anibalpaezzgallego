@@ -3,19 +3,153 @@
 import { OPEN_SETTINGS_EVENT } from "@/lib/consent";
 
 // ── Theme ──
+// View Transitions: the new theme is captured as a snapshot and revealed by
+// a circular clip-path that grows from the toggle button (white when going to
+// light, black when going to dark). Browsers without the API get an ink overlay
+// fallback; reduced motion gets an immediate switch.
 (function () {
   const key = "theme";
+  const root = document.documentElement;
   const stored = localStorage.getItem(key) || "dark";
-  document.documentElement.classList.remove("light", "dark");
-  document.documentElement.classList.add(stored);
+  root.classList.remove("light", "dark");
+  root.classList.add(stored);
 
-  window.__toggleTheme = function () {
-    const html = document.documentElement;
-    const next = html.classList.contains("dark") ? "light" : "dark";
-    html.classList.remove("light", "dark");
-    html.classList.add(next);
-    localStorage.setItem(key, next);
+  // Matches --background for each theme in global.css.
+  const INK: Record<"light" | "dark", string> = {
+    light: "hsl(0 0% 100%)",
+    dark: "hsl(240 10% 8%)",
   };
+  const SWITCHING = "theme-switching";
+  const EASE = "cubic-bezier(0.4, 0, 0.2, 1)";
+  let switching = false;
+
+  interface Origin {
+    x: number;
+    y: number;
+  }
+
+  function originFrom(trigger?: Event): Origin {
+    const el =
+      trigger && trigger.currentTarget instanceof HTMLElement
+        ? trigger.currentTarget
+        : document.getElementById("theme-toggle-desktop") ||
+          document.getElementById("theme-toggle-mobile");
+    const rect = el?.getBoundingClientRect();
+    const center = rect
+      ? { x: rect.left + rect.width / 2, y: rect.top + rect.height / 2 }
+      : { x: window.innerWidth / 2, y: window.innerHeight / 2 };
+    // Keyboard activation (Enter / Space) reports 0,0 as pointer position.
+    if (
+      trigger instanceof MouseEvent &&
+      (trigger.clientX !== 0 || trigger.clientY !== 0)
+    ) {
+      return { x: trigger.clientX, y: trigger.clientY };
+    }
+    return center;
+  }
+
+  function reveal(origin: Origin): { radius: number; duration: number } {
+    const radius = Math.ceil(
+      Math.hypot(
+        Math.max(origin.x, window.innerWidth - origin.x),
+        Math.max(origin.y, window.innerHeight - origin.y),
+      ) + 16,
+    );
+    const duration = Math.round(Math.min(680, Math.max(380, radius * 0.45)));
+    return { radius, duration };
+  }
+
+  function apply(next: "light" | "dark") {
+    root.classList.remove("light", "dark");
+    root.classList.add(next);
+    localStorage.setItem(key, next);
+  }
+
+  function toggle(trigger?: Event) {
+    if (switching) return;
+    const next: "light" | "dark" = root.classList.contains("dark")
+      ? "light"
+      : "dark";
+    const reduce = window.matchMedia(
+      "(prefers-reduced-motion: reduce)",
+    ).matches;
+
+    if (reduce) {
+      apply(next);
+      return;
+    }
+
+    const origin = originFrom(trigger);
+    const { radius, duration } = reveal(origin);
+    switching = true;
+    root.classList.add(SWITCHING);
+
+    const startViewTransition = (
+      document as Document & {
+        startViewTransition?: (cb: () => void) => {
+          finished: Promise<void>;
+        };
+      }
+    ).startViewTransition;
+
+    if (typeof startViewTransition === "function") {
+      root.style.setProperty("--theme-vt-x", `${origin.x}px`);
+      root.style.setProperty("--theme-vt-y", `${origin.y}px`);
+      root.style.setProperty("--theme-vt-r", `${radius}px`);
+      root.style.setProperty("--theme-vt-duration", `${duration}ms`);
+
+      const transition = startViewTransition.call(document, () => apply(next));
+      const cleanup = () => {
+        root.classList.remove(SWITCHING);
+        root.style.removeProperty("--theme-vt-x");
+        root.style.removeProperty("--theme-vt-y");
+        root.style.removeProperty("--theme-vt-r");
+        root.style.removeProperty("--theme-vt-duration");
+        switching = false;
+      };
+      transition.finished.then(cleanup, cleanup);
+      return;
+    }
+
+    // Fallback: ink overlay expands from the button, then the theme swaps.
+    const overlay = document.createElement("div");
+    overlay.className = "theme-ink-overlay";
+    overlay.setAttribute("aria-hidden", "true");
+    overlay.style.backgroundColor = INK[next];
+    const start = `circle(0px at ${origin.x}px ${origin.y}px)`;
+    const end = `circle(${radius}px at ${origin.x}px ${origin.y}px)`;
+    overlay.style.clipPath = start;
+    document.body.appendChild(overlay);
+
+    const finish = () => {
+      apply(next);
+      overlay.remove();
+      root.classList.remove(SWITCHING);
+      switching = false;
+    };
+
+    if (typeof overlay.animate !== "function") {
+      finish();
+      return;
+    }
+
+    const animation = overlay.animate(
+      [{ clipPath: start }, { clipPath: end }],
+      { duration, easing: EASE, fill: "forwards" },
+    );
+    animation.onfinish = finish;
+    animation.oncancel = finish;
+  }
+
+  window.__toggleTheme = function (trigger?: Event) {
+    toggle(trigger);
+  };
+
+  // Listen directly on the nav buttons so the real click coordinates (or the
+  // button centre for keyboard activation) reach the transition.
+  for (const id of ["theme-toggle-desktop", "theme-toggle-mobile"]) {
+    document.getElementById(id)?.addEventListener("click", toggle);
+  }
 })();
 
 // ── Language (always matches the current route, not localStorage) ──

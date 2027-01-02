@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import { t } from "@/lib/t";
+import Odometer from "@/react/Odometer";
 import type { MetodoPago, PropinaRow, Turno } from "@/lib/propinas";
 
 type Lang = "es" | "en" | "fr" | "de" | "zh";
@@ -46,6 +47,29 @@ function interpolate(
 ): string {
   return template.replace(/\{(\w+)\}/g, (_, key) =>
     String(vars[key] ?? `{${key}}`),
+  );
+}
+
+/** Renders a translated template where {n} / {m} are rolling Odometer numbers. */
+function RollingTemplate({
+  template,
+  values,
+  locale,
+}: {
+  template: string;
+  values: Record<string, number>;
+  locale: string;
+}) {
+  const pieces = template.split(/(\{[\w]+\})/g).filter(Boolean);
+  return (
+    <>
+      {pieces.map((piece, index) => {
+        const match = /^\{(\w+)\}$/.exec(piece);
+        const value = match ? values[match[1]] : undefined;
+        if (value === undefined) return <span key={index}>{piece}</span>;
+        return <Odometer key={index} value={value} locale={locale} />;
+      })}
+    </>
   );
 }
 
@@ -165,11 +189,15 @@ export default function PropinasViewer({ lang }: PropinasViewerProps) {
             </select>
 
             <span className="ml-auto text-xs text-muted-foreground">
-              {data
-                ? interpolate(t(lang, "propinas.totalRecords"), {
-                    n: data.total,
-                  })
-                : "…"}
+              {data ? (
+                <RollingTemplate
+                  template={t(lang, "propinas.totalRecords")}
+                  values={{ n: data.total }}
+                  locale={locale}
+                />
+              ) : (
+                "…"
+              )}
             </span>
           </div>
 
@@ -263,10 +291,11 @@ export default function PropinasViewer({ lang }: PropinasViewerProps) {
                   {t(lang, "propinas.previous")}
                 </button>
                 <span className="text-xs text-muted-foreground">
-                  {interpolate(t(lang, "propinas.page"), {
-                    n: data.page,
-                    m: totalPages,
-                  })}
+                  <RollingTemplate
+                    template={t(lang, "propinas.page")}
+                    values={{ n: data.page, m: totalPages }}
+                    locale={locale}
+                  />
                 </span>
                 <button
                   type="button"

@@ -1,5 +1,6 @@
 import { useMemo, useRef, useState } from "react";
 import { t } from "@/lib/t";
+import Odometer from "@/react/Odometer";
 import type { GitHubDay, GitHubWeek } from "@/lib/github-stats";
 
 export interface GithubHeatmapProps {
@@ -198,9 +199,15 @@ export default function GithubHeatmap({
 
             <div className="mt-2 flex items-center justify-between gap-2 text-[10px] text-muted-foreground">
               <span>
-                {typeof totalContributions === "number"
-                  ? `${totalContributions.toLocaleString(locale)} ${t(lang, "about.githubContributions")}`
-                  : ""}
+                {typeof totalContributions === "number" ? (
+                  <Odometer
+                    value={totalContributions}
+                    locale={locale}
+                    suffix={` ${t(lang, "about.githubContributions")}`}
+                  />
+                ) : (
+                  ""
+                )}
               </span>
               <span className="flex items-center gap-1">
                 <span>{t(lang, "about.githubLess")}</span>

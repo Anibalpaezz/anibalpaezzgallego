@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import { t } from "@/lib/t";
+import Odometer from "@/react/Odometer";
 import type { TipSummary as TipSummaryData, Turno } from "@/lib/propinas";
 
 type Lang = "es" | "en" | "fr" | "de" | "zh";
@@ -79,22 +80,26 @@ export default function TipSummary({ lang }: TipSummaryProps) {
   const tiles = [
     {
       label: t(lang, "propinas.totalAmount"),
-      value: money.format(data.totalAmount),
+      value: data.totalAmount,
+      currency: true,
       emphasize: true,
     },
     {
       label: t(lang, "propinas.totalTips"),
-      value: integer.format(data.totalTips),
+      value: data.totalTips,
+      currency: false,
       emphasize: false,
     },
     {
       label: t(lang, "propinas.averageTip"),
-      value: money.format(data.averageTip),
+      value: data.averageTip,
+      currency: true,
       emphasize: false,
     },
     {
       label: t(lang, "propinas.maxTip"),
-      value: money.format(data.maxTip),
+      value: data.maxTip,
+      currency: true,
       emphasize: false,
     },
   ];
@@ -128,7 +133,12 @@ export default function TipSummary({ lang }: TipSummaryProps) {
                   : "mt-0.5 truncate text-base font-bold"
               }
             >
-              {tile.value}
+              <Odometer
+                value={tile.value}
+                locale={locale}
+                formatStyle={tile.currency ? "currency" : "decimal"}
+                currency="EUR"
+              />
             </p>
           </div>
         ))}

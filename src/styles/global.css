@@ -673,7 +673,140 @@ html[data-season="invierno"].dark {
   overflow: hidden;
 }
 
-/* ── 10. Reduced motion ── */
+/* ── 10. Cambio de tema con tinta circular ── */
+/* Durante el cambio se desactivan las transiciones de color para que el
+   snapshot del tema nuevo se capture ya limpio, sin estados intermedios. */
+html.theme-switching *,
+html.theme-switching *::before,
+html.theme-switching *::after {
+  transition: none !important;
+}
+
+/* Fallback sin View Transitions: mancha de tinta que crece desde el botón y
+   descubre el tema nuevo cuando ya cubre toda la pantalla. */
+.theme-ink-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  pointer-events: none;
+  will-change: clip-path;
+}
+
+/* View Transitions: el snapshot del tema nuevo se recorta con un círculo que
+   se expande desde el botón; debajo queda el snapshot del tema anterior. */
+::view-transition {
+  pointer-events: none;
+}
+
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+
+::view-transition-old(root) {
+  z-index: 1;
+}
+
+::view-transition-new(root) {
+  z-index: 2;
+  animation: theme-ink-reveal var(--theme-vt-duration, 560ms)
+    cubic-bezier(0.4, 0, 0.2, 1) both;
+}
+
+@keyframes theme-ink-reveal {
+  from {
+    clip-path: circle(0px at var(--theme-vt-x, 50%) var(--theme-vt-y, 50%));
+  }
+  to {
+    clip-path: circle(
+      var(--theme-vt-r, 150vmax) at var(--theme-vt-x, 50%)
+        var(--theme-vt-y, 50%)
+    );
+  }
+}
+
+/* ── 11. Odometer (ruedas numéricas) ── */
+.odometer {
+  display: inline-flex;
+  align-items: baseline;
+  white-space: nowrap;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+  font-feature-settings: "tnum";
+  --od-ease: cubic-bezier(0.22, 0.85, 0.3, 1);
+}
+
+.odometer-digit {
+  position: relative;
+  display: inline-block;
+  flex: none;
+  width: 1ch;
+  height: 1em;
+  line-height: 1;
+  text-align: center;
+  vertical-align: baseline;
+}
+
+/* Glifo invisible en flujo: fija ancho y línea base sin pintar nada. */
+.odometer-ghost {
+  display: block;
+  height: 1em;
+  line-height: 1;
+  visibility: hidden;
+  pointer-events: none;
+  -webkit-user-select: none;
+  user-select: none;
+}
+
+.odometer-clip {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.odometer-strip {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  will-change: transform;
+  transition-property: transform;
+  transition-duration: 600ms;
+  transition-timing-function: var(--od-ease);
+  transition-delay: 0ms;
+}
+
+.odometer-glyph {
+  display: block;
+  height: 1em;
+  line-height: 1;
+  text-align: center;
+}
+
+.odometer-static {
+  display: inline-block;
+  flex: none;
+  line-height: 1;
+  white-space: pre;
+}
+
+/* Mismo degradado que .gradient-text, aplicado por dígito: los glifos animados
+   se pintan en su propia capa y el recorte de texto del padre no los alcanza. */
+.odometer-gradient .odometer-glyph {
+  background-image: linear-gradient(
+    to right,
+    hsl(var(--primary)),
+    hsl(var(--primary-light)),
+    hsl(var(--accent))
+  );
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  color: transparent;
+}
+
+/* ── 12. Reduced motion ── */
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
@@ -685,5 +818,10 @@ html[data-season="invierno"].dark {
     animation-duration: 0.01ms !important;
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
+  }
+
+  ::view-transition-old(root),
+  ::view-transition-new(root) {
+    animation: none !important;
   }
 }

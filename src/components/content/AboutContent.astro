@@ -1,7 +1,8 @@
 ---
 import { t } from "@/lib/t";
 import GithubHeatmap from "@/react/GithubHeatmap";
-import { githubStats, formatNumber, languageColor } from "@/lib/github-stats";
+import Odometer from "@/react/Odometer";
+import { githubStats, languageColor } from "@/lib/github-stats";
 
 export interface Props {
   lang: "es" | "en" | "fr" | "de" | "zh";
@@ -306,8 +307,13 @@ const skills = [
                 )}
                 <p class="text-sm text-muted-foreground">{s.label}</p>
               </div>
-              <p class="text-2xl font-bold gradient-text tabular-nums">
-                {formatNumber(s.raw, locale)}
+              <p class="text-2xl font-bold tabular-nums">
+                <Odometer
+                  value={Number(s.raw)}
+                  locale={locale}
+                  className="odometer-gradient"
+                  client:visible
+                />
               </p>
             </div>
           ))
