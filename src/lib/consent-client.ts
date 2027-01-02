@@ -43,7 +43,8 @@ export function setCookie(
   value: string,
   maxAgeSec: number,
 ): void {
-  const cookie = `${name}=${encodeURIComponent(value)}; Max-Age=${maxAgeSec}; Path=/; SameSite=Lax`;
+  const secure = location.protocol === "https:" ? "; Secure" : "";
+  const cookie = `${name}=${encodeURIComponent(value)}; Max-Age=${maxAgeSec}; Path=/; SameSite=Lax${secure}`;
   document.cookie = cookie;
 }
 

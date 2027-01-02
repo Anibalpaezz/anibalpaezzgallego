@@ -4,6 +4,7 @@ import "@fontsource/inter/500.css";
 import "@fontsource/inter/600.css";
 import "@fontsource/inter/700.css";
 import "@fontsource/inter/800.css";
+import "@fontsource-variable/fraunces/full.css";
 import "../styles/global.css";
 import CookieConsent from "@/react/CookieConsent";
 import { seoMeta, canonicalUrl, routeKeyFromPath, t } from "@/lib/t";
@@ -75,7 +76,7 @@ const personLd = JSON.stringify({
     "https://t.me/anibalpaezzg",
   ],
   nationality: "ES",
-});
+}).replace(/</g, "\\u003c");
 
 const websiteLd = JSON.stringify({
   "@context": "https://schema.org",
@@ -84,7 +85,7 @@ const websiteLd = JSON.stringify({
   url: `${site}/`,
   inLanguage: lang,
   description: pageDescription,
-});
+}).replace(/</g, "\\u003c");
 ---
 
 <!doctype html>
@@ -104,6 +105,12 @@ const websiteLd = JSON.stringify({
     <meta property="og:type" content="website" />
     {canonical && <meta property="og:url" content={canonical} />}
     <meta property="og:image" content={ogImageUrl} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta
+      property="og:image:alt"
+      content="Aníbal Páez Gallego — Analista técnico-funcional · BBVA CIB"
+    />
     <meta property="og:site_name" content="Aníbal Páez Gallego — Portfolio" />
     <meta property="og:locale" content={ogLocale[lang]} />
 
@@ -111,17 +118,23 @@ const websiteLd = JSON.stringify({
     <meta name="twitter:title" content={pageTitle} />
     <meta name="twitter:description" content={pageDescription} />
     <meta name="twitter:image" content={ogImageUrl} />
+    <meta
+      name="twitter:image:alt"
+      content="Aníbal Páez Gallego — Analista técnico-funcional · BBVA CIB"
+    />
 
     <script type="application/ld+json" is:inline set:html={personLd} />
     <script type="application/ld+json" is:inline set:html={websiteLd} />
 
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
 
     <script is:inline>
       (function () {
         var theme = localStorage.getItem("theme") || "dark";
         document.documentElement.classList.remove("light", "dark");
         document.documentElement.classList.add(theme);
+        document.documentElement.classList.add("js");
       })();
     </script>
 

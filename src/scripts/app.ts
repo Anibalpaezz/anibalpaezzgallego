@@ -1,6 +1,7 @@
 /// <reference types="astro/client" />
 
 import { OPEN_SETTINGS_EVENT } from "@/lib/consent";
+import { initSnow } from "@/scripts/snow";
 
 // ── Theme ──
 // View Transitions: the new theme is captured as a snapshot and revealed by
@@ -144,12 +145,6 @@ import { OPEN_SETTINGS_EVENT } from "@/lib/consent";
   window.__toggleTheme = function (trigger?: Event) {
     toggle(trigger);
   };
-
-  // Listen directly on the nav buttons so the real click coordinates (or the
-  // button centre for keyboard activation) reach the transition.
-  for (const id of ["theme-toggle-desktop", "theme-toggle-mobile"]) {
-    document.getElementById(id)?.addEventListener("click", toggle);
-  }
 })();
 
 // ── Language (always matches the current route, not localStorage) ──
@@ -199,6 +194,24 @@ import { OPEN_SETTINGS_EVENT } from "@/lib/consent";
   });
 })();
 
+// ── Header controls (replaces inline handlers in Nav) ──
+document
+  .querySelectorAll<HTMLButtonElement>("[data-theme-toggle]")
+  .forEach(function (btn) {
+    btn.addEventListener("click", function (event) {
+      // Pass the click event so the ink reveal starts from the button position.
+      window.__toggleTheme(event);
+    });
+  });
+
+document
+  .querySelectorAll<HTMLButtonElement>("[data-menu-toggle]")
+  .forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      window.__toggleMenu();
+    });
+  });
+
 // ── Scroll to top ──
 (function () {
   const btn = document.getElementById("scroll-top");
@@ -240,13 +253,22 @@ import { OPEN_SETTINGS_EVENT } from "@/lib/consent";
 
 // ── Scroll reveal (Intersection Observer) ──
 (function () {
-  if (!("IntersectionObserver" in window)) return;
   const els = document.querySelectorAll(".reveal");
+  if (!("IntersectionObserver" in window)) {
+    els.forEach((el) => el.classList.add("visible"));
+    return;
+  }
   if (!els.length) return;
   const obs = new IntersectionObserver(
     (entries) => {
+      let n = 0;
       for (const entry of entries) {
         if (entry.isIntersecting) {
+          (entry.target as HTMLElement).style.setProperty(
+            "--i",
+            String(Math.min(n, 5)),
+          );
+          n++;
           entry.target.classList.add("visible");
           obs.unobserve(entry.target);
         }
@@ -256,3 +278,6 @@ import { OPEN_SETTINGS_EVENT } from "@/lib/consent";
   );
   els.forEach((el) => obs.observe(el));
 })();
+
+// ── Seasonal snowfall (December 10 – January 10) ──
+initSnow();

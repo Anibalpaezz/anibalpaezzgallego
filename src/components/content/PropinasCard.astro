@@ -11,11 +11,12 @@ const viewerUrl = lang === "es" ? "/propinas" : `/${lang}/propinas`;
 ---
 
 <div
-  class="reveal mx-auto mt-10 max-w-7xl overflow-hidden rounded-xl border border-primary/20 bg-card shadow-glow"
+  data-snow=""
+  class="reveal mx-auto mt-10 max-w-7xl overflow-hidden rounded-xl border border-primary/20 bg-card"
 >
   <div class="grid gap-6 p-6 md:grid-cols-[1fr_1.6fr] md:gap-10 md:p-8">
     <div class="flex flex-col gap-3">
-      <h2 class="text-2xl font-bold tracking-tight">
+      <h2 class="text-2xl font-display">
         {t(lang, "propinas.cardTitle")}
       </h2>
       <p class="text-sm leading-relaxed text-muted-foreground">
@@ -24,7 +25,8 @@ const viewerUrl = lang === "es" ? "/propinas" : `/${lang}/propinas`;
       <div class="mt-auto pt-2">
         <a
           href={viewerUrl}
-          class="inline-flex items-center justify-center gap-1.5 rounded-lg bg-primary px-4 py-2 text-xs font-medium text-primary-foreground transition-opacity hover:opacity-90"
+          data-snow="10"
+          class="btn inline-flex items-center justify-center gap-1.5 rounded-lg bg-primary px-4 py-2 text-xs font-medium text-primary-foreground transition-opacity hover:opacity-90"
         >
           {t(lang, "propinas.viewRecords")}
           <svg

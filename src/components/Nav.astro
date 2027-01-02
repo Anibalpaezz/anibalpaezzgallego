@@ -28,10 +28,10 @@ function isActive(itemPath: string): boolean {
 }
 ---
 
-<nav class="fixed top-0 left-0 right-0 z-50 bg-background/80 backdrop-blur-md border-b border-border">
+<nav class="site-nav fixed top-0 left-0 right-0 z-50 bg-background/80 backdrop-blur-md border-b border-border">
   <div class="container mx-auto px-4">
     <div class="flex items-center justify-between h-16">
-      <a href={localHref("/")} class="text-xl font-bold gradient-text">
+      <a href={localHref("/")} class="text-xl font-display text-primary">
         {t(lang, "navBar.brand")}
       </a>
 
@@ -39,10 +39,11 @@ function isActive(itemPath: string): boolean {
         {navItems.map((item) => (
           <a
             href={localHref(item.href)}
+            aria-current={isActive(item.href) ? "page" : undefined}
             class:list={[
               "px-4 py-2 rounded-lg transition-colors",
               isActive(item.href)
-                ? "bg-primary text-primary-foreground"
+                ? "text-foreground underline decoration-primary decoration-2 underline-offset-8"
                 : "hover:bg-secondary",
             ]}
           >
@@ -53,20 +54,34 @@ function isActive(itemPath: string): boolean {
 
       <div class="hidden md:flex items-center space-x-2">
         <button
+          id="snow-toggle-desktop"
+          data-snow-toggle
+          hidden
+          class="btn p-2 rounded-lg hover:bg-secondary transition-colors"
+          aria-label={t(lang, "accessibility.toggleSnow")}
+          aria-pressed="true"
+        >
+          <svg class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 2v20M3.34 7l17.32 10M3.34 17L20.66 7M12 6l2-2m-2 2l-2-2M12 18l2 2m-2-2l-2 2M7.5 9.5L5.2 8.2m2.3 1.3l.2-2.6M16.5 14.5l2.3 1.3m-2.3-1.3l-.2 2.6M7.5 14.5l-2.3 1.3m2.3-1.3l.2 2.6M16.5 9.5l2.3-1.3m-2.3 1.3l-.2-2.6" />
+          </svg>
+        </button>
+
+        <button
           id="theme-toggle-desktop"
-          class="p-2 rounded-lg hover:bg-secondary transition-colors"
+          data-theme-toggle
+          class="btn p-2 rounded-lg hover:bg-secondary transition-colors"
           aria-label={t(lang, "accessibility.toggleTheme")}
         >
           <svg class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
             <path class="dark:hidden" stroke-linecap="round" stroke-linejoin="round" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z" />
-            <path class="light:hidden" stroke-linecap="round" stroke-linejoin="round" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z" />
+            <path class="hidden dark:block" stroke-linecap="round" stroke-linejoin="round" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z" />
           </svg>
         </button>
 
         <div class="relative group" id="lang-menu-wrap">
           <button
             id="lang-menu-btn"
-            class="p-2 rounded-lg hover:bg-secondary transition-colors flex items-center gap-1"
+            class="btn p-2 rounded-lg hover:bg-secondary transition-colors flex items-center gap-1"
             aria-label={t(lang, "accessibility.changeLanguage")}
             aria-haspopup="menu"
             aria-expanded="false"
@@ -78,21 +93,23 @@ function isActive(itemPath: string): boolean {
           <div
             id="lang-menu"
             role="menu"
-            class="absolute right-0 mt-1 w-40 rounded-lg border border-border bg-card shadow-lg opacity-0 invisible group-hover:opacity-100 group-hover:visible group-focus-within:opacity-100 group-focus-within:visible transition-all duration-150 z-50"
+            class="absolute right-0 top-full pt-1 w-40 opacity-0 invisible group-hover:opacity-100 group-hover:visible group-focus-within:opacity-100 group-focus-within:visible transition-all duration-150 z-50"
           >
-            <div class="py-1">
-              {allLangs().map((l) => (
-                <a
-                  href={l === "es" ? "/" : `/${l}${cleanPath === "/" ? "" : cleanPath}`}
-                  role="menuitem"
-                  class:list={[
-                    "block px-4 py-2 text-sm transition-colors",
-                    l === lang ? "bg-primary/10 text-primary font-medium" : "hover:bg-secondary",
-                  ]}
-                >
-                  {langName(l)} {l === lang ? "✓" : ""}
-                </a>
-              ))}
+            <div class="rounded-lg border border-border bg-card shadow-lg">
+              <div class="py-1">
+                {allLangs().map((l) => (
+                  <a
+                    href={l === "es" ? "/" : `/${l}${cleanPath === "/" ? "" : cleanPath}`}
+                    role="menuitem"
+                    class:list={[
+                      "block px-4 py-2 text-sm transition-colors",
+                      l === lang ? "bg-primary/10 text-primary font-medium" : "hover:bg-secondary",
+                    ]}
+                  >
+                    {langName(l)} {l === lang ? "✓" : ""}
+                  </a>
+                ))}
+              </div>
             </div>
           </div>
         </div>
@@ -100,20 +117,34 @@ function isActive(itemPath: string): boolean {
 
       <div class="md:hidden flex items-center space-x-2">
         <button
+          id="snow-toggle-mobile"
+          data-snow-toggle
+          hidden
+          class="btn p-2 rounded-lg hover:bg-secondary transition-colors"
+          aria-label={t(lang, "accessibility.toggleSnow")}
+          aria-pressed="true"
+        >
+          <svg class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 2v20M3.34 7l17.32 10M3.34 17L20.66 7M12 6l2-2m-2 2l-2-2M12 18l2 2m-2-2l-2 2M7.5 9.5L5.2 8.2m2.3 1.3l.2-2.6M16.5 14.5l2.3 1.3m-2.3-1.3l-.2 2.6M7.5 14.5l-2.3 1.3m2.3-1.3l.2 2.6M16.5 9.5l2.3-1.3m-2.3 1.3l-.2-2.6" />
+          </svg>
+        </button>
+
+        <button
           id="theme-toggle-mobile"
-          class="p-2 rounded-lg hover:bg-secondary transition-colors"
+          data-theme-toggle
+          class="btn p-2 rounded-lg hover:bg-secondary transition-colors"
           aria-label={t(lang, "accessibility.toggleTheme")}
         >
           <svg class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
             <path class="dark:hidden" stroke-linecap="round" stroke-linejoin="round" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z" />
-            <path class="light:hidden" stroke-linecap="round" stroke-linejoin="round" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z" />
+            <path class="hidden dark:block" stroke-linecap="round" stroke-linejoin="round" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z" />
           </svg>
         </button>
 
         <button
           id="menu-btn"
-          onclick="window.__toggleMenu()"
-          class="p-2 rounded-lg hover:bg-secondary transition-colors"
+          data-menu-toggle
+          class="btn p-2 rounded-lg hover:bg-secondary transition-colors"
           aria-label={t(lang, "accessibility.toggleMenu")}
           aria-expanded="false"
         >
@@ -132,10 +163,11 @@ function isActive(itemPath: string): boolean {
         {navItems.map((item) => (
           <a
             href={localHref(item.href)}
+            aria-current={isActive(item.href) ? "page" : undefined}
             class:list={[
               "px-4 py-3 rounded-lg transition-colors",
               isActive(item.href)
-                ? "bg-primary text-primary-foreground"
+                ? "border-l-2 border-primary text-foreground"
                 : "hover:bg-secondary",
             ]}
           >

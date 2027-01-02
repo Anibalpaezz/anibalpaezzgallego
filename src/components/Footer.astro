@@ -9,7 +9,7 @@ const { lang } = Astro.props;
 const year = new Date().getFullYear();
 ---
 
-<footer class="bg-card border-t border-border">
+<footer data-snow="16" class="bg-card border-t border-border">
   <div class="container mx-auto px-4 py-8">
     <div
       class="flex flex-col md:flex-row justify-between items-center space-y-4 md:space-y-0"
@@ -17,7 +17,7 @@ const year = new Date().getFullYear();
       <div class="text-center md:text-left">
         <a
           href={lang === "es" ? "/" : `/${lang}`}
-          class="text-xl font-bold gradient-text"
+          class="text-xl font-display text-primary"
         >
           {t(lang, "navBar.brand")}
         </a>
@@ -28,7 +28,7 @@ const year = new Date().getFullYear();
         <button
           id="cookie-settings-btn"
           type="button"
-          class="mt-2 text-xs text-muted-foreground underline-offset-2 hover:text-foreground hover:underline transition-colors"
+          class="btn mt-2 text-xs text-muted-foreground underline-offset-2 hover:text-foreground hover:underline transition-colors"
         >
           {t(lang, "footer.manageCookies")}
         </button>

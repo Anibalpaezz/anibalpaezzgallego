@@ -58,7 +58,7 @@ const skills = [
 <div class="min-h-screen py-16 md:py-24">
   <div class="container mx-auto px-4 md:px-8">
     <div class="max-w-3xl mx-auto text-center mb-12 animate-fade-in">
-      <h1 class="text-3xl md:text-5xl font-bold mb-4 tracking-tight">
+      <h1 class="text-3xl md:text-5xl font-display mb-4">
         {t(lang, "about.title")}
       </h1>
       <p class="text-base md:text-lg text-muted-foreground leading-relaxed">
@@ -68,7 +68,8 @@ const skills = [
 
     <div class="max-w-4xl mx-auto mb-10">
       <div
-        class="animate-slide-up rounded-xl border-2 border-primary/40 bg-gradient-to-br from-primary/5 to-accent/5 p-8"
+        data-snow=""
+        class="animate-slide-up rounded-xl border-2 border-primary/40 bg-card p-8"
         style="animation-delay:0.05s"
       >
         <div class="flex items-center gap-3 mb-4">
@@ -86,7 +87,7 @@ const skills = [
               ></path></svg
             >
           </div>
-          <h2 class="text-2xl font-bold">{t(lang, "about.dbTitle")}</h2>
+          <h2 class="text-2xl font-display">{t(lang, "about.dbTitle")}</h2>
         </div>
         <p class="text-muted-foreground mb-5 leading-relaxed">
           {t(lang, "about.dbDescription")}
@@ -124,6 +125,7 @@ const skills = [
             },
           ].map((s, i) => (
             <div
+              data-snow=""
               class="animate-slide-up text-center rounded-xl border border-border bg-card p-6"
               style={`animation-delay:${0.1 + i * 0.05}s`}
             >
@@ -174,7 +176,7 @@ const skills = [
                   </svg>
                 )}
               </div>
-              <p class="text-2xl font-bold gradient-text">{s.value}</p>
+              <p class="text-2xl font-bold text-foreground">{s.value}</p>
               <p class="text-sm text-muted-foreground mt-1">{s.label}</p>
             </div>
           ))
@@ -184,11 +186,12 @@ const skills = [
 
     <div class="max-w-4xl mx-auto mb-16">
       <h2
-        class="text-2xl md:text-3xl font-bold mb-6 text-center tracking-tight"
+        class="text-2xl md:text-3xl font-display mb-6 text-center"
       >
         {t(lang, "about.skills")}
       </h2>
       <div
+        data-snow=""
         class="animate-slide-up rounded-xl border border-border bg-card p-4 md:p-8"
         style="animation-delay:0.1s"
       >
@@ -222,10 +225,11 @@ const skills = [
             ></path>
           </svg>
         </div>
-        <h2 class="text-3xl font-bold">{t(lang, "about.githubTitle")}</h2>
+        <h2 class="text-3xl font-display">{t(lang, "about.githubTitle")}</h2>
       </div>
 
       <div
+        data-snow=""
         class="animate-slide-up overflow-hidden rounded-xl border border-border bg-card p-2 sm:p-4"
         style="animation-delay:0.2s"
       >
@@ -252,6 +256,7 @@ const skills = [
         {
           metrics.map((s, i) => (
             <div
+              data-snow=""
               class="animate-slide-up rounded-xl border border-border bg-card p-4 text-center"
               style={`animation-delay:${0.24 + i * 0.05}s`}
             >
@@ -307,11 +312,10 @@ const skills = [
                 )}
                 <p class="text-sm text-muted-foreground">{s.label}</p>
               </div>
-              <p class="text-2xl font-bold tabular-nums">
+              <p class="text-2xl font-bold text-foreground tabular-nums">
                 <Odometer
                   value={Number(s.raw)}
                   locale={locale}
-                  className="odometer-gradient"
                   client:visible
                 />
               </p>
@@ -323,6 +327,7 @@ const skills = [
       {
         githubStats.languages.length > 0 && (
           <div
+            data-snow=""
             class="animate-slide-up mt-4 rounded-xl border border-border bg-card p-4 sm:p-6"
             style="animation-delay:0.5s"
           >

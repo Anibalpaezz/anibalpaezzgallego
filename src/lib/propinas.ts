@@ -8,6 +8,11 @@ import { supabaseAdmin } from "@/lib/supabase-server";
 import type { Tables } from "@/integrations/supabase/types";
 
 export type PropinaRow = Tables<"propinas">;
+/**
+ * Row shape exposed by the public API. `direccion` is intentionally excluded so
+ * the address/zone is never sent to the browser.
+ */
+export type PublicPropinaRow = Omit<PropinaRow, "direccion">;
 export type Turno = "mañana" | "tarde" | "noche";
 export type MetodoPago = "efectivo" | "tarjeta";
 
@@ -28,7 +33,7 @@ export interface TipSummary {
 }
 
 export interface PropinaRecords {
-  records: PropinaRow[];
+  records: PublicPropinaRow[];
   page: number;
   perPage: number;
   total: number;
@@ -97,7 +102,9 @@ export async function fetchTipRecords({
 }: TipRecordsOptions): Promise<PropinaRecords | null> {
   let query = supabaseAdmin
     .from("propinas")
-    .select("*", { count: "exact" })
+    .select("id, fecha, turno, cantidad, metodo_pago, clima, notas", {
+      count: "exact",
+    })
     .order("fecha", { ascending: false });
 
   if (turno) query = query.eq("turno", turno);
@@ -111,7 +118,7 @@ export async function fetchTipRecords({
 
   const total = count ?? 0;
   return {
-    records: data as PropinaRow[],
+    records: data as PublicPropinaRow[],
     page,
     perPage,
     total,

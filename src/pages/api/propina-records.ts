@@ -6,10 +6,17 @@ export const prerender = false;
 const DEFAULT_PER_PAGE = 25;
 const MAX_PER_PAGE = 100;
 
-function json(data: unknown, status: number = 200): Response {
+function json(
+  data: unknown,
+  status: number = 200,
+  headers: Record<string, string> = {},
+): Response {
   return new Response(JSON.stringify(data), {
     status,
-    headers: { "Content-Type": "application/json; charset=utf-8" },
+    headers: {
+      "Content-Type": "application/json; charset=utf-8",
+      ...headers,
+    },
   });
 }
 
@@ -38,5 +45,7 @@ export const GET: APIRoute = async ({ url }) => {
   if (!data) {
     return json({ ok: false, error: "Failed to load tip records" }, 500);
   }
-  return json({ ok: true, ...data });
+  return json({ ok: true, ...data }, 200, {
+    "Cache-Control": "public, max-age=60",
+  });
 };

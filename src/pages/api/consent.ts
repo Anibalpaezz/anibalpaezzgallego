@@ -7,6 +7,8 @@ import {
   isUuid,
   toBoolean,
 } from "@/lib/consent";
+import { getRateLimiter, isRateLimited } from "@/lib/rate-limit";
+import { supabaseAdmin } from "@/lib/supabase-server";
 
 export const prerender = false;
 
@@ -24,14 +26,14 @@ interface ConsentBody {
 const ALLOWED_ACTIONS_MESSAGE = "accept_all, reject_all, custom, withdrawn";
 const ALLOWED_METHODS_MESSAGE = "banner, settings_panel, api";
 
-const SUPABASE_URL = import.meta.env.PUBLIC_SUPABASE_URL as string;
-const SERVICE_ROLE_KEY = import.meta.env.SUPABASE_SERVICE_ROLE_KEY as
-  string | undefined;
-
-function json(data: unknown, status: number = 200): Response {
+function json(
+  data: unknown,
+  status: number = 200,
+  headers: Record<string, string> = {},
+): Response {
   return new Response(JSON.stringify(data), {
     status,
-    headers: { "Content-Type": "application/json; charset=utf-8" },
+    headers: { "Content-Type": "application/json; charset=utf-8", ...headers },
   });
 }
 
@@ -43,6 +45,15 @@ export const POST: APIRoute = async ({ request }) => {
       { ok: false, error: "Content-Type must be application/json" },
       400,
     );
+  }
+
+  // Rate limit before parsing/validating the body. The key is the visitor IP
+  // as resolved by Cloudflare; an empty key (e.g. local dev) is never limited.
+  const ip = request.headers.get("cf-connecting-ip") ?? "";
+  if (await isRateLimited(getRateLimiter("CONSENT_LIMITER"), ip)) {
+    return json({ ok: false, error: "Too many requests" }, 429, {
+      "Retry-After": "60",
+    });
   }
 
   let body: ConsentBody;
@@ -86,13 +97,8 @@ export const POST: APIRoute = async ({ request }) => {
   }
 
   // Derive server-side (never trust the client for these).
-  const forwarded = request.headers.get("x-forwarded-for");
-  const rawIp =
-    forwarded?.split(",")[0]?.trim() ||
-    request.headers.get("x-real-ip") ||
-    "";
   // Only pass a token the `INET` column can parse; otherwise leave it NULL.
-  const ipAddress = rawIp && isIp(rawIp) ? rawIp : null;
+  const ipAddress = ip && isIp(ip) ? ip : null;
   const userAgent = request.headers.get("user-agent") || null;
   // First tag of Accept-Language (VARCHAR(10) column).
   const browserLanguage =
@@ -117,39 +123,13 @@ export const POST: APIRoute = async ({ request }) => {
     consent_method: body.consent_method,
   };
 
-  let res: Response;
-  try {
-    res = await fetch(`${SUPABASE_URL}/functions/v1/save-consent`, {
-      method: "POST",
-      headers: {
-        "Content-Type": "application/json",
-        Authorization: `Bearer ${SERVICE_ROLE_KEY}`,
-      },
-      body: JSON.stringify(payload),
-    });
-  } catch (err) {
-    console.error("[consent] edge function call failed:", err);
-    return json({ ok: false, error: "Failed to record consent" }, 500);
-  }
+  const { error } = await supabaseAdmin
+    .from("cookie_consent_log")
+    .insert(payload);
 
-  if (!res.ok) {
-    let detail: string | undefined;
-    try {
-      const data = (await res.json()) as { error?: string };
-      detail = data.error;
-    } catch {
-      // ignore
-    }
-    console.error("[consent] edge function returned", res.status, detail);
-    return json(
-      {
-        ok: false,
-        error: "Failed to record consent",
-        detail,
-        code: String(res.status),
-      },
-      500,
-    );
+  if (error) {
+    console.error("[consent] failed to record consent:", error.message);
+    return json({ ok: false, error: "Failed to record consent" }, 500);
   }
 
   return json({ ok: true, policy_version: COOKIE_POLICY_VERSION }, 200);
